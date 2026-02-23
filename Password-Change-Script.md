@@ -26,3 +26,7 @@ echo "$USERNAME:$PASSWORD_HASH" | chpasswd -e
 3. Run the script as sudo: `sudo ./passwordchange.sh`
 
 4. Enter old password to confirm changes
+
+ChatGPT prompted used for the help creation of the script: 
+
+I'm looking at creating a script for a linux machine which resets the password for the user group a allow me to set the password as a hash and have the username set in the script
