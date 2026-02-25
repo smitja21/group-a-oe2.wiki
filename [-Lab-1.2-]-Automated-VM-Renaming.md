@@ -155,6 +155,11 @@ else
 fi
 
 echo "Hostname successfully configured."
+
+Q1.6 Document the output of your verification loop here. Include screesnhots. Does every VM show the expected hostname?
+
+
+
 ```
 
 
