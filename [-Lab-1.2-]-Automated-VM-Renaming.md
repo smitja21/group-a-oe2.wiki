@@ -97,6 +97,17 @@ elif (ip a) = 23.101.222.60
 
 But because the internal ip is different from external we instead went off the current hostname. This is more secure to as we're not exposing the public ip. 
 
+to create the script: 
+
+`nano rename_vms.sh`
+
+Then change permissions to be able to run the script
+
+`chmod u+x rename_vms.sh` 
+
+Then run the script:
+
+`sudo ./rename_vms.sh`
 
 ```
 #!/usr/bin/env bash
