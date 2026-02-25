@@ -1,15 +1,15 @@
 ## Conceptual Questions 
-Q1.1: What is a hostname? Why is it important that hostnames are unique within a
+*  Q1.1: What is a hostname? Why is it important that hostnames are unique within a
 network?
 
 The hostname is a unique name assigned to your machine on the network. It's important they are unique to avoid conflicts and that each device on the network can be distinctly identified. 
 
-Q1.2: What is the difference between a static hostname and a transient hostname
+*  Q1.2: What is the difference between a static hostname and a transient hostname
 in Linux systemd?
 
 A static hostname is the user configured hostname which is stored in /etc/hostname. This has the highest priority. While the transient hostname is the fallback value received from network configuration and is used if a static hostname has not been set. 
 
-Q1.3: Which configuration file stores the system hostname, and what command can be
+* Q1.3: Which configuration file stores the system hostname, and what command can be
 used to display the current hostname without any arguments?
 
 The config is stored in /etc/hostname, the command "hostname" can be used to view the hostname.
