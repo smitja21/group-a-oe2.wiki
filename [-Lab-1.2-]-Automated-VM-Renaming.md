@@ -40,8 +40,8 @@ VM? How would you diagnose and resolve it?
 
 If the SSH service wasn't running, you would get a "Connection refused" on port 22. Verify you can ping the server to check the server is online. Then view the ssh status "sudo systemctl status ssh" or "sudo systemctl status sshd" to see if the service is running. If service isn't running run the following commands:
 
-sudo systemctl start ssh
-sudo systemctl enable ssh
+`sudo systemctl start ssh`
+`sudo systemctl enable ssh`
 
 ***
 
