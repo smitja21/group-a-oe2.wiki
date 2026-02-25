@@ -55,3 +55,12 @@ If the SSH service wasn't running, you would get a "Connection refused" on port 
 <img width="415" height="209" alt="image" src="https://github.com/user-attachments/assets/aa4ef563-a3c0-433e-94ef-4c1ebe9a3984" />
 <img width="440" height="135" alt="image" src="https://github.com/user-attachments/assets/aebd88ba-e1e9-4b77-ae87-4c78400c97dd" />
 <img width="462" height="131" alt="image" src="https://github.com/user-attachments/assets/028900f4-146c-400f-a91c-c40c69408d3e" />
+
+*  Q1.5: Why is it necessary to also update /etc/hosts after renaming a host? What
+could break if you skip this step?
+
+To allow the system to resolve its own hostname independently of DNS. If it may lead to incorrect local name resolution.
+
+
+***
+
