@@ -35,6 +35,7 @@ Successfully connected to db-a via ssh
 
 Successfully connected to backup-a via ssh
 
+***
 
 2. Manually rename VM1 to understand the hostname configuration process.
 <img width="213" height="30" alt="image" src="https://github.com/user-attachments/assets/a96abf9f-6a03-468a-8b03-4a3892c9243b" />
