@@ -63,6 +63,91 @@ To allow the system to resolve its own hostname independently of DNS. If it may 
 
 
 ***
+
+1.3 - Creating Script:
+
+The following script was helped with genAI - Chatgpt, original prompt. 
+
+```
+I want to create a bash script that does something similar to this, below is only psuedo code:
+
+if (ip a) = 52.187.225.139
+ set hostname = mgmt-a
+ 
+elif (ip a) = 23.101.222.60
+ set hostname = app-a
+ 
+ elif (ip a) = 20.53.246.115
+  set hostname = db-a
+  
+  elif (ip a) = 20.5.77.85
+  set hostname = backup-a
+  
+  Using the command:
+  
+  
+  
+  
+  using sudo hostnamectl set hostname
+  
+  
+  make sure there is also a entry in /etc/hosts
+  
+```
+
+But because the internal ip is different from external we instead went off the current hostname. This is more secure to as we're not exposing the public ip. 
+
+
+```
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Ensure script is run as root
+if [[ "$EUID" -ne 0 ]]; then
+    echo "This script must be run as root (use sudo)."
+    exit 1
+fi
+
+CURRENT_HOSTNAME="$(hostname)"
+NEW_HOSTNAME=""
+
+case "${CURRENT_HOSTNAME}" in
+    labvm-1)
+        NEW_HOSTNAME="mgmt-a"
+        ;;
+    labvm-2)
+        NEW_HOSTNAME="app-a"
+        ;;
+    labvm-3)
+        NEW_HOSTNAME="db-a"
+        ;;
+    labvm-4)
+        NEW_HOSTNAME="backup-a"
+        ;;
+    *)
+        echo "Hostname ${CURRENT_HOSTNAME} not recognized. Exiting."
+        exit 1
+        ;;
+esac
+
+echo "Current hostname: ${CURRENT_HOSTNAME}"
+echo "Setting hostname to: ${NEW_HOSTNAME}"
+
+hostnamectl set-hostname "${NEW_HOSTNAME}"
+
+# Append to /etc/hosts only if entry does not already exist
+if ! grep -qE "^[[:space:]]*127\.0\.1\.1[[:space:]]+${NEW_HOSTNAME}([[:space:]]|\$)" /etc/hosts; then
+    echo "Adding ${NEW_HOSTNAME} to /etc/hosts"
+    echo "127.0.1.1    ${NEW_HOSTNAME}" >> /etc/hosts
+else
+    echo "/etc/hosts already contains an entry for ${NEW_HOSTNAME}"
+fi
+
+echo "Hostname successfully configured."
+```
+
+
+
 CMS
 Puppet 
 Ansible
