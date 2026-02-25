@@ -162,9 +162,17 @@ Q1.6 Document the output of your verification loop here. Include screesnhots. Do
 <img width="409" height="221" alt="image" src="https://github.com/user-attachments/assets/a1b35ee9-b576-4c4c-bdb4-f21d360b98a6" />
 Example of the scripts output for vm-4 (backup-a), the VM showed the correct hostname after running the script.
 
-This was repeated for the 3 vms which didn't have the hostname manually set 
+This was repeated for the 3 vms which didn't have the hostname manually set
 
+Q1.7 The script uses set -euo pipfail at the top. Explain what each flag (-e, -u, -o pipefail) does and why using them is considered good practice.
 
+-e will exit, -u undefined variables will error and exit the application, -o pipeline will return first failing command error code 
+
+Q1.8 What security concern arises from storing a plaintext password in a Bash script? Suggest two alternative, more secure approaches.
+
+Anyone can access the script
+
+Use a ssh keys or ask for the password to be entered during execution because it's not hardcoded.
 
 
 CMS
