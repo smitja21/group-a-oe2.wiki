@@ -160,6 +160,9 @@ echo "Hostname successfully configured."
 Q1.6 Document the output of your verification loop here. Include screesnhots. Does every VM show the expected hostname?
 
 <img width="409" height="221" alt="image" src="https://github.com/user-attachments/assets/a1b35ee9-b576-4c4c-bdb4-f21d360b98a6" />
+Example of the scripts output for vm-4 (backup-a), the VM showed the correct hostname after running the script.
+
+This was repeated for the 3 vms which didn't have the hostname manually set 
 
 
 
