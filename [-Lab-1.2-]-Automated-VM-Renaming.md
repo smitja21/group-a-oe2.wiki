@@ -63,4 +63,6 @@ To allow the system to resolve its own hostname independently of DNS. If it may 
 
 
 ***
-
+CMS
+Puppet 
+Ansible
