@@ -35,6 +35,14 @@ Successfully connected to db-a via ssh
 
 Successfully connected to backup-a via ssh
 
+*  Q1.4: What error message would you see if the SSH service is not running on a target
+VM? How would you diagnose and resolve it?
+
+If the SSH service wasn't running, you would get a "Connection refused" on port 22. Verify you can ping the server to check the server is online. Then view the ssh status "sudo systemctl status ssh" or "sudo systemctl status sshd" to see if the service is running. If service isn't running run the following commands:
+
+sudo systemctl start ssh
+sudo systemctl enable ssh
+
 ***
 
 2. Manually rename VM1 to understand the hostname configuration process.
