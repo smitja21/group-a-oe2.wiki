@@ -75,7 +75,18 @@ _Setting up a monitoring agent that checks disk usage every 30 seconds and write
 
 1. Write the monitoring script
 
-<img width="906" height="421" alt="image" src="https://github.com/user-attachments/assets/4ae43637-8447-4f7f-ba9e-5923294b04c4" />
+Expected output:
+
+<img width="627" height="135" alt="image" src="https://github.com/user-attachments/assets/c67c8fa4-a6ff-4a5d-ba86-e816766ae048" />
+
+2. Create a Dedicated Service User
+
+<img width="601" height="119" alt="image" src="https://github.com/user-attachments/assets/2e41b446-824d-46f3-b794-a20f39c8ff45" />
+
+3. Create environment file
+
+<img width="465" height="103" alt="image" src="https://github.com/user-attachments/assets/507bca56-f626-44a2-a663-c32b3a4c9a1a" />
+
 
 ## Task D aka Task C: Mastering journalctl
 
