@@ -70,5 +70,9 @@ What did systemd create, and why?
 
 It created a symbolic link /etc/systemd/system/hello.service, so the system automatically the service up. 
 
+## Task B: Creating a Production-Style Service
+_Setting up a monitoring agent that checks disk usage every 30 seconds and writes a structured log entry_
 
+1. Write the monitoring script
 
+<img width="906" height="421" alt="image" src="https://github.com/user-attachments/assets/4ae43637-8447-4f7f-ba9e-5923294b04c4" />
