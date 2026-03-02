@@ -91,6 +91,10 @@ Expected output:
 
 <img width="623" height="642" alt="image" src="https://github.com/user-attachments/assets/28ac7866-d358-416a-9cca-9a819eac53aa" />
 
+An error `Mar 02 22:51:56 backup-a systemd[1]: /etc/systemd/system/diskmon.service:3: Failed to resolve unit specifiers in '[https://github.com/smitja21/group-a-oe2/wiki/%5B-Lab-2.1-%5D-Systemd'](https://github.com/smitja21/group-a-oe2/wiki/%5B-Lab-2.1-%5D-Systemd%27), ignoring: I>` was caused by the link to this Github documentation page and the `%` symbol.
+<img width="598" height="31" alt="image" src="https://github.com/user-attachments/assets/223fc40e-6c10-4d2a-bc2f-e108a3b87e27" />
+
+
 5. Enable, Start and Verify the Service
 
 <img width="915" height="329" alt="image" src="https://github.com/user-attachments/assets/abc19405-9515-4aad-9546-e09a12f9c064" />
