@@ -110,4 +110,56 @@ find pid
 
 ## Task D aka Task C: Mastering journalctl
 
+1. Show all logs from diskmon since it started
+sudo journalctl -u diskmon.service --since "30 minutes ago"
+
+<img width="1116" height="375" alt="image" src="https://github.com/user-attachments/assets/d111edf3-5f30-4b2f-8af8-88dce569e8c3" />
+
+Shows me disk usage from the last 30mins
+
+2. Show only WARNING entries from any service in the last boot
+sudo journalctl -b -p warning -e
+
+<img width="1327" height="456" alt="image" src="https://github.com/user-attachments/assets/97a242df-8759-46cd-b47a-b9caf5326c94" />
+
+<img width="1592" height="206" alt="image" src="https://github.com/user-attachments/assets/2398fa72-5b82-4c92-a942-c785d10360b0" />
+
+Found that had an issue with formatting in one of the services, which we then fixed. 
+
+3. Count how many error-level entries occurred in the last hour
+sudo journalctl --since "1 hour ago" -p err --no-pager | wc -l
+
+<img width="843" height="98" alt="image" src="https://github.com/user-attachments/assets/7885a3a9-ca39-4361-a097-885e19c51a64" />
+
+4. Show kernel messages from the current boot (useful for hardware issues)
+sudo journalctl -b -k -e
+<img width="1601" height="456" alt="image" src="https://github.com/user-attachments/assets/f0aa3081-77df-4068-841c-d60f29706a4d" />
+
+5. View journal entries in JSON format for a single diskmon entry
+sudo journalctl -u diskmon.service -n 1 -o json-pretty
+<img width="1451" height="631" alt="image" src="https://github.com/user-attachments/assets/81e0f8d2-4a21-4c8c-8b72-9a3773a3b4e4" />
+
+# 6. Show all boots recorded in the journal
+sudo journalctl --list-boots
+<img width="943" height="97" alt="image" src="https://github.com/user-attachments/assets/8e3813be-843f-425e-bf31-bd26c96d526e" />
+
+
+# 7. Check how much disk space the journal is using
+sudo journalctl --disk-usage
+<img width="754" height="67" alt="image" src="https://github.com/user-attachments/assets/ebe55cf4-a167-486c-a0b2-88645be562f9" />
+
+(a) How many error-level entries occurred in the last hour on your server? What services
+generated them? 12, issues in the diskmon service, caused it. 
+
+(b) Examine the JSON output for one diskmon entry. List five metadata fields besides
+the message text that the journal captures automatically.
+
+_HOSTNAME, _BOOT_ID, _EXE, _CMDLINE, PRIORITY
+
+(c) How many boots does your server’s journal have recorded? How much disk space is
+the journal using?
+
+Only 1 boot and the journal Has taken up 54.8M
+
+# Teardown
 
