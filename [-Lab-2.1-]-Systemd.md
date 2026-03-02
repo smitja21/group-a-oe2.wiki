@@ -76,3 +76,7 @@ _Setting up a monitoring agent that checks disk usage every 30 seconds and write
 1. Write the monitoring script
 
 <img width="906" height="421" alt="image" src="https://github.com/user-attachments/assets/4ae43637-8447-4f7f-ba9e-5923294b04c4" />
+
+## Task D aka Task C: Mastering journalctl
+
+
