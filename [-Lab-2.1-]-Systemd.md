@@ -167,3 +167,55 @@ Only 1 boot and the journal Has taken up 54.8M
 
 ## Teardown
 
+### Step 1 — Stop and disable the diskmon service
+
+sudo systemctl disable --now diskmon.service
+
+sudo systemctl status diskmon.service
+
+<img width="831" height="368" alt="image" src="https://github.com/user-attachments/assets/e4ab137f-16aa-4d45-8801-10c8cca4c536" />
+"Mar 02 23:35:30 backup-a systemd[1]: diskmon.service: Deactivated successfully."
+
+### Step 2 — Remove the unit files
+
+sudo rm -f /etc/systemd/system/diskmon.service
+sudo rm -f /etc/systemd/system/hello.service
+
+<img width="660" height="115" alt="image" src="https://github.com/user-attachments/assets/43614c2e-5b6c-4fa7-b014-e334bf471075" />
+
+### Step 3 — Remove the boot symlinks
+
+ls /etc/systemd/system/multi-user.target.wants/ | grep -E "diskmon|hello"
+<img width="934" height="58" alt="image" src="https://github.com/user-attachments/assets/b1caa1d0-c3a9-4570-8d1a-911a8a30285d" />
+
+### Step 4 — Remove scripts, directories, and config files
+
+sudo rm -rf /opt/diskmon
+sudo rm -f /etc/diskmon.env
+sudo rm -f ~/hello.sh
+
+<img width="545" height="85" alt="image" src="https://github.com/user-attachments/assets/eafd449e-8fc4-46f3-8e87-40edbfc8e46a" />
+
+### Step 5 — Remove the service user
+
+sudo userdel --remove diskmon
+
+id diskmon
+
+
+<img width="295" height="97" alt="image" src="https://github.com/user-attachments/assets/589d8b7d-3e12-42d1-bf02-e64d638ff726" />
+
+
+### Step 6 — Final verification
+
+# No diskmon or hello units should appear
+systemctl list-unit-files | grep -E "diskmon|hello"
+
+# No diskmon processes should be running
+ps aux | grep diskmon
+
+# Confirm the service user no longer exists
+grep diskmon /etc/passwd
+
+<img width="895" height="137" alt="image" src="https://github.com/user-attachments/assets/f814532d-b3c8-4d1b-a679-b94b534f3498" />
+
