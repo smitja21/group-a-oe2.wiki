@@ -161,5 +161,5 @@ the journal using?
 
 Only 1 boot and the journal Has taken up 54.8M
 
-# Teardown
+## Teardown
 
