@@ -139,12 +139,12 @@ sudo journalctl -b -k -e
 sudo journalctl -u diskmon.service -n 1 -o json-pretty
 <img width="1451" height="631" alt="image" src="https://github.com/user-attachments/assets/81e0f8d2-4a21-4c8c-8b72-9a3773a3b4e4" />
 
-# 6. Show all boots recorded in the journal
+6. Show all boots recorded in the journal
 sudo journalctl --list-boots
 <img width="943" height="97" alt="image" src="https://github.com/user-attachments/assets/8e3813be-843f-425e-bf31-bd26c96d526e" />
 
 
-# 7. Check how much disk space the journal is using
+7. Check how much disk space the journal is using
 sudo journalctl --disk-usage
 <img width="754" height="67" alt="image" src="https://github.com/user-attachments/assets/ebe55cf4-a167-486c-a0b2-88645be562f9" />
 
