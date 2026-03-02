@@ -32,3 +32,43 @@ Testing output of script
 (c) Main PID — what is the process ID of hello.sh? 51581
 
 (d) The log lines at the bottom — what do they show? That the hello word script is running if it is logging the systemd hello world message. 
+<img width="730" height="19" alt="image" src="https://github.com/user-attachments/assets/6a6d9c06-7131-4176-9f7a-197d0eee2b34" />
+
+
+4.4 Step 4: Explore the Logs
+
+(a) What does the SyslogIdentifier= directive in your unit file do? Try changing it
+to MyFirstService, reloading, and restarting. What changes in the journal output?
+
+The SyslogIdentifier is the tag/prefix used for logs sent to syslog, journal or kmsg. 
+<img width="730" height="19" alt="image" src="https://github.com/user-attachments/assets/d4b513b6-3391-44e4-b7e6-b7d480c4bd4b" />
+Before
+
+<img width="734" height="36" alt="image" src="https://github.com/user-attachments/assets/a4b133dc-7020-4e20-bb77-7bc795945cae" />
+After
+
+Can see that the prefix has changed in the log
+
+(b) Where is the output of echo in hello.sh being sent? Why does it appear in the
+journal even though you did not configure any log file?
+
+Because echo outputs to the standard output which systemd‑journald is capturing. 
+
+4.5 Step 5: Control the Service
+<img width="727" height="470" alt="image" src="https://github.com/user-attachments/assets/42ed2e77-83ae-4d2e-97a1-491114a52a06" />
+
+(a) What is the difference between systemctl start and systemctl enable? Can a
+service be started but not enabled? Can it be enabled but not currently started? Give
+an example of when each situation would occur in practice.
+
+Starting the service just starts the service but once the machine is restarted it won't automatically restart. While if it's enabled it will start automatically. It can be enabled if it not currently started. You would want to enable and start if you would like it to run after the next restart. Where if you weren't worried if it doesn't need to start itself on boot you don't need to enable it. 
+
+(b) After running systemctl enable hello.service, check what changed on the
+filesystem:
+What did systemd create, and why?
+<img width="880" height="44" alt="image" src="https://github.com/user-attachments/assets/cbd4c346-02df-4e6c-b342-aee72ed57290" />
+
+It created a symbolic link /etc/systemd/system/hello.service, so the system automatically the service up. 
+
+
+
