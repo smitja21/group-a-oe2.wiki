@@ -87,6 +87,26 @@ Expected output:
 
 <img width="465" height="103" alt="image" src="https://github.com/user-attachments/assets/507bca56-f626-44a2-a663-c32b3a4c9a1a" />
 
+4. Write production unit file
+
+<img width="623" height="642" alt="image" src="https://github.com/user-attachments/assets/28ac7866-d358-416a-9cca-9a819eac53aa" />
+
+5. Enable, Start and Verify the Service
+
+<img width="915" height="329" alt="image" src="https://github.com/user-attachments/assets/abc19405-9515-4aad-9546-e09a12f9c064" />
+
+Verify it working:
+
+<img width="916" height="238" alt="image" src="https://github.com/user-attachments/assets/7b73bb03-9559-4886-84d3-23365aee7a18" />
+
+6. Test the restart policy
+
+find pid
+
+<img width="880" height="44" alt="image" src="https://github.com/user-attachments/assets/2398e2a5-b182-4517-9200-ae173adffef2" />
+
+<img width="916" height="112" alt="image" src="https://github.com/user-attachments/assets/beb2852c-57ac-47c6-86cb-26c8673f4dbf" />
+
 
 ## Task D aka Task C: Mastering journalctl
 
