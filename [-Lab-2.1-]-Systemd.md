@@ -111,6 +111,20 @@ find pid
 
 <img width="916" height="112" alt="image" src="https://github.com/user-attachments/assets/beb2852c-57ac-47c6-86cb-26c8673f4dbf" />
 
+(a) How long did it take for systemd to restart the service after the kill?
+
+Took around 10 seconds
+
+(b) What would happen if you changed Restart=on-failure to Restart=always?
+When would each be the better choice?
+
+on-failure: only restarts if he service exits with a non zero status or the user kills the process. Better for services that are expected to stop, ie. nightly backup.
+
+always: restarts the service regardless of the exit code. Better for things that should always be running like a web server.
+
+(c) What is the purpose of RestartSec=10s? Why not set it to 0?
+
+Defines how long it waits before attempting to restart after a crash, if the service was failing over and over it would be restarting every second if no restartsec was set. This could flood the CPU and logs. 
 
 ## Task D aka Task C: Mastering journalctl
 
