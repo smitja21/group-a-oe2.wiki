@@ -208,13 +208,13 @@ id diskmon
 
 ### Step 6 — Final verification
 
-# No diskmon or hello units should appear
+No diskmon or hello units should appear
 systemctl list-unit-files | grep -E "diskmon|hello"
 
-# No diskmon processes should be running
+No diskmon processes should be running
 ps aux | grep diskmon
 
-# Confirm the service user no longer exists
+Confirm the service user no longer exists
 grep diskmon /etc/passwd
 
 <img width="895" height="137" alt="image" src="https://github.com/user-attachments/assets/f814532d-b3c8-4d1b-a679-b94b534f3498" />
