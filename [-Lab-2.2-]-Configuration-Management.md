@@ -39,3 +39,8 @@ Installed putty
 Had to set a symbolic link to allow the command to be able to be ran. 
 
 
+11.
+
+<img width="497" height="108" alt="image" src="https://github.com/user-attachments/assets/7ec28447-274e-49a8-94ac-98b8ca675ca7" />
+
+
