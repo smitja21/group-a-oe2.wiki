@@ -28,28 +28,14 @@ Set hostname on backup server
 
 Set hostname on app server
 
-3.
-
-<img width="336" height="95" alt="image" src="https://github.com/user-attachments/assets/7984aeb2-6542-4cd9-8f04-2754c43d18a5" />
-
-4. Update all servers and Test connectivity
-<img width="560" height="330" alt="image" src="https://github.com/user-attachments/assets/d19a3f1d-c01c-45ef-957b-cb3391c4f577" />
-
-<img width="524" height="131" alt="image" src="https://github.com/user-attachments/assets/d8611dd8-3142-4a5e-bdf6-dce498db5eac" />
-
-<img width="535" height="401" alt="image" src="https://github.com/user-attachments/assets/d16287dd-6e1b-4a85-b6f2-4c993717de7f" />
-
-Troubleshooting: Missing ping number will throw an error
-
-<img width="301" height="33" alt="image" src="https://github.com/user-attachments/assets/67db5418-47fe-4075-af32-f6f6dfce2201" />
-
-Troubleshooting : Ensure addressing is added before pinging
-
-<img width="339" height="31" alt="image" src="https://github.com/user-attachments/assets/4c7e329a-b29e-4dea-a59a-2bcab0d1c118" />
-
-
-
 ## Section 2: Installing and Configuring the Puppet Server
 
+Installed putty
+
+<img width="757" height="166" alt="image" src="https://github.com/user-attachments/assets/bfcf92d2-e8d5-45f6-9715-ed7031bee566" />
+
+<img width="762" height="277" alt="image" src="https://github.com/user-attachments/assets/918a971d-b365-4b39-af29-a94929013612" />
+
+Had to set a symbolic link to allow the command to be able to be ran. 
 
 
