@@ -38,6 +38,7 @@ Installed putty
 
 Had to set a symbolic link to allow the command to be able to be ran. 
 
+## Section 3
 
 11.
 
