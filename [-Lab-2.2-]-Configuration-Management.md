@@ -28,4 +28,11 @@ Set hostname on backup server
 
 Set hostname on app server
 
+3.
+
+<img width="336" height="95" alt="image" src="https://github.com/user-attachments/assets/7984aeb2-6542-4cd9-8f04-2754c43d18a5" />
+
 ## Section 2: Installing and Configuring the Puppet Server
+
+
+
