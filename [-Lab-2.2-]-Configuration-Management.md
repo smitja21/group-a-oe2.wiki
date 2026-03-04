@@ -75,3 +75,25 @@ Removed Vim on db-a
 
 <img width="569" height="360" alt="image" src="https://github.com/user-attachments/assets/ac9f273a-291d-44f7-a910-1db0fa9a4820" />
 
+<img width="807" height="200" alt="image" src="https://github.com/user-attachments/assets/3c5be611-367e-4f00-b1e1-f5c83e09ca1d" />
+
+Installed Vim:
+
+<img width="604" height="229" alt="image" src="https://github.com/user-attachments/assets/1c64bea7-a5d7-4b5d-a95a-ed91d925f4e9" />
+
+(a) Run the agent a second time on db-x without removing vim again. Paste the
+output. How many resources were changed? What does this tell you about idempotency
+in Puppet?
+
+Didn't change any resources, means it must know that vim is already installed so doesn't install it again
+
+<img width="527" height="169" alt="image" src="https://github.com/user-attachments/assets/568024ed-cf4c-46f8-9e26-86fe7acf104d" />
+
+
+(b) What happens if you manually remove vim again between agent runs? Does Puppet
+detect and correct this without any human intervention? Demonstrate this.
+
+<img width="666" height="603" alt="image" src="https://github.com/user-attachments/assets/cedfd033-4ec0-4807-a70b-0abacc29461b" />
+
+
+Yes, after removing vim and rerunning the command, it syncs the catalogue and adds vim back after it is removed. 
