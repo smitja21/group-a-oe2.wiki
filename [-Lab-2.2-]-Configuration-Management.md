@@ -37,9 +37,16 @@ Set hostname on app server
 
 <img width="524" height="131" alt="image" src="https://github.com/user-attachments/assets/d8611dd8-3142-4a5e-bdf6-dce498db5eac" />
 
+<img width="535" height="401" alt="image" src="https://github.com/user-attachments/assets/d16287dd-6e1b-4a85-b6f2-4c993717de7f" />
+
 Troubleshooting: Missing ping number will throw an error
 
 <img width="301" height="33" alt="image" src="https://github.com/user-attachments/assets/67db5418-47fe-4075-af32-f6f6dfce2201" />
+
+Troubleshooting : Ensure addressing is added before pinging
+
+<img width="339" height="31" alt="image" src="https://github.com/user-attachments/assets/4c7e329a-b29e-4dea-a59a-2bcab0d1c118" />
+
 
 
 ## Section 2: Installing and Configuring the Puppet Server
