@@ -28,4 +28,4 @@ Set hostname on backup server
 
 Set hostname on app server
 
-
+## Section 2: Installing and Configuring the Puppet Server
