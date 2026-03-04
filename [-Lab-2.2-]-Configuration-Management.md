@@ -5,4 +5,7 @@
 
 db-a on Ubuntu 24.04.3 LTS
 
+<img width="241" height="88" alt="image" src="https://github.com/user-attachments/assets/21bb5810-5d77-43a7-835b-4212071cbe71" />
+
+
 
