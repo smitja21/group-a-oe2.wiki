@@ -64,3 +64,18 @@ Appears to be working fine
 <img width="560" height="168" alt="image" src="https://github.com/user-attachments/assets/d071ce65-e696-4c6c-9a7c-5b0209d20d4f" />
 
 I did have issues due to a copy and paste issue but was fine after typed out command
+
+## Section 3
+
+11.
+
+<img width="497" height="108" alt="image" src="https://github.com/user-attachments/assets/7ec28447-274e-49a8-94ac-98b8ca675ca7" />
+
+12.
+
+<img width="483" height="200" alt="image" src="https://github.com/user-attachments/assets/73536f67-8b7b-4705-ba4c-d471c6898e01" />
+
+13.
+
+<img width="560" height="206" alt="image" src="https://github.com/user-attachments/assets/c1eb6072-eca0-40e2-8acf-eb9a2a3e34cb" />
+
