@@ -65,22 +65,7 @@ Appears to be working fine
 
 I did have issues due to a copy and paste issue but was fine after typed out command
 
-## Section 3
+a line with the SSL key and CSR lines didn't appear below shows the certificate, and this time we signed the db-a cert.
 
-11.
-
-<img width="497" height="108" alt="image" src="https://github.com/user-attachments/assets/7ec28447-274e-49a8-94ac-98b8ca675ca7" />
-
-12.
-
-<img width="483" height="200" alt="image" src="https://github.com/user-attachments/assets/73536f67-8b7b-4705-ba4c-d471c6898e01" />
-
-13.
-
-<img width="560" height="206" alt="image" src="https://github.com/user-attachments/assets/c1eb6072-eca0-40e2-8acf-eb9a2a3e34cb" />
-
-
-15.
-
-<img width="561" height="266" alt="image" src="https://github.com/user-attachments/assets/d848e256-417c-42ed-8992-cf22bfe5ae71" />
+<img width="835" height="123" alt="image" src="https://github.com/user-attachments/assets/5789c5f9-967c-4128-ae09-eac513aa49a9" />
 
