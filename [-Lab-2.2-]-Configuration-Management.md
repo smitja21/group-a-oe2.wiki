@@ -69,3 +69,9 @@ a line with the SSL key and CSR lines didn't appear below shows the certificate,
 
 <img width="835" height="123" alt="image" src="https://github.com/user-attachments/assets/5789c5f9-967c-4128-ae09-eac513aa49a9" />
 
+## Section 4: Writing Your First Manifest — Package Management
+
+Removed Vim on db-a
+
+<img width="569" height="360" alt="image" src="https://github.com/user-attachments/assets/ac9f273a-291d-44f7-a910-1db0fa9a4820" />
+
