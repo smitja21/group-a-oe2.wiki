@@ -1,3 +1,8 @@
+> [!IMPORTANT] 
+> This page needs formatting.
+
+## Section 1
+
 1. Verify Ubuntu Version
 <img width="239" height="89" alt="image" src="https://github.com/user-attachments/assets/6f44ea35-bbbb-4f48-b50b-617d0fda2d48" />
 
@@ -27,6 +32,10 @@ Set hostname on backup server
 <img width="527" height="109" alt="image" src="https://github.com/user-attachments/assets/26f786f0-afc4-44e8-9737-66b2802ea3e8" />
 
 Set hostname on app server
+
+
+***
+
 
 ## Section 2: Installing and Configuring the Puppet Server
 
@@ -69,28 +78,35 @@ a line with the SSL key and CSR lines didn't appear below shows the certificate,
 
 <img width="835" height="123" alt="image" src="https://github.com/user-attachments/assets/5789c5f9-967c-4128-ae09-eac513aa49a9" />
 
+
+***
+
+
 ## Section 3
 
-11.
+11. Install the Puppet Agent on the db-x Server
 
 <img width="497" height="108" alt="image" src="https://github.com/user-attachments/assets/7ec28447-274e-49a8-94ac-98b8ca675ca7" />
 
-12.
+12. Configure the db-a Agent
 
 <img width="483" height="200" alt="image" src="https://github.com/user-attachments/assets/73536f67-8b7b-4705-ba4c-d471c6898e01" />
 
-13.
+13. Trigger the First Agent Run and Generate the Certificate Signing Request
 
 <img width="560" height="206" alt="image" src="https://github.com/user-attachments/assets/c1eb6072-eca0-40e2-8acf-eb9a2a3e34cb" />
 
-14.
+14. Sign the Agent Certificate on the Management Server
 
 <img width="560" height="238" alt="image" src="https://github.com/user-attachments/assets/56c85366-337b-4b8f-b18c-7270e7942fd2" />
 
-
-15.
+15. Verify the Agent Connects Successfully
 
 <img width="561" height="266" alt="image" src="https://github.com/user-attachments/assets/d848e256-417c-42ed-8992-cf22bfe5ae71" />
+
+- Explain in your own words what happens between the agent generating a private key and the first successful catalog application. What is the role of the Puppet CA?
+  - The puppet CA authorises certificates
+- Why does the puppet require manual certificate signing by default? 
 
 16.
 
