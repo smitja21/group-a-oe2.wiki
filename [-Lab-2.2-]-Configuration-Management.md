@@ -105,13 +105,19 @@ a line with the SSL key and CSR lines didn't appear below shows the certificate,
 <img width="561" height="266" alt="image" src="https://github.com/user-attachments/assets/d848e256-417c-42ed-8992-cf22bfe5ae71" />
 
 - Explain in your own words what happens between the agent generating a private key and the first successful catalog application. What is the role of the Puppet CA?
-  - The puppet CA authorises certificates
-- Why does the puppet require manual certificate signing by default? 
+  - The agent will generate the private key and sends a request (certificate signing request) to the server with its FQDN.
+  - Either manually through a human's action or the autosign policy on the master, the request will be verified before it is signed.
+  - The Puppet CA (certificate authority) authorises certificates.
+- Why does the puppet require manual certificate signing by default? What are the risks of enabling autosigning for all agents?
+  - It is a security precaution. The person can verify the certificate request by the fingerprint as an extra precaution, in case an attacker has a legitimate certname, where autosigning would overlook this as it is only verifying the certname.
+- What command would you run to revoke the certificate of a node that has been decommissioned? Why is revoking (not just deleting) the certificate important?
+  - sudo puppetserver ca revoke --certname [certname]
+  - Revoking returns that certname back to no longer trusted
 
-16.
 
-<img width="559" height="151" alt="image" src="https://github.com/user-attachments/assets/db08a715-0ea0-4a2f-a32a-3b443c665758" />
+16. Connect remaining agents
 
+<img width="560" height="180" alt="image" src="https://github.com/user-attachments/assets/98d2b47f-2116-4eb1-8968-da2ed2de9429" />
 
 ## Section 4: Writing Your First Manifest — Package Management
 
