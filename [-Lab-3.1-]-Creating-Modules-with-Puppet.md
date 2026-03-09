@@ -231,6 +231,44 @@ It dynamically checks the system and correcting any differences between the conf
 | backup-a | Applied | Applied | N/A |
 | mgmt-a | Applied | Applied | N/A |
 
+## Task 10: Deliberately break and repair a managed resource
+
+1. Manually corrupt the sudoers file by simulating a misconfiguration of permissions
+2. Run puppet agent again
+3. Check permissions again
+
+<img width="677" height="484" alt="image" src="https://github.com/user-attachments/assets/67740edc-cce1-42a7-b47b-e615b1797fcb" />
+
+1. What did puppet do to the sudoers file
+
+
+```
+group-a@db-a:~$ sudo puppet agent --no-daemonize --verbose --onetime
+sudo: /etc/sudoers is world writable
+sudo: error initializing audit plugin sudoers_audit
+group-a@db-a:~$ sudo puppet agent --no-daemonize --verbose --onetime
+[sudo] password for group-a:
+Info: Refreshing CA certificate
+Info: CA certificate is unmodified, using existing CA certificate
+Info: Refreshing CRL
+Info: CRL is unmodified, using existing CRL
+Info: Using environment 'production'
+Info: Retrieving pluginfacts
+Info: Retrieving plugin
+Notice: Requesting catalog from mgmt-a.oe2.org.nz:8140 (10.2.0.4)
+Notice: Catalog compiled by mgmt-a.oe2.org.nz
+Info: Caching catalog for db-a.oe2.org.nz
+Info: Applying configuration version '1773094334'
+Notice: Applied catalog in 0.45 seconds
+group-a@db-a:~$ ls -l /etc/sudoers
+-r--r----- 1 root root 1671 Mar  9 19:59 /etc/sudoers
+group-a@db-a:~$
+```
+
+2. Try a different break on db-a
+
+<img width="729" height="461" alt="image" src="https://github.com/user-attachments/assets/6b557641-d337-46fd-b227-006377bc11bf" />
+
 # Part 4: Refactor with a Default Node and Common Class
 
 ## Task 11: Use a common class to group shared modules
@@ -245,9 +283,16 @@ It dynamically checks the system and correcting any differences between the conf
 
 3. Run the agent on all nodes again 
 
-> [!WARNING]
-> db-a needs fixing
+<img width="854" height="682" alt="image" src="https://github.com/user-attachments/assets/46aa5484-5bae-417f-922f-6da7beff2b32" />
+
+
+> [!IMPORTANT]
+> `$MODPATH` only saves for the current session, so put it in `.bashrc` so `$MODPATH` transfers between sessions.
 
 <img width="769" height="280" alt="image" src="https://github.com/user-attachments/assets/aeb69050-f373-412b-8bdd-a5151a7f579b" />
+<img width="752" height="816" alt="image" src="https://github.com/user-attachments/assets/63142831-3cf9-43ba-8452-2c481df35528" />
+
+_The issue was that without `$MODPATH`, the common module was saved in the wrong directory_
+
 
 
