@@ -269,6 +269,10 @@ group-a@db-a:~$
 
 <img width="729" height="461" alt="image" src="https://github.com/user-attachments/assets/6b557641-d337-46fd-b227-006377bc11bf" />
 
+3. When might this behaviour be useful and when might it be problematic?
+
+It would be useful in scenarios where unintentional changes are made in other servers like db-a which are then overwritten. In other scenarios, when a change was required and they had no permission/access to the management server, it would be problematic because their changes would be overwritten.
+
 # Part 4: Refactor with a Default Node and Common Class
 
 ## Task 11: Use a common class to group shared modules
