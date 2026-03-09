@@ -61,6 +61,9 @@ group-a@mgmt-a:~$
 <img width="609" height="278" alt="image" src="https://github.com/user-attachments/assets/0a6eef22-e065-4d9a-b4da-30ad68959fd1" />
 
 
+***
+
+
 # Part 2: Understanding Templates -- From Static to Dynamic
 
 1. Run sudo facter
@@ -100,4 +103,132 @@ networking.hostname, is app-a - Different.
 networking.ip, is 10.2.0.5 - Different 
  
 While the os.distro,description is the same as db-a: Ubuntu 24.04.4 LTS 
+
+## Task 6: Create the motd module using an ERB template
+
+1. Create the module structure then create the ERB template
+
+<img width="800" height="245" alt="image" src="https://github.com/user-attachments/assets/35c992e1-916b-4779-991e-35255b5d131b" />
+
+2. Create init.pp for the motd module
+
+<img width="910" height="314" alt="image" src="https://github.com/user-attachments/assets/04fe35f9-d361-4452-9179-3959b1421548" />
+
+
+## Task 7: Apply the motd module to all nodes
+
+1. `inlude motd` to every node in `site.pp`
+
+<img width="800" height="394" alt="image" src="https://github.com/user-attachments/assets/c426dc10-4363-469d-a37f-76a663e85ff2" />
+
+
+2. Trigger manual agent run on db-a and app-a
+
+<img width="984" height="248" alt="image" src="https://github.com/user-attachments/assets/bf2c4050-0bf1-48ca-83cd-15d1835acb84" />
+
+<img width="650" height="290" alt="image" src="https://github.com/user-attachments/assets/37b16b4d-a309-4206-bfbb-56cd265bb18e" />
+
+3.1. What is the difference between content of `etc/motd` db-a and app-a
+
+```
+group-a@db-a:~$ cat /etc/motd
+########################################################
+# db-a
+# IP Address : 10.2.0.7
+# OS : Ubuntu 24.04.4 LTS
+#
+# This system is managed by Puppet.
+# Unauthorised access is prohibited.
+# Do not edit /etc/motd manually - changes will be
+# overwritten on the next Puppet run.
+########################################################
+group-a@db-a:~$
+```
+
+
+```group-a@app-a:~$ cat /etc/motd
+########################################################
+# app-a
+# IP Address : 10.2.0.5
+# OS : Ubuntu 24.04.4 LTS
+#
+# This system is managed by Puppet.
+# Unauthorised access is prohibited.
+# Do not edit /etc/motd manually - changes will be
+# overwritten on the next Puppet run.
+########################################################
+group-a@app-a:~$
+```
+
+
+Difference is hostname and IP address
+
+3.2
+
+
+```group-a@db-a:~$ sudo puppet agent --no-daemonize --verbose --onetime
+Info: Refreshing CA certificate
+Info: CA certificate is unmodified, using existing CA certificate
+Info: Refreshing CRL
+Info: CRL is unmodified, using existing CRL
+Info: Using environment 'production'
+Info: Retrieving pluginfacts
+Info: Retrieving plugin
+Notice: Requesting catalog from mgmt-a.oe2.org.nz:8140 (10.2.0.4)
+Notice: Catalog compiled by mgmt-a.oe2.org.nz
+Info: Caching catalog for db-a.oe2.org.nz
+Info: Applying configuration version '1773088411'
+Notice: /Stage[main]/Motd/File[/etc/motd]/content: content changed '{sha256}b5209a74f1c3e0797f17f8126f533972e842e41df157efdda4783acc87812421' to '{sha256}ebce86c4b9a5652775e0f3d77894b5e9aecf45b0fd31d54cb72a450efad52ed6' (corrective)
+Notice: Applied catalog in 0.53 seconds
+group-a@db-a:~$
+```
+
+ 
+Has reapplied config:
+
+
+```group-a@db-a:~$ cat /etc/motd
+########################################################
+# db-a
+# IP Address : 10.2.0.7
+# OS : Ubuntu 24.04.4 LTS
+#
+# This system is managed by Puppet.
+# Unauthorised access is prohibited.
+# Do not edit /etc/motd manually - changes will be
+# overwritten on the next Puppet run.
+########################################################
+group-a@db-a:~$
+```
+
+
+3.3. What does this say about how puppet enforces the desired state?
+
+It dynamically checks the system and correcting any differences between the config and its current state
+
+***
+
+# Part 3: Expand to All Nodes
+
+## Task 8: Register all agents with the Puppet Server
+
+1. Ensure certificates requests have been signed between agents to allow for communication.
+
+<img width="555" height="332" alt="image" src="https://github.com/user-attachments/assets/e2b55fee-4509-4f0b-a003-d32ab794afb3" />
+
+## Task 9: Add the sudo module to remaining Linux nodes
+
+1. Apply the `include sudo` on each node in site.pp
+
+<img width="692" height="612" alt="image" src="https://github.com/user-attachments/assets/25e8d8de-cabe-4692-9e39-d99ffe4d5e3a" />
+
+2. Complete this table after running on all four nodes:
+
+| Node | Sudo Applied | MOTD Applied | Errors |
+|:---:|:---:|:---:|:---:|
+| db-a | Applied | Applied | N/A |
+| app-a | Applied | Applied | N/A |
+| backup-a | Applied | Applied | N/A |
+| mgmt-a | Applied | Applied | N/A |
+
 
