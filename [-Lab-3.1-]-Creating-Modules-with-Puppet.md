@@ -231,4 +231,23 @@ It dynamically checks the system and correcting any differences between the conf
 | backup-a | Applied | Applied | N/A |
 | mgmt-a | Applied | Applied | N/A |
 
+# Part 4: Refactor with a Default Node and Common Class
+
+## Task 11: Use a common class to group shared modules
+
+1. in init.pp, add a module
+
+<img width="653" height="173" alt="image" src="https://github.com/user-attachments/assets/87c50f27-4652-4fd1-b9bc-a528313ef8c5" />
+
+2. in site.pp the nodes can be simplified by only including the common module that contains the other modules
+
+<img width="703" height="621" alt="image" src="https://github.com/user-attachments/assets/4a61d2cf-d1e4-4443-8478-11466d496d75" />
+
+3. Run the agent on all nodes again 
+
+> [!WARNING]
+> db-a needs fixing
+
+<img width="769" height="280" alt="image" src="https://github.com/user-attachments/assets/aeb69050-f373-412b-8bdd-a5151a7f579b" />
+
 
