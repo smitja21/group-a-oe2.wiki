@@ -289,7 +289,6 @@ It would be useful in scenarios where unintentional changes are made in other se
 
 <img width="854" height="682" alt="image" src="https://github.com/user-attachments/assets/46aa5484-5bae-417f-922f-6da7beff2b32" />
 
-
 > [!IMPORTANT]
 > `$MODPATH` only saves for the current session, so put it in `.bashrc` so `$MODPATH` transfers between sessions.
 
@@ -298,5 +297,16 @@ It would be useful in scenarios where unintentional changes are made in other se
 
 _The issue was that without `$MODPATH`, the common module was saved in the wrong directory_
 
+1. If you needed to add a new module (e.g. include ntp) to every node, how many files do you need to edit with the refactored structure vs the original?
+
+In the original it would be four nodes (five if you include the default). Using the efficient refactored structure, only one node (the common module) needs the include ntp because the other nodes already use include common.
+
+2. What is the purpose of node default in site.pp? Under what circumstances would a node match the default block?
+
+If a node is not manually specified, then it will still use common module.
+
+3. What potential risk exists in automatically applying the default node definition to every unknown node? How might you mitigate this in a production environment?
+
+For example, if `include sudo` is included in a module and then is applied in the default node, then any unknown node will now have superuser permissions. 
 
 
