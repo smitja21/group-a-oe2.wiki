@@ -1,4 +1,5 @@
-Ticket link: https://request.op-bit.nz/Ticket/Display.html?id=33
+> [!NOTE]
+> [Ticket #33: Deploy and Manage MariaDB using Puppet on db-x](https://request.op-bit.nz/Ticket/Display.html?id=33)
 
 > Node the module mariadb file has been uploaded in the repo
 
