@@ -1,3 +1,8 @@
+> [!NOTE]
+> [Ticket #21: Deploy Puppet Infrastructure and Implement Initial Configuration](https://request.op-bit.nz/Ticket/Display.html?id=21) \
+> Referred to by: \
+> [Ticket #27: Configuring puppet on mgmt server](https://request.op-bit.nz/Ticket/Display.html?id=27)
+
 > [!IMPORTANT] 
 > This page needs formatting.
 
