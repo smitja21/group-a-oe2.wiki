@@ -1,3 +1,7 @@
+Ticket link: https://request.op-bit.nz/Ticket/Display.html?id=33
+
+> Node the module mariadb file has been uploaded in the repo
+
 ## Part 1: Module Structure and Manifests
 
 ### Task 1: Verify prerequisites and create the module structure
