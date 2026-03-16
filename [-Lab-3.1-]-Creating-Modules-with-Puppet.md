@@ -1,3 +1,6 @@
+> [!NOTE]
+> [Ticket #28: Deploy Puppet Modules for Sudo and MOTD Configuration](https://request.op-bit.nz/Ticket/Display.html?id=28)
+
 # Build the sudo Module
 
 ## Task 1: Verify prerequisites
