@@ -5,7 +5,7 @@ For either scenario, a second ticket should be created and assigned to another t
 A second ticket should be created that is similar to the original ticket.
 
 Within the original ticket:
-- The person who claims it should describe what portion of the work they completed.
+- The person who claims it should describe what portion of the work they completed and what the other person has completed, so the manager is easily able to see what's been achieved overall.
 
 Within the second ticket:
 - The other team member should document the work they completed.
