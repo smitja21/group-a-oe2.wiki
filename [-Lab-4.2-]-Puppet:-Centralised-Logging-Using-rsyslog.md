@@ -225,3 +225,54 @@ backup-a: \
 <img width="741" height="77" alt="image" src="https://github.com/user-attachments/assets/b038cf7a-4085-43ac-ae2a-3a63fd72b9f9" />
 
 ***
+
+````
+1. When you deleted the config file and ran Puppet, what did the agent output show?
+Did it recreate the file and restart rsyslog?
+
+group-a@db-a:~$ sudo puppet agent --no-daemonize --verbose --onetime
+Info: Refreshing CA certificate
+Info: CA certificate is unmodified, using existing CA certificate
+Info: Refreshing CRL
+Info: CRL is unmodified, using existing CRL
+Info: Using environment 'production'
+Info: Retrieving pluginfacts
+Info: Retrieving plugin
+Notice: Requesting catalog from mgmt-a.oe2.org.nz:8140 (10.2.0.4)
+Notice: Catalog compiled by mgmt-a.oe2.org.nz
+Info: Caching catalog for db-a.oe2.org.nz
+Info: Applying configuration version '1773873205'
+Notice: /Stage[main]/Logging::Config/File[/etc/rsyslog.d/90-puppet-managed.conf]                            /ensure: defined content as '{sha256}eff9cdfc92d26580b7496a069cf3f2d89dbd729a852                            88eec9fd76c884a364ae4' (corrective)
+Info: Class[Logging::Config]: Scheduling refresh of Class[Logging::Service]
+Info: Class[Logging::Service]: Scheduling refresh of Service[rsyslog]
+Notice: /Stage[main]/Logging::Service/Service[rsyslog]: Triggered 'refresh' from                             1 event
+Notice: Applied catalog in 0.85 seconds
+
+2. In a real production environment with 50 servers, a sysadmin might delete the forwarding
+config on one machine to “temporarily stop log noise”. Without Puppet, how
+would you discover this had happened? With Puppet, what happens automatically?
+
+3. How does having all logs centralised on mgmt-x change the way you would investigate
+an incident compared to SSHing into each node separately?
+
+````
+
+```
+1. Module tree — output of find $MODPATH/logging -type f.
+
+group-a@mgmt-a:~$ find $MODPATH/logging -type f
+/opt/puppetlabs/puppet/modules/logging/templates/rsyslog.conf.erb
+/opt/puppetlabs/puppet/modules/logging/manifests/config.pp
+/opt/puppetlabs/puppet/modules/logging/manifests/init.pp
+/opt/puppetlabs/puppet/modules/logging/manifests/service.pp
+
+2. All manifests — contents of init.pp, config.pp, service.pp.
+
+3. ERB template — contents of templates/rsyslog.conf.erb.
+
+4. Rendered configs — cat /etc/rsyslog.d/90-puppet-managed.conf from mgmt-a
+and from db-a side by side, showing the server vs client difference.
+
+```
+
+<img width="1566" height="529" alt="image" src="https://github.com/user-attachments/assets/db7ad5d0-b310-4635-b700-1e8786bfa7df" />
