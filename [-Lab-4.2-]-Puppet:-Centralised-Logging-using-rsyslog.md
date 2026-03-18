@@ -142,13 +142,41 @@ ff02::3 ip6-allhosts
 127.0.1.1    mgmt-a
 group-a@mgmt-a:~$
 
-2. 
+2. What does the target line in the client block resolve to? The template uses
+@log_server, which comes from the $log_server class parameter in config.pp. What
+is its default value, and how does /etc/hosts (configured in Lab 2.2) make this short
+hostname resolvable without requiring a DNS server?
+
 because we have this set it doesn't require dns:
  
 10.2.0.4 mgmt-a.oe2.org.nz mgmt.-a
 
-2.
-3.
+3. Why is TCP preferred over UDP for log forwarding in a monitoring context? What
+happens to UDP log messages if the server is temporarily unavailable?
+ 
+TCP checks if the message is delivered while UDP just sends the message and isn't worried if it's revived. If the server is unavailable the message will be lost
 
+## Part 3: Apply the Module and Verify
+
+### Task 6: Add the module to site.pp
+
+<img width="931" height="181" alt="image" src="https://github.com/user-attachments/assets/d2c6626b-bc22-4503-912c-6bd714bb1c2f" />
+
+### Task 7: Apply to mgmt-a first, then all agents
+
+1. Configuration for mgmt-a
+
+<img width="941" height="453" alt="image" src="https://github.com/user-attachments/assets/3f67d954-f07b-4fcb-8660-e3ed1d100eb6" />
+
+2. Refreshing certificates for client servers.
+
+db-a: \
+<img width="560" height="330" alt="image" src="https://github.com/user-attachments/assets/91eb76a0-274d-4e1b-aede-946b8ac7a185" />
+
+app-a: \
+<img width="722" height="304" alt="image" src="https://github.com/user-attachments/assets/3cfeca6d-bc5e-4cfc-9021-7a170a68f984" />
+
+backup-a: \
+<img width="556" height="316" alt="image" src="https://github.com/user-attachments/assets/ea6ca55e-3d7b-4fb3-9380-9866c14352c8" />
 
 
