@@ -187,3 +187,41 @@ backup-a: \
 
 <img width="734" height="98" alt="image" src="https://github.com/user-attachments/assets/d93b2ca2-5ee7-4eaf-8592-f147d4b7b40a" />
 
+### Task 8: Verify live log forwarding between nodes
+
+<img width="1079" height="557" alt="image" src="https://github.com/user-attachments/assets/470fa695-ae84-4527-be1b-9c51167eecbf" />
+
+<img width="490" height="619" alt="image" src="https://github.com/user-attachments/assets/a334463b-06c8-402f-a278-9b7f5a1b066d" />
+
+## Part 4: Interpreting Aggregated Logs
+
+### Task 9: Read and interpret real log entries from multiple nodes
+
+<img width="706" height="440" alt="image" src="https://github.com/user-attachments/assets/0d7ad878-58ae-46cf-95a0-a59fcd5e012b" />
+
+<img width="982" height="994" alt="image" src="https://github.com/user-attachments/assets/a843c48f-a530-463c-931d-34224faa3bcf" />
+
+<img width="605" height="41" alt="image" src="https://github.com/user-attachments/assets/f1f4f128-1e01-4206-b123-0e4d9297d1f2" />
+
+<img width="865" height="174" alt="image" src="https://github.com/user-attachments/assets/4d62f25e-f7e6-4a21-a4e3-9e0c3c288253" />
+
+
+***
+
+1. On db-x, manually delete the rsyslog drop-in config:
+
+<img width="554" height="108" alt="image" src="https://github.com/user-attachments/assets/cc96508e-a180-43b1-a5c2-56b2cd2adb5f" />
+
+<img width="706" height="64" alt="image" src="https://github.com/user-attachments/assets/c712eaf0-2aab-4c12-85db-461c6b6a016c" />
+
+2. Run the Puppet agent on db-a:
+
+<img width="574" height="326" alt="image" src="https://github.com/user-attachments/assets/9e21c072-0c55-49f0-864a-b8160bab0d2a" />
+
+<img width="618" height="75" alt="image" src="https://github.com/user-attachments/assets/4572a0be-c08d-411c-9398-d229d2ccd3a8" />
+
+3. Verify forwarding is restored:
+
+<img width="741" height="77" alt="image" src="https://github.com/user-attachments/assets/b038cf7a-4085-43ac-ae2a-3a63fd72b9f9" />
+
+***
