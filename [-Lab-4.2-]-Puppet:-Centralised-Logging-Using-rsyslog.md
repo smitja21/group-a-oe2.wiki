@@ -179,4 +179,11 @@ app-a: \
 backup-a: \
 <img width="556" height="316" alt="image" src="https://github.com/user-attachments/assets/ea6ca55e-3d7b-4fb3-9380-9866c14352c8" />
 
+3. Send a test log from the client server
+
+<img width="529" height="18" alt="image" src="https://github.com/user-attachments/assets/7992cb0c-7a5e-4620-9954-7e095688b868" />
+
+4. Logs should forward to mgmt-a
+
+<img width="734" height="98" alt="image" src="https://github.com/user-attachments/assets/d93b2ca2-5ee7-4eaf-8592-f147d4b7b40a" />
 
