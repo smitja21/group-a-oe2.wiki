@@ -1,7 +1,8 @@
 | Command | Function | Notes
 |:---:|:---:|:---:|
-| => |
-| ~> | Left will reload right on change |
+| => | apply left to right with no refresh | used in 4.1, install precedes config, that precedes service |
+| ~> | apply left to right then refresh right when a change is made to left |
+| $MODPATH | alias | currently set as: /opt/
 | `daemonize` | runs in the background | --no-daemonize means do not run in background
 | rsyslog | a rocket-fast system for log processing | pre-installed on Ubuntu 22.04 and 24.04 |
 
