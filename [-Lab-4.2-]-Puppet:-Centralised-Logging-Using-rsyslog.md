@@ -1,3 +1,6 @@
+> [!NOTE]
+> [Ticket #38: Centralised Logging with Puppet](https://request.op-bit.nz/Ticket/Display.html?id=38)
+
 If an issue occurs on a server, each machine holds its own system logs. Centralised logging allows us to avoid SSHing into each machine by moving it to a single server as they log.
 
 # Part 1: Module Structure and Manifests
