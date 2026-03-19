@@ -4,5 +4,6 @@
 | ~> | apply left to right then refresh right when a change is made to left |
 | $MODPATH | alias | currently set as: /opt/
 | `daemonize` | runs in the background | --no-daemonize means do not run in background
+| init.pp | entry file | must exist in every module |
 | rsyslog | a rocket-fast system for log processing | pre-installed on Ubuntu 22.04 and 24.04 |
 
