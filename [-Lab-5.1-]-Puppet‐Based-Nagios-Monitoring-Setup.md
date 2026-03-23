@@ -188,3 +188,15 @@ Nothing changed as everything was correctly applied previously; if something did
 
 ## Task 12: Log in to the Nagios web dashboard
 
+## Task 13
+
+1. Take a screenshot of the Nagios web interface showing the host list. Does dbx.
+oe2.org.nz appear? What is its current status? (It may show as PENDING for the
+first few minutes while Nagios runs its initial checks.)
+
+<img width="2532" height="1170" alt="image" src="https://github.com/user-attachments/assets/4ce2b3d2-b74c-4046-84ea-19e5863f557e" />
+
+2. Click on db-x in the host list. What information does Nagios display about it? Can
+you find the check-host-alive check and its last result?
+
+
