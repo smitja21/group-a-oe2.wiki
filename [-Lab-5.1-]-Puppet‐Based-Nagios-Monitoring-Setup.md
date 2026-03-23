@@ -29,5 +29,32 @@ Task 1: Install the Puppet Nagios Core module on mgmt-a
 
 Had an error was include was spelt with an s. Was resolved and worked as expected after
 
-<img width="726" height="275" alt="image" src="https://github.com/user-attachments/assets/dc38e500-6d45-4486-a15d-2b5780f5c30e" />
+<img width="1038" height="314" alt="image" src="https://github.com/user-attachments/assets/677bb54a-749a-4d6d-84c5-3bdb309ad537" />
 
+<img width="213" height="150" alt="image" src="https://github.com/user-attachments/assets/1df296e7-d48d-4107-94f2-6fa37f5a4ad7" />
+
+Service and Config was yet to be setup, it needed to be commented out
+
+<img width="213" height="150" alt="image" src="https://github.com/user-attachments/assets/12849b83-472f-487a-a471-050e86e057ab" />
+
+<img width="854" height="59" alt="image" src="https://github.com/user-attachments/assets/43b66f71-5985-4fff-938b-0431303d8acb" />
+
+1. Paste the output of id nagios. What UID was assigned? Note that Puppet did not
+create this user — which command confirms that?
+
+group-a@mgmt-a:~$ id nagios
+uid=116(nagios) gid=126(nagios) groups=126(nagios)
+
+UID stands for unique identifier
+
+group-a@mgmt-a:~$ getent passwd nagios
+nagios:x:116:126::/var/lib/nagios:/usr/sbin/nologin
+group-a@mgmt-a:~$
+
+Shows the user was created independently
+
+2. Can you access http://<your-server-ip>/nagios4 in a browser? What do you
+see? (You cannot log in yet — the password file does not exist.)
+
+3. Was the a2enmod cgi exec resource applied? How can you tell from the agent run
+output?
