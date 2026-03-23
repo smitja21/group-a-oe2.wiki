@@ -116,7 +116,75 @@ Who writes files into this directory, and why does that determine the group owne
 
 <img width="654" height="69" alt="image" src="https://github.com/user-attachments/assets/54a83205-ad72-4fd7-8b7d-5b2a20e57456" />
 
+Due to an issue in the config, I had to change db-x to db-a
+
+<img width="653" height="373" alt="image" src="https://github.com/user-attachments/assets/8630077d-6867-4394-a4ce-b46bc097deac" />
+
+<img width="707" height="364" alt="image" src="https://github.com/user-attachments/assets/7cc3f1f3-ea8f-4a06-b380-7a36995a4e85" />
+
+<img width="935" height="215" alt="image" src="https://github.com/user-attachments/assets/1e151a6e-b2c8-4440-aa21-0815f43b02b6" />
+
+<img width="916" height="344" alt="image" src="https://github.com/user-attachments/assets/adaf7333-6b2a-428f-8674-469aef97186a" />
+
+1. Paste the output of sudo systemctl status nagios4. Is it active (running)?
+
+group-a@mgmt-a:/opt/puppetlabs/puppet/modules/nagios/manifests$ sudo systemctl status nagios4
+● nagios4.service - nagios4
+     Loaded: loaded (/lib/systemd/system/nagios4.service; enabled; vendor preset: enabled)
+     Active: active (running) since Mon 2026-03-23 21:13:49 UTC; 18min ago
+       Docs: man:nagios4
+    Process: 166801 ExecStartPre=sh -c nagiospipe=$$(sed -n "s/^command_file=\(.*\)/\1/p" ${NAGIOSCFG}>
+   Main PID: 166803 (nagios4)
+      Tasks: 6 (limit: 4692)
+     Memory: 22.2M
+        CPU: 391ms
+     CGroup: /system.slice/nagios4.service
+             ├─166803 /usr/sbin/nagios4 /etc/nagios4/nagios.cfg
+             ├─166805 /usr/sbin/nagios4 --worker /var/lib/nagios4/rw/nagios.qh
+             ├─166806 /usr/sbin/nagios4 --worker /var/lib/nagios4/rw/nagios.qh
+             ├─166807 /usr/sbin/nagios4 --worker /var/lib/nagios4/rw/nagios.qh
+             ├─166808 /usr/sbin/nagios4 --worker /var/lib/nagios4/rw/nagios.qh
+             └─166809 /usr/sbin/nagios4 /etc/nagios4/nagios.cfg
+
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: wproc: Registry request: name=Core Worker 166808;pi>
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: wproc: Registry request: name=Core Worker 166807;pi>
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: wproc: Registry request: name=Core Worker 166808;pi>
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: wproc: Registry request: name=Core Worker 166807;pi>
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: wproc: Registry request: name=Core Worker 166806;pi>
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: wproc: Registry request: name=Core Worker 166806;pi>
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: Warning: Host 'db-a.oe2.org.nz' has no default cont>
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: Warning: Host 'db-a.oe2.org.nz' has no default cont>
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: Successfully launched command file worker with pid >
+Mar 23 21:13:49 mgmt-a.oe2.org.nz nagios4[166803]: Successfully launched command file worker with pid >
+lines 1-27/27 (END)
 
 
+Yes it's running
 
+2. Paste the last 10 lines of /var/log/nagios4/nagios.log. Can you find a line
+
+group-a@mgmt-a:~$ tail -n 10  /var/log/nagios4/nagios.log
+[1774300429] qh: core query handler registered
+[1774300429] qh: echo service query handler registered
+[1774300429] qh: help for the query handler registered
+[1774300429] wproc: Successfully registered manager as @wproc with query handler
+[1774300429] wproc: Registry request: name=Core Worker 166805;pid=166805
+[1774300429] wproc: Registry request: name=Core Worker 166808;pid=166808
+[1774300429] wproc: Registry request: name=Core Worker 166807;pid=166807
+[1774300429] wproc: Registry request: name=Core Worker 166806;pid=166806
+[1774300429] Warning: Host 'db-a.oe2.org.nz' has no default contacts or contactgroups defined!
+[1774300429] Successfully launched command file worker with pid 166809
+
+
+indicating Nagios successfully read the configuration and started monitoring?
+3. Run the agent a second time. Does anything change? Why should nothing change on
+a correctly configured system?
+
+<img width="933" height="381" alt="image" src="https://github.com/user-attachments/assets/0f71ea4d-0e73-4fef-b394-bfd4fe3a9062" />
+
+Nothing changed as everything was correctly applied previously; if something did change, there may be something changing config where it should be modified in Puppet instead.
+
+# Part 3: Access and Interpret the Web Interface
+
+## Task 12: Log in to the Nagios web dashboard
 
