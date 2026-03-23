@@ -57,5 +57,9 @@ Shows the user was created independently
 2. Can you access http://<your-server-ip>/nagios4 in a browser? What do you
 see? (You cannot log in yet — the password file does not exist.)
 
+Was able to access but was required to skip ahead to task 8 and edit config to un restrict the ip
+
 3. Was the a2enmod cgi exec resource applied? How can you tell from the agent run
 output?
+
+
