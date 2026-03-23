@@ -62,4 +62,61 @@ Was able to access but was required to skip ahead to task 8 and edit config to u
 3. Was the a2enmod cgi exec resource applied? How can you tell from the agent run
 output?
 
+Was shown in logs when agent was ran. Where is shows that is was executed successfully
+
+# 3.2 Phase 2: Config Class
+
+## Task 6: Create the htpasswd.users file for the web interface
+
+<img width="674" height="94" alt="image" src="https://github.com/user-attachments/assets/7d706409-8c83-40d2-be19-1da621274479" />
+
+## Task 7: Copy the Nagios default config into the module
+
+<img width="662" height="75" alt="image" src="https://github.com/user-attachments/assets/dc1c35da-2f1d-41db-bade-47e3d443fac3" />
+
+## Task 8: Write config.pp
+
+<img width="660" height="249" alt="image" src="https://github.com/user-attachments/assets/86cbcfaa-e156-4627-8e39-f14b0c71df4a" />
+
+Task 9: Apply the config class and diagnose errors
+
+<img width="1248" height="381" alt="image" src="https://github.com/user-attachments/assets/e9e1c086-4a25-4a98-b0f6-e88e20d720a5" />
+
+After commenting out references to the service in the config.pp it then worked
+
+<img width="528" height="32" alt="image" src="https://github.com/user-attachments/assets/1840d8eb-c1e7-419c-897e-163272e20cb0" />
+
+<img width="458" height="31" alt="image" src="https://github.com/user-attachments/assets/265e1eb6-e55c-4c8b-9021-105a34f313a0" />
+
+<img width="503" height="213" alt="image" src="https://github.com/user-attachments/assets/5d453f07-4a4e-44af-9840-22fcb4b5c96b" />
+
+<img width="747" height="672" alt="image" src="https://github.com/user-attachments/assets/482e9dad-26af-4ae1-a432-1f082f257aec" />
+
+Permission errors fixed above, by giving correct perms and adding nagios to the puppet group
+
+sudo usermod -aG puppet nagios
+
+1. Document the output of cat /etc/nagios4/conf.d/ppt_hosts.cfg. What did
+Puppet generate? Does the syntax look like standard Nagios host definition format?
+
+2. Run sudo nagios4 -v /etc/nagios4/nagios.cfg. This validates the Nagios configuration
+without starting the daemon. Paste the final summary lines. Are there any
+errors?
+
+3. Why does the conf.d directory have group puppet rather than nagios or www-data?
+Who writes files into this directory, and why does that determine the group ownership?
+
+## Task 10: Write service.pp
+
+<img width="669" height="180" alt="image" src="https://github.com/user-attachments/assets/235b228d-fc70-4dc1-bff6-94167f1bc3b5" />
+
+## Task 11: Apply the complete module and verify
+
+<img width="734" height="272" alt="image" src="https://github.com/user-attachments/assets/da0b631d-03d4-4877-be63-d59d6ae4d4c0" />
+
+<img width="654" height="69" alt="image" src="https://github.com/user-attachments/assets/54a83205-ad72-4fd7-8b7d-5b2a20e57456" />
+
+
+
+
 
