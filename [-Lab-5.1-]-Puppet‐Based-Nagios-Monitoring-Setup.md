@@ -44,13 +44,16 @@ create this user — which command confirms that?
 
 ```
 group-a@mgmt-a:~$ id nagios
-uid=116(nagios) gid=126(nagios) groups=126(nagios)```
+uid=116(nagios) gid=126(nagios) groups=126(nagios)
+```
 
 UID stands for unique identifier
 
-```group-a@mgmt-a:~$ getent passwd nagios
+```
+group-a@mgmt-a:~$ getent passwd nagios
 nagios:x:116:126::/var/lib/nagios:/usr/sbin/nologin
-group-a@mgmt-a:~$```
+group-a@mgmt-a:~$
+```
 
 Shows the user was created independently
 
