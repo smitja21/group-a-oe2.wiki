@@ -1,5 +1,5 @@
 > [!NOTE]
-> [Ticket #38: Centralised Logging with Puppet](https://request.op-bit.nz/Ticket/Display.html?id=45)
+> [Ticket #45: Puppet-Based Nagios Monitoring Setup](https://request.op-bit.nz/Ticket/Display.html?id=45)
 
 # Part 1: Install the Puppet Nagios Plugin
 
