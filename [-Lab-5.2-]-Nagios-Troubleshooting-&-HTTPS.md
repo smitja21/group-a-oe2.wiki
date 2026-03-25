@@ -1,3 +1,6 @@
+> [!NOTE] 
+> [#51: Nagios Troubleshooting & HTTPS](https://request.op-bit.nz/Ticket/Display.html?id=51)
+
 ## Part 1: Systematic Diagnostic Workflow
 
 ### Task 1: Establish a working baseline before making changes
