@@ -108,7 +108,7 @@ group-a@mgmt-a:~$ curl -s ifconfig.me
 `
 Yes, they match.
 
-#### Task 4: Configure Apache with your group ServerName \
+#### Task 4: Configure Apache with your group ServerName 
 Apache must know the canonical hostname.
 
 1. Ensure the puppetlabs-stdlib module is installed
@@ -123,7 +123,7 @@ Apache must know the canonical hostname.
 
 <img width="666" height="106" alt="image" src="https://github.com/user-attachments/assets/d3e73a8c-78e8-4b73-9c91-52adbd800dbc" />
 
-### Task 5: Install certbot and test with a dry run \
+### Task 5: Install certbot and test with a dry run 
 Let's encrypt enforces a rate limit of 5 failed certificate requests per domain per hour. Staging dry-run uses a rate limited environment.
 
 1. First, check if it's installed
@@ -134,9 +134,17 @@ Let's encrypt enforces a rate limit of 5 failed certificate requests per domain 
 
 <img width="698" height="381" alt="image" src="https://github.com/user-attachments/assets/48669d02-5a8f-4d74-adfc-1ea0a4621747" />
 
-### Task 6: Obtain the certificate and enable HTTPS \
+### Task 6: Obtain the certificate and enable HTTPS
 Apache plugin configures Apache's virtual host automatically
 
 <img width="641" height="118" alt="image" src="https://github.com/user-attachments/assets/73bb5f9a-9edd-4e83-8ab5-1abe25e9fc3b" />
 
 [https://group-a.op-bit.nz/nagios4](https://group-a.op-bit.nz/nagios4)
+
+### Task 7: Enforce certificate renewal via Puppet
+
+1. Inside of nagios::service 
+
+<img width="946" height="335" alt="image" src="https://github.com/user-attachments/assets/c704900e-84bf-4540-b4e5-bd40c8580770" />
+
+
