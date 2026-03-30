@@ -342,3 +342,4 @@ failed. How does this compare to your manual check_mysql test?
 4. What does the HTTPS check show? Is the Nagios web interface correctly returning
 HTTP 401? What would a status of CRITICAL on this check tell an on-call engineer?
 
+We see status 200 showing that our check for status code 401 is passing. A critical would tell an on-call engineer there is an issue with the Nagios web interface.
