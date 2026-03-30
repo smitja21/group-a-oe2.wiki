@@ -172,6 +172,7 @@ Creating user nagios can authenticate with
 verify user was created
 
 <img width="476" height="88" alt="image" src="https://github.com/user-attachments/assets/eb7e414a-9664-4ac6-b849-43929b443bc4" />
+
 sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
 
 Had to change the bind-address to 0.0.0.0 to allow the connection from the other server
