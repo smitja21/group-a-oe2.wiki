@@ -189,6 +189,9 @@ Pulling changes from mgmt
 Now works
 
 
+Firewall rule was applied to allow connections from the mgmt server. Will need to be updated in future if other servers need access to db-a
+
+<img width="664" height="153" alt="image" src="https://github.com/user-attachments/assets/230b8385-70f2-4eae-bff5-bdfb628880a0" />
 
 
 
