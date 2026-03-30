@@ -193,5 +193,27 @@ Firewall rule was applied to allow connections from the mgmt server. Will need t
 
 <img width="664" height="153" alt="image" src="https://github.com/user-attachments/assets/230b8385-70f2-4eae-bff5-bdfb628880a0" />
 
+Paste the output of the manual check_mysql command. Does it show “DB OK”? If it
+fails, what error does it produce?
+
+group-a@mgmt-a:~$ sudo -u nagios /usr/lib/nagios/plugins/check_mysql -H db-a.oe2.org.nz -u nagios -p 'NagiosMonitor1'
+Uptime: 516  Threads: 1  Questions: 66  Slow queries: 0  Opens: 33  Open tables: 26  Queries per second avg: 0.127|Connections=35c;;; Open_files=58;;; Open_tables=26;;; Qcache_free_memory=16759592;;; Qcache_hits=0c;;; Qcache_inserts=0c;;; Qcache_lowmem_prunes=0c;;; Qcache_not_cached=27c;;; Qcache_queries_in_cache=0;;; Queries=66c;;; Questions=66c;;; Table_locks_waited=0c;;; Threads_connected=1;;; Threads_running=1;;; Uptime=516c;;;
+group-a@mgmt-a:~$
+
+If the check fails with “Access denied”, what does this tell you? How would you diagnose
+whether the issue is network, authentication, or the plugin itself?
+
+To see if it's a network issue we could ping the db server ip and port to see if we can access it.
+
+Authentication check we could verify user exists and login `mariadb -h db-a.oe2.org.nz -u nagios -p`
+
+Checking if it's a plugin issue, we could verify the service is running correctly and the command was entered in correctly.
+
+
+#### Step 3: Add the Nagios credentials file
+
+
+
+
 
 
