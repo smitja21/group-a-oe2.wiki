@@ -328,9 +328,16 @@ Take a screenshot of the host list.
 check create? (Remember: it is applied to a host group with multiple members.) Take a
 screenshot.
 
+<img width="756" height="169" alt="image" src="https://github.com/user-attachments/assets/75282c6e-f5c5-460d-a6df-443af2e4d885" />
+
+It created 4 SSH instances for each host. 
+
 3. What status does the MariaDB check show? If it shows CRITICAL or UNKNOWN,
 paste the output from the “Status Information” column — this tells you exactly why it
 failed. How does this compare to your manual check_mysql test?
+
+<img width="754" height="60" alt="image" src="https://github.com/user-attachments/assets/712e0073-db77-42f0-adc3-c60cae3df49f" />
+
 
 4. What does the HTTPS check show? Is the Nagios web interface correctly returning
 HTTP 401? What would a status of CRITICAL on this check tell an on-call engineer?
