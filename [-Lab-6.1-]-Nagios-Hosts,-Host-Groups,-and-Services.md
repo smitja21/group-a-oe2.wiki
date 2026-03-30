@@ -133,4 +133,35 @@ It is very similar, but it defines the hostgroup slightly different.
 ### Task 5: Pre-test all check plugins before declaring them in Puppet
 
 
+<img width="682" height="95" alt="image" src="https://github.com/user-attachments/assets/439c8bd4-9483-4d60-a254-2eb0a9babe92" />
 
+Testing SSH
+
+<img width="570" height="62" alt="image" src="https://github.com/user-attachments/assets/8424e6fe-509e-461d-8140-784b0602eeb8" />
+
+http test on mgmt-a
+
+<img width="609" height="332" alt="image" src="https://github.com/user-attachments/assets/613d32ea-7e25-45d6-a4ae-7f096be6d266" />
+
+testing mariadb-specific plugin
+ 
+For each SSH check, report the output. What does a successful result look like (exit code 0)? 
+Did the MariaDB TCP check (check_tcp -p 3306) succeed?
+group-a@mgmt-a:~$ sudo -u nagios /usr/lib/nagios/plugins/check_ssh db-a.oe2.org.nz
+SSH OK - OpenSSH_9.6p1 Ubuntu-3ubuntu13.14 (protocol 2.0) | time=0.014827s;;;0.000000;10.000000
+
+### Task 6: Define the SSH service check
+
+<img width="551" height="441" alt="image" src="https://github.com/user-attachments/assets/335c1baf-44da-40a0-90eb-897da96d1dec" />
+
+<img width="701" height="391" alt="image" src="https://github.com/user-attachments/assets/f4a69be5-c6ab-4b25-8309-75520cc879b4" />
+
+Appling ssh check
+
+<img width="752" height="544" alt="image" src="https://github.com/user-attachments/assets/a0ecd1fd-eee4-4b2a-bd18-6f0023a1c21b" />
+
+### Task 7: Define the MariaDB service check
+
+<img width="559" height="291" alt="image" src="https://github.com/user-attachments/assets/1bdac961-3ffc-4467-8fd6-20c7bb7d46d7" />
+
+Creating user nagios can authenticate with
