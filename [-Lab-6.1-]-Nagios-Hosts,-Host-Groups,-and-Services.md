@@ -52,6 +52,6 @@ Validated .pp files changed and applied puppet conifg
 
 all 4 hosts appear
 
-<img width="559" height="135" alt="image" src="https://github.com/user-attachments/assets/d59f5eb0-71a0-4503-bf9d-c26947c0378a" />
+<img width="567" height="726" alt="image" src="https://github.com/user-attachments/assets/598edde2-90e1-4019-a5b5-79536245d6bb" />
 
 Validate Nagios understands the config
