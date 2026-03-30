@@ -165,3 +165,15 @@ Appling ssh check
 <img width="559" height="291" alt="image" src="https://github.com/user-attachments/assets/1bdac961-3ffc-4467-8fd6-20c7bb7d46d7" />
 
 Creating user nagios can authenticate with
+
+
+<img width="564" height="129" alt="image" src="https://github.com/user-attachments/assets/6c2d9a05-527d-4a56-b9c4-0b9fd8dcb675" />
+
+verify user was created
+
+<img width="476" height="88" alt="image" src="https://github.com/user-attachments/assets/eb7e414a-9664-4ac6-b849-43929b443bc4" />
+sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+
+Had to change the bind-address to 0.0.0.0 to allow the connection from the other server
+
+
