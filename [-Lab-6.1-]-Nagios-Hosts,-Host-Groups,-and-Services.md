@@ -44,5 +44,14 @@ refactored config.pp
 
 defined resource type in monitored_host.pp
 
+<img width="562" height="599" alt="image" src="https://github.com/user-attachments/assets/0d71d27e-5e07-4c03-9f53-c6df3f9f8e90" />
 
+Validated .pp files changed and applied puppet conifg
 
+<img width="559" height="135" alt="image" src="https://github.com/user-attachments/assets/61cd56e7-2bf8-4a6a-a180-29ded6da1558" />
+
+all 4 hosts appear
+
+<img width="559" height="135" alt="image" src="https://github.com/user-attachments/assets/d59f5eb0-71a0-4503-bf9d-c26947c0378a" />
+
+Validate Nagios understands the config
