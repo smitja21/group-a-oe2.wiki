@@ -171,10 +171,24 @@ Creating user nagios can authenticate with
 
 verify user was created
 
-<img width="476" height="88" alt="image" src="https://github.com/user-attachments/assets/eb7e414a-9664-4ac6-b849-43929b443bc4" />
 
-sudo nano /etc/mysql/mariadb.conf.d/50-server.cnf
+<img width="954" height="508" alt="image" src="https://github.com/user-attachments/assets/01b04c13-0e11-4ed1-b90d-e938ed1cfe2f" />
 
 Had to change the bind-address to 0.0.0.0 to allow the connection from the other server
+
+group-a@mgmt-a:/opt/puppetlabs/puppet/modules/mariadb/files/etc/mysql/mariadb.conf.d$ sudo nano 50-server.cnf
+
+
+<img width="664" height="345" alt="image" src="https://github.com/user-attachments/assets/c8075546-ce56-46a2-b234-ab1263531a9b" />
+
+Pulling changes from mgmt
+
+<img width="1068" height="67" alt="image" src="https://github.com/user-attachments/assets/71dce66b-5f7a-46db-835e-f6935c840786" />
+
+
+Now works
+
+
+
 
 
