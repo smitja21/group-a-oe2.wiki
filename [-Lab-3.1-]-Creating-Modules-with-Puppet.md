@@ -67,7 +67,7 @@ group-a@mgmt-a:~$
 ***
 
 
-# Part 2: Understanding Templates -- From Static to Dynamic
+## Part 2: Understanding Templates -- From Static to Dynamic
 
 1. Run sudo facter
 
@@ -81,7 +81,7 @@ _This provides information/facts about the mode to the puppet server_
 
 _Facts in puppet code use dot notation in facter_
 
-## Task 5: Explore facts on the agent nodes
+### Task 5: Explore facts on the agent nodes
 
 1. SSH into db-a and run facter
 > pipe to less for shortened information `sudo facter | less`
@@ -107,7 +107,7 @@ networking.ip, is 10.2.0.5 - Different
  
 While the os.distro,description is the same as db-a: Ubuntu 24.04.4 LTS 
 
-## Task 6: Create the motd module using an ERB template
+### Task 6: Create the motd module using an ERB template
 
 1. Create the module structure then create the ERB template
 
@@ -118,7 +118,7 @@ While the os.distro,description is the same as db-a: Ubuntu 24.04.4 LTS
 <img width="910" height="314" alt="image" src="https://github.com/user-attachments/assets/04fe35f9-d361-4452-9179-3959b1421548" />
 
 
-## Task 7: Apply the motd module to all nodes
+### Task 7: Apply the motd module to all nodes
 
 1. `inlude motd` to every node in `site.pp`
 
