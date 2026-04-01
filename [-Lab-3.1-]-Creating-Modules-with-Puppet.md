@@ -211,15 +211,15 @@ It dynamically checks the system and correcting any differences between the conf
 
 ***
 
-# Part 3: Expand to All Nodes
+## Part 3: Expand to All Nodes
 
-## Task 8: Register all agents with the Puppet Server
+### Task 8: Register all agents with the Puppet Server
 
 1. Ensure certificates requests have been signed between agents to allow for communication.
 
 <img width="555" height="332" alt="image" src="https://github.com/user-attachments/assets/e2b55fee-4509-4f0b-a003-d32ab794afb3" />
 
-## Task 9: Add the sudo module to remaining Linux nodes
+### Task 9: Add the sudo module to remaining Linux nodes
 
 1. Apply the `include sudo` on each node in site.pp
 
@@ -234,7 +234,7 @@ It dynamically checks the system and correcting any differences between the conf
 | backup-a | Applied | Applied | N/A |
 | mgmt-a | Applied | Applied | N/A |
 
-## Task 10: Deliberately break and repair a managed resource
+### Task 10: Deliberately break and repair a managed resource
 
 1. Manually corrupt the sudoers file by simulating a misconfiguration of permissions
 2. Run puppet agent again
@@ -276,9 +276,9 @@ group-a@db-a:~$
 
 It would be useful in scenarios where unintentional changes are made in other servers like db-a which are then overwritten. In other scenarios, when a change was required and they had no permission/access to the management server, it would be problematic because their changes would be overwritten.
 
-# Part 4: Refactor with a Default Node and Common Class
+## Part 4: Refactor with a Default Node and Common Class
 
-## Task 11: Use a common class to group shared modules
+### Task 11: Use a common class to group shared modules
 
 1. in init.pp, add a module
 
