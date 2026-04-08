@@ -7,4 +7,5 @@
 | init.pp | entry file | must exist in every module |
 | rsyslog | a rocket-fast system for log processing | pre-installed on Ubuntu 22.04 and 24.04 |
 | site.pp location | where modules are enabled | /etc/puppetlabs/code/environments/production/manifests/site.pp
+| sudo puppet agent --no-daemonize --verbose --onetime | apply confirm from mgmt | pulls the config from the mgmt 
 
