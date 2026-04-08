@@ -15,11 +15,11 @@
 
 3. Check the puppet module state
 
-<img width="790" height="172" alt="image" src="https://github.com/user-attachments/assets/0f7ffb34-a377-48e9-bd0c-d41a35033016" />
+<img  alt="image" src="https://github.com/user-attachments/assets/0f7ffb34-a377-48e9-bd0c-d41a35033016" />
 
 4. Check apache modules loaded
 
-<img width="636" height="159" alt="image" src="https://github.com/user-attachments/assets/3dc13116-0307-483f-ab2a-acbb1cf74b93" />
+<img alt="image" src="https://github.com/user-attachments/assets/3dc13116-0307-483f-ab2a-acbb1cf74b93" />
 
 Output of `ls -la /etc/nagios4/` 
 
@@ -50,7 +50,7 @@ _No errors_
 
 ### 1.3 Enforce Authentication for All Access
 
-<img width="937" height="870" alt="image" src="https://github.com/user-attachments/assets/20914ff8-8f45-4dd6-aeec-860aef0d087f" />
+<img alt="image" src="https://github.com/user-attachments/assets/20914ff8-8f45-4dd6-aeec-860aef0d087f" />
 
 Authtype Digest will hash the credentials (both user and password) for added security.
 
@@ -58,11 +58,11 @@ Authtype Digest will hash the credentials (both user and password) for added sec
 
 Edit CGI configuration file in `/etc/nagios4/cgi.cfg` and set `use_authetication=`
 
-<img width="941" height="789" alt="image" src="https://github.com/user-attachments/assets/525a704a-fb7a-484d-9a86-5baa3409c460" />
+<img alt="image" src="https://github.com/user-attachments/assets/525a704a-fb7a-484d-9a86-5baa3409c460" />
 
 1.5 Apply the changes
 
-<img width="1080" height="2400" alt="image" src="https://github.com/user-attachments/assets/463c529a-febe-4afe-a3eb-8780b402a2fb" /> \
+<img width="auto" height="600" alt="image" src="https://github.com/user-attachments/assets/463c529a-febe-4afe-a3eb-8780b402a2fb" /> \
 _Shows that the authentication is working if the website is accessed without verifying credentials/login_
 
 ## Part 2: Expanding Monitoring with Service Checks
