@@ -164,6 +164,9 @@ Always test a check manually before declaring it in Puppet
 
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/fa26eee7-ab03-41ac-ad47-a7bbcb420273" />
 
+**_Document the output of all four check_nrpe commands against db-a. Which checks returned OK? Did any fail?_**
+Yes, at first. 
+
 ## Part 3: Add NRPE Service Checks to the Nagios Module
 
 ### Task 11: Add the NRPE host group and service checks to config.pp
