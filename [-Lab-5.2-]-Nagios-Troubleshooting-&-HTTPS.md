@@ -50,7 +50,7 @@ _No errors_
 
 ### 1.3 Enforce Authentication for All Access
 
-<img alt="image" src="https://github.com/user-attachments/assets/20914ff8-8f45-4dd6-aeec-860aef0d087f" />
+<img width="auto" height="600" alt="image" src="https://github.com/user-attachments/assets/20914ff8-8f45-4dd6-aeec-860aef0d087f" />
 
 Authtype Digest will hash the credentials (both user and password) for added security.
 
