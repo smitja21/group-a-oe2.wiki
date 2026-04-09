@@ -1,3 +1,6 @@
+> [!NOTE] 
+> [#63: NRPE Remote Nagios Check](https://request.op-bit.nz/Ticket/Display.html?id=63)
+
 Nagios Remote Plugin Executor (NRPE) is used for monitoring local system metrics like disk, load, users on remote infrastructure nodes.
 
 ## Part 1: Build the NRPE Puppet Module
