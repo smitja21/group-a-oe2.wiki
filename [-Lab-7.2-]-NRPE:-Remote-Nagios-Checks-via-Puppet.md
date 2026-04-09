@@ -101,9 +101,21 @@ Missing partition sda15 and sda16
 
 <img width="608" height="134" alt="image" src="https://github.com/user-attachments/assets/5f25d9dd-93a2-462f-9444-047c7704e593" />
 
+***
+
 4. Validate your template
 
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/677d8910-86e9-4c4c-8978-d6b4cb149cec" />
+
+
+
+
+
+**_The template sets `dont_blame_nrpe=0`. Look up what happens when this is set to 1. What attack becomes possible? Why is keeping it 0 a security best practice even though it limits what Nagios can pass to check commands?_** \
+According to the Nagios Support Knowledgebase, setting `dont_blame_nrpe` to 1 allows arguments to be received by external plugins. This is a security risk "due to possibilities of a malicious user finding a weakness and exploiting that weakness" [_NRPE - Configuring NRPE Commands To Accept Arguments_](https://support.nagios.com/kb/article/nrpe-configuring-nrpe-commands-to-accept-arguments-759.html)
+
+**_The ERB header uses `<%= @facts['networking']['hostname'] %>`. When Puppet applies the template to db-a and then to app-a, what will this line produce in each generated nrpe.cfg? Why is this useful for auditing which server a config file came from?_** \
+
 
 
 ### Task 5: Write the config class
