@@ -6,3 +6,8 @@
 | [Bitwarden](https://vault.bitwarden.com/#/login) | Password Manager |
 | Putty | SSH to Servers |
 | [NextCloud](https://nextcloud.joshuasmith.nz/) | Calendar |
+
+
+## Management Server
+
+The **configuration management server** enforces a desired state of infrastructure across all nodes for consistency using automation. Configuration management tools used are _declarative_ - meaning the sysadmin describes the end state and the tool determines the steps needed to reach it.
