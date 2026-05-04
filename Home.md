@@ -6,6 +6,7 @@
 | [Bitwarden](https://vault.bitwarden.com/#/login) | Password Manager |
 | Putty | SSH to Servers |
 | [NextCloud](https://nextcloud.joshuasmith.nz/) | Calendar |
+| [Slack](https://operationseng-rck5174.slack.com/) | Slack |
 
 
 ## Management Server
