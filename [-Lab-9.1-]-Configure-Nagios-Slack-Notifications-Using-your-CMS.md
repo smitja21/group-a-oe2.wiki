@@ -4,10 +4,12 @@
 ## Task 1: Set up the Slack plugin on the Nagios server
 
 <img width="562" height="361" alt="image" src="https://github.com/user-attachments/assets/7a28adef-fddb-4ef6-947f-57ad3c43a016" />
+
 Downloading nagios slack plugin and verifying 
 
 ## Task 2: Configure the plugin with the workspace credentials
 <img width="563" height="56" alt="image" src="https://github.com/user-attachments/assets/4f44a031-e053-432d-9c33-dffafd5d2dd4" />
+
 Added credentials to script, token has been covered since this is a public repo
 
 ## Task 3: Test the plugin manually before deploying via Puppet
@@ -116,6 +118,29 @@ define contactgroup {
 
 2. Trace the full notification chain for the SSH service check. Starting from “SSH check
 fails” step by step to “Slack message posted”:
+
+ssh plugin fails -> nagios soft fails for check -> after mutliple soft failures a hard failure is logged -> notification conditions met-> contact groups resolved (admins/slackgroup) -> notification script is trigged -> notifcation is posted in slack
+
+# Part 4: Test the Notifications End-to-End
+
+## Task 13: Verify the plugin works from the nagios user’s context
+
+<img width="559" height="318" alt="image" src="https://github.com/user-attachments/assets/1b93a3a5-aad8-4f4c-8e07-105b03201625" />
+
+<img width="370" height="80" alt="image" src="https://github.com/user-attachments/assets/4628b788-943e-4a20-8d88-21c66e312eb6" />
+
+**Did the test message appear in Slack? Was the exit code 0?**
+**If the test fails as the nagios user but worked as your own user earlier, what does this**
+**suggest about the problem?**
+
+Yes, it appeared in slack and the exit code was 0 `Exit code: 0`
+
+## Task 14: Trigger a real Nagios notification by forcing a check failure
+
+
+
+
+
 
 
 
