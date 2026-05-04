@@ -137,12 +137,47 @@ Yes, it appeared in slack and the exit code was 0 `Exit code: 0`
 
 ## Task 14: Trigger a real Nagios notification by forcing a check failure
 
+<img width="818" height="325" alt="image" src="https://github.com/user-attachments/assets/116e3a69-b135-4c10-9999-b614266db3de" />
+
+Shutting down SSH Service
+
+<img width="576" height="218" alt="image" src="https://github.com/user-attachments/assets/9e7e57d6-c6a2-4005-98b6-5e1666c2e8bc" />
+
+Captured in logs
+
+<img width="551" height="83" alt="image" src="https://github.com/user-attachments/assets/8be91fb1-a8ad-4b59-b3d3-8f15f905050a" />
+
+Nofication seen 
 
 
+****1. Take a screenshot of the Slack alert message that arrived in your channel. What****
+****information does it contain? Does it show the host name, service name, and the current****
+****state?****
+
+<img width="551" height="83" alt="image" src="https://github.com/user-attachments/assets/5653e8db-4afd-4d21-b8ba-cd85fbbb9a9f" />
+
+You can see the hostname, service, status and the error message.
+
+****2. Check /var/log/nagios4/nagios.log for the notification event. Paste the relevant****
+****log lines showing: the HARD state declaration, and the notification being sent.****
+
+[1777936845] SERVICE NOTIFICATION: slack;db-a.oe2.org.nz;SSH;CRITICAL;notify-service-by-slack;connect to address db-a.oe2.org.nz and port 22: Connection refused
+[1777936845] SERVICE ALERT: db-a.oe2.org.nz;SSH;CRITICAL;HARD;3;connect to address db-a.oe2.org.nz and port 22: Connection refused
 
 
+****After restoring the service, did a Slack RECOVERY message arrive? Why is it****
+****important to include r (recovery) in notification_options?****
+
+Yes it did arrive:
+<img width="236" height="38" alt="image" src="https://github.com/user-attachments/assets/b3606050-3582-4216-afe9-6ca8b2e4f491" />
+
+It's important to include r otherwise you will not know if the service has gone back up online
 
 
+****4. The notification was only sent after max_check_attempts (3) consecutive failures.****
+****Why does Nagios wait for multiple failures before alerting, rather than alerting on the****
+****first failure?****
 
+There are a couple of soft failures before the hard failure. This prevents returning an offline notification if there were any small issues which didn't bring the service now like if there has been a network issue which prevented the first alert. 
 
 
