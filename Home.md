@@ -7,6 +7,7 @@
 | Putty | SSH to Servers |
 | [NextCloud](https://nextcloud.joshuasmith.nz/) | Calendar |
 | [Slack](https://operationseng-rck5174.slack.com/) | Slack |
+| [Nagios Web](https://group-a.op-bit.nz/nagios4) | web ui of nagios |
 
 
 ## Management Server
