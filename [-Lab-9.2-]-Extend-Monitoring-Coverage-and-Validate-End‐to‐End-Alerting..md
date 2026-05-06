@@ -4,4 +4,14 @@
 Services : `modules/nagios/manifests/config.pp` \
 Check Commands : `/opt/puppetlabs/puppet/modules/nrpe/templates`
 
+User check:
+
 Inside of `modules/nagios/manifests/config.pp` contains a line called `check_command` for each service. For users, we wanted to know what exactly we were checking for. To find all of the checks with warnings and critical states, the file is located in `/opt/puppetlabs/puppet/modules/nrpe/templates`
+
+Memory Check:
+
+In `/usr/lib/nagios/plugin` we were missing `mem_check` so one solution we tried was installing `nagios-plugins-contrib`
+
+<img width="973" height="488" alt="image" src="https://github.com/user-attachments/assets/25f8bd5f-7e52-4503-9fc0-494bc43a27b2" />
+
+This included more checks, but not the one we needed.
