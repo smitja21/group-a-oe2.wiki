@@ -20,4 +20,10 @@ Our next attempt was using a plugin from a GitHub repository solely for check_me
 
 <img width="497" height="40" alt="image" src="https://github.com/user-attachments/assets/c7980ad5-ebc0-4f37-adfb-64c9194ed2ac" />
 
+<img width="974" height="555" alt="image" src="https://github.com/user-attachments/assets/f9a59c01-7f5a-46de-8aa4-dcfe89320995" />
+
+<img width="362" height="26" alt="image" src="https://github.com/user-attachments/assets/1250c43f-32a1-4597-b3dc-c3fcb1ee6094" />
+File was taken out because it is automatically appended
+
+
 
