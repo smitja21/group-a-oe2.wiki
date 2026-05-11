@@ -109,3 +109,29 @@ Load average measures average number of processes being executed by the CPU or a
 **the advantage of putting the metric generation in a separate process?**
 
 Keeps the monitoring separate from the application/server. Since the exporter is lighter than the Prometheus server, it means on the clients we don't need to be running the whole server just the metric generation.
+
+# Part 3: Recording and Alerting Rules
+
+## Task 8: Create two rule files
+
+<img width="748" height="376" alt="image" src="https://github.com/user-attachments/assets/59f1d2af-42bf-48a3-a91e-60fc193d9123" />
+
+<img width="630" height="310" alt="image" src="https://github.com/user-attachments/assets/2a65ec94-90fc-4824-9d81-eb4c7211b8b9" />
+
+<img width="740" height="68" alt="image" src="https://github.com/user-attachments/assets/009b17a6-84b7-4b60-8840-24af9033a37d" />
+
+<img width="585" height="46" alt="image" src="https://github.com/user-attachments/assets/7a4a6205-e1b0-4857-8811-7627b955d6f8" />
+
+After some fixing of indents...
+
+## Task 10: Wire the rule files into prometheus.yml
+
+<img width="709" height="283" alt="image" src="https://github.com/user-attachments/assets/3a7c4a0c-dcb7-4ede-8175-23019fb1f260" />
+
+<img width="950" height="352" alt="image" src="https://github.com/user-attachments/assets/ffd7bbf7-6e69-4c8d-af3e-f6c0f65ff294" />
+
+## 4.2 Watching an alert progress through its states
+
+<img width="912" height="368" alt="image" src="https://github.com/user-attachments/assets/73be5af0-dce5-45e1-aa81-a39049207095" />
+
+<img width="1904" height="849" alt="image" src="https://github.com/user-attachments/assets/c25112e1-e10f-49d6-8377-9e269b3241e7" />
