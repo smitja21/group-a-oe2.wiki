@@ -132,6 +132,50 @@ After some fixing of indents...
 
 ## 4.2 Watching an alert progress through its states
 
-<img width="912" height="368" alt="image" src="https://github.com/user-attachments/assets/73be5af0-dce5-45e1-aa81-a39049207095" />
+**1. Take three screenshots of the Alerts page: one with InstanceDown Inactive, one with**
+**it Pending, and one with it Firing.**
 
-<img width="1904" height="849" alt="image" src="https://github.com/user-attachments/assets/c25112e1-e10f-49d6-8377-9e269b3241e7" />
+<img width="934" height="343" alt="image" src="https://github.com/user-attachments/assets/e2027d4b-2c3c-48fb-8d3c-e56202d2b812" />
+
+<img width="1904" height="497" alt="image" src="https://github.com/user-attachments/assets/629c5ad1-1039-40b8-9e5b-58d4f72ecbc6" />
+
+<img width="991" height="514" alt="image" src="https://github.com/user-attachments/assets/45e7f6b0-0d98-4103-8f7f-20701f182f4a" />
+
+**2. What is the purpose of the for: duration? What would happen if you set for: 0s?**
+
+The duration is how long before it fires the rule, if 0 was set, if a alert was quickly to go off and then back it would cause to a possible false positive. 
+
+**3. InstanceDown fires after one minute; HighCPUUsage in the reference examples fires**
+**after ten minutes. Why are these durations different? What’s the principle for picking a**
+**for: value?**
+
+Based on the severity the durations are different. The instance down is high severity and we want to know quickly while high CPU usage is often less immediately critical, where a process could just be using it the CPU processing something but after 10mins it might be more than just that.
+
+# Part 4: Visualise with Grafana
+
+## Task 11: Install Grafana from the official APT repository
+
+<img width="800" height="691" alt="image" src="https://github.com/user-attachments/assets/38b3df86-1c9d-4dbb-b78d-d4f4ffb3bc24" />
+
+## Task 12: Start Grafana and open the UI
+
+<img width="931" height="224" alt="image" src="https://github.com/user-attachments/assets/8bdf5838-c0bf-4a3e-8460-376b7882c09d" />
+
+## Task 13: Add Prometheus as a data source
+
+<img width="917" height="173" alt="image" src="https://github.com/user-attachments/assets/e320ff2f-76dc-4616-9cfe-a0149be7ecaf" />
+
+## Task 14: Import the Node Exporter Full dashboard
+
+**1. Paste a screenshot of your imported dashboard.**
+
+<img width="943" height="916" alt="image" src="https://github.com/user-attachments/assets/d1cd1cca-706b-4dd5-b966-53bed4013de2" />
+
+**2. Click into one of the panels (e.g. CPU Busy) and inspect the underlying PromQL**
+**query (use the Edit option). Paste the query and explain what each part does.**
+
+```
+100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle",instance="$node",job="$job"}[$__rate_interval])))
+```
+
+
