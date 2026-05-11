@@ -178,4 +178,15 @@ Based on the severity the durations are different. The instance down is high sev
 100 * (1 - avg(rate(node_cpu_seconds_total{mode="idle",instance="$node",job="$job"}[$__rate_interval])))
 ```
 
+Calculates the average percentage of time the CPU is NOT idle across all cores, then display it as a percentage.
 
+**3. The dashboard says “RootFS Total: 29 GiB” on the example host. What metric and**
+**what aggregation produces that number?**
+
+The total size of the root filesystem on this server
+
+## Verification Summary
+
+<img width="461" height="143" alt="image" src="https://github.com/user-attachments/assets/d55b689e-50b7-4610-968c-38207c09d8c5" />
+
+Rest of the verification can be found in the content above 
