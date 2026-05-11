@@ -1,3 +1,7 @@
+> [!NOTE] 
+> [#82: Manual Installation and Baseline Configuration Validation for Prometheus, Node Exporter, and Grafana
+](https://request.op-bit.nz/Ticket/Display.html?id=82)
+
 # Part 1: Install and Run Prometheus
 
 ## Task 1: Download the Prometheus binary release
