@@ -43,7 +43,17 @@ group-a@mgmt-a:/etc/puppetlabs/code/environments/production/manifests$
 
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/4b1c4caa-d6c0-465a-82ee-81a3e55c6e25" />
 
+The package needs to be manually installed in the plugins folder on management because it doesn't have nrpe installed.
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/51ec1efe-cae8-472e-877c-7ba6943a96e3" />
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/601b5247-9b89-466f-81fc-f519a1c12bab" />
+
+The permissions for the plugin must also be set manually to match the configuration in nrpe.
+
 Working service check:
 
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/2b67a7f6-fb0f-4a70-8f63-5ad5b77eac03" />
+
+
 
