@@ -9,7 +9,7 @@
 | site.pp location | where modules are enabled | /etc/puppetlabs/code/environments/production/manifests/site.pp
 | sudo puppet agent --no-daemonize --verbose --onetime | apply confirm from mgmt | pulls the config from the mgmt 
 | /opt/puppetlabs/puppet/modules/nrpe/templates/nrpe.cfg.erb | Where preset nrpe checks are stored | The checks are presets using the plugins, located in the plugins folder |
-| /usr/lib/nagios/plugin | Where plugins are stored for checks | |
+| /usr/lib/nagios/plugin/ | Where plugins are stored for checks | |
 
 
 
