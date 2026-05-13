@@ -1,7 +1,7 @@
 > [!NOTE]
 > [#76: Extend Monitoring Coverage and Validate End-to-End Alerting.](https://request.op-bit.nz/Ticket/Display.html?id=76)
 
-Services : `modules/nagios/manifests/config.pp` \
+Services File: `/opt/puppetlabs/puppet/modules/nagios/manifests/config.pp` \
 Check Commands : `/opt/puppetlabs/puppet/modules/nrpe/templates`
 
 ### User check:
@@ -51,9 +51,25 @@ The package needs to be manually installed in the plugins folder on management b
 
 The permissions for the plugin must also be set manually to match the configuration in nrpe.
 
-Working service check:
-
 <img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/2b67a7f6-fb0f-4a70-8f63-5ad5b77eac03" />
 
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/81e2f252-f7d3-4ab0-ad8f-08252149da5a" /> \
+db-a
 
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/11a4ed98-7a89-42e0-ba85-b671343d07e1" /> \
+mgmt-a
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/d4ea8f7f-b8e0-46a1-b0bc-9bc245717e88" /> \
+app-a
+
+<img width="auto" height="auto " alt="image" src="https://github.com/user-attachments/assets/4355563e-7cb9-4c82-b988-658294b2f738" />
+backup-a
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/6d2e1385-3f95-41d1-b40e-9a76040ae56a" /> \
+Nagios service dashboard with memory check for each agent
+
+### Local & MGMT-a Memory Check
+
+<img width="auto" height="auto" alt="image" src="https://github.com/user-attachments/assets/65a6e5f4-325c-4c4d-a8aa-272fed34677c" /> \
+The manual test to match what is in nrpe.cfg.erb (`/usr/lib/nagios/plugins/check_mem.pl -f -w 5 -c 1`) is used in the "Nagios command definition" to create the `check_mem_local` command which is then used in the local memory service.
 
