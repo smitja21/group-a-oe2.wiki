@@ -30,3 +30,6 @@ Recovery targets
 <img width="311" height="104" alt="image" src="https://github.com/user-attachments/assets/8ca3ea13-9e1e-443f-8f00-53411ebc47cd" />
 
 2. Generate one SSH key per source node and install each public key on backup-a
+
+<img width="353" height="135" alt="image" src="https://github.com/user-attachments/assets/3121e0a3-2b28-4f04-a9c0-5f1f335509c4" />
+
