@@ -33,3 +33,5 @@ Recovery targets
 
 <img width="353" height="135" alt="image" src="https://github.com/user-attachments/assets/3121e0a3-2b28-4f04-a9c0-5f1f335509c4" />
 
+## Task 4: Generate a separate ed25519 key on each source host
+
