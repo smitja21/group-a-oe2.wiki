@@ -1,5 +1,7 @@
 ## Inventory
 
+Recovery targets
+
 | Host       | Data path                               | Why it matters                     | Tag                        |
 |------------|------------------------------------------|------------------------------------|----------------------------|
 | `mgmt-a`   | `/opt/puppetlabs/`                      | Source of truth for config          | `[rsync-safe]`             |
