@@ -10,5 +10,6 @@ Recovery targets
 | `mgmt-a`   | `/var/log/remote/`                      | Audit trail (Lab 4.2)              | `[rsync-safe]`             |
 | `db-a`     | `/etc/mysql/`                           | DB tuning, replication config      | `[rsync-safe]`             |
 | `db-a`     | `/var/lib/mysql/`                       | MariaDB data files                 | `[needs-special-handling]` |
+| `db-a`     | `/etc/ufw/`                             | UFW rules                          | `[rsync-safe]`             |
 | `backup-a` | `/usr/local/bin/prometheus/`, `/var/lib/prometheus` | Prometheus data files  | `[rsync-safe]`             |
 | `backup-a` | `/etc/grafana/`, `/var/lib/grafana/`    | Grafana config and database        | `[rsync-safe]`             |
