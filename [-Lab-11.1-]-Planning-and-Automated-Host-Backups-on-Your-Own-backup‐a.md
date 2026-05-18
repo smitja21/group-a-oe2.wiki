@@ -25,11 +25,16 @@ Recovery targets
 
 ## Part 3: Set Up backup-a and SSH Keys
 
+### Task 3: Add a dedicated user on backup-a
+
 1. Creating a dedicated, unprivileged user on backup-a
+   - The backup in /home/backup is the user's home directory which then the subdirectories are made within that. 
 
-<img width="311" height="104" alt="image" src="https://github.com/user-attachments/assets/8ca3ea13-9e1e-443f-8f00-53411ebc47cd" />
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/8ca3ea13-9e1e-443f-8f00-53411ebc47cd" />
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/67a141b8-c97c-4cff-b01e-cc4067277a99" />
 
-2. Generate one SSH key per source node and install each public key on backup-a
+
+2. Creating a subdirectory for each source host.
 
 <img width="353" height="135" alt="image" src="https://github.com/user-attachments/assets/3121e0a3-2b28-4f04-a9c0-5f1f335509c4" />
 
