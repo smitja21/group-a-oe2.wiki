@@ -8,4 +8,4 @@
 | `db-a`     | `/etc/mysql/`                           | DB tuning, replication config      | `[rsync-safe]`             |
 | `db-a`     | `/var/lib/mysql/`                       | MariaDB data files                 | `[needs-special-handling]` |
 | `backup-a` | `/usr/local/bin/prometheus/`            | Prometheus data files              | `[rsync-safe]`             |
-| `backup-a` | `/etc/grafana/`, '/var/lib/grafana/'    | Grafana config and database        | `[rsync-safe]`             |
+| `backup-a` | `/etc/grafana/`, `/var/lib/grafana/`    | Grafana config and database        | `[rsync-safe]`             |
