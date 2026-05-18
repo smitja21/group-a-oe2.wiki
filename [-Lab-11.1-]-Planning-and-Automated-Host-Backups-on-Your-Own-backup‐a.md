@@ -22,3 +22,11 @@ Recovery targets
 | `all`      | `/etc/crontab`, `/etc/cron.*`           | Scheduled jobs                    | `[rsync-safe]` |
 | `all`      | `/etc/passwd`, `/etc/group`, `/etc/shadow` | Local accounts/service users   | `[rsync-safe]` |
 | `all`      | `/etc/sudoers`, `/etc/sudoers.d/`       | Administrative delegation         | `[rsync-safe]` |
+
+## Part 3: Set Up backup-a and SSH Keys
+
+1. Creating a dedicated, unprivileged user on backup-a
+
+<img width="311" height="104" alt="image" src="https://github.com/user-attachments/assets/8ca3ea13-9e1e-443f-8f00-53411ebc47cd" />
+
+2. Generate one SSH key per source node and install each public key on backup-a
