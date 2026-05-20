@@ -76,5 +76,41 @@ backup of keys before locking them down.
 
 ### Task 5: Lock each key to rsync-only in authorized_keys
 
-<img width="800" height="" alt="image" src="https://github.com/user-attachments/assets/bd8e308d-e05e-4110-bea3-1f7bc0aeea55" />
+The key can only run a single specific command.
+
+`from=` restricts which IP can use the key. \
+`command=` forces every connection that uses that key to run `rsync -server -daemon` \
+If the client tries to issue any other command, then it is ignored.
+
+<img width="800" height="" alt="image (1)" src="https://github.com/user-attachments/assets/111e8b06-55fa-4022-96ce-b66fff49273b" />
+
+### Task 6: Confirm the plumbing works 🚽
+
+A test file will be sent to its own subdirectory `/home/backup/` on backup-a from each node. \
+Use the dedicated key with `rsync -avz -e "ssh -i /root/.ssh/id_ed25519_backup..."`
+
+<img width="800" height="" alt="image" src="https://github.com/user-attachments/assets/6b3620dd-9b1e-4a1c-9608-d1dd983e548f" /> \
+The error here appears to be the **z flag**.
+
+<img width="800" height="" alt="image" src="https://github.com/user-attachments/assets/6c6654fc-108a-49fd-b4a0-58c8cea98e3f" />
+
+<img width="386" height="82" alt="image" src="https://github.com/user-attachments/assets/61f9c2dc-0817-4350-ba24-912b91a5d6e6" /> \
+backup.txt shows... But in the wrong directory.
+
+<img width="800" height="auto" alt="image (2)" src="https://github.com/user-attachments/assets/faadaabe-ac39-485c-afe6-53b711448c8a" /> \
+When first fixing the restriction by removing the -z flag, accidentally in our configuration when locking the key to rsync only, an extra period was added. The command was interpreted as an extra directory back—like it was reading it as `../`.
+
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/6acb30db-eeb7-4c1e-8236-8cb8558c3f7a" /> \
+Removing the extra periods resolve the issue and backup.txt is created in the right folder. Test the sudo rsync command again.
+
+**Test on db-a** \
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/52c644d8-4edf-4ebe-b936-e11118e20cb4" /> \
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/5c4f4730-0cdc-4b8f-b183-ede27630807c" />
+
+
+**Test on app-a** \
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/f080b1f1-5544-4bdd-a612-a3f3b0638228" /> \
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/98695221-0165-4197-aefe-fb9bb68ff364" />
+
+
 
