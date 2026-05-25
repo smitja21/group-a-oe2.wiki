@@ -113,6 +113,8 @@ Removing the extra periods resolve the issue and backup.txt is created in the ri
 <img width="" height="" alt="image" src="https://github.com/user-attachments/assets/f080b1f1-5544-4bdd-a612-a3f3b0638228" /> \
 <img width="" height="" alt="image" src="https://github.com/user-attachments/assets/98695221-0165-4197-aefe-fb9bb68ff364" />
 
+***
+
 ### Part 3: Verification
 1. `getend passwd backup` on backup-a
 <img width="495" height="58" alt="image" src="https://github.com/user-attachments/assets/01e3c413-5578-461a-90a2-d683a2c7a7a2" />
@@ -125,5 +127,23 @@ Removing the extra periods resolve the issue and backup.txt is created in the ri
 ### Part 3: Evidence
 1. Document one redacted line from /home/backup/ .ssh/authorized_keys showing `from=` and `command=`
 <img width="1727" height="94" alt="image (2)" src="https://github.com/user-attachments/assets/5a20b52b-8e39-4219-895c-9589a5661408" />
+
+2. Document the last four lines of a successful rsync smoke-test from one source node.
+```
+sent 64 bytes  received 12 bytes  50.67 bytes/sec
+total size is 5  speedup is 0.07
+```
+
+3. In one sentence: what does the `command=` clause prevent if an attacker steals the key file?
+   -  It prevents them from issuing any command remotely to the backup server.
+
+## Part 4: Write the Backup Scripts
+
+### Task 7: Write rsync-to-backup.sh
+
+1. `/usr/local/lib/backup/rsync-to-backup.sh` call it as: `rsync-to-backup.sh JOB_NAME SOURCE_PATH [MORE_SOURCE_PATHS ...]`
+
+<img width="1293" height="756" alt="image" src="https://github.com/user-attachments/assets/e5caa10c-4435-4c3d-ae5d-e9aee715cee2" />
+
 
 
