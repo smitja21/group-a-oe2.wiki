@@ -27,3 +27,15 @@ Connection timed out because it being blocked
 <img width="487" height="234" alt="image" src="https://github.com/user-attachments/assets/b4a779ef-c6f0-47b0-81bf-4d135504fb3a" />
 
 Added rule to allow app-a to access db-a db
+
+<img width="647" height="118" alt="image" src="https://github.com/user-attachments/assets/0e7f7407-fb5e-4066-9cc6-9dcbe5894b7b" />
+
+Is connecting on `app-a.oe2.org.nz' rather than `app-a` which is what's defined as the host
+
+<img width="895" height="372" alt="image" src="https://github.com/user-attachments/assets/29c82b49-efcf-4615-ab86-992daf805cfa" />
+
+added 2nd user with the full host name
+
+<img width="417" height="46" alt="image" src="https://github.com/user-attachments/assets/290817c3-05f7-43dd-874c-b44b5665c57b" />
+
+Now works
