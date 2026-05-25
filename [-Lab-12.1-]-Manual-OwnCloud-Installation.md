@@ -1,4 +1,4 @@
-## Part 1: Prepare the Database on db-a
+# Part 1: Prepare the Database on db-a
 
 <img width="649" height="178" alt="image" src="https://github.com/user-attachments/assets/7a06595a-c043-491e-87c3-9dd2e17a2c1b" />
 
@@ -39,3 +39,72 @@ added 2nd user with the full host name
 <img width="417" height="46" alt="image" src="https://github.com/user-attachments/assets/290817c3-05f7-43dd-874c-b44b5665c57b" />
 
 Now works
+
+### Part 1 verification
+
+<img width="258" height="173" alt="image" src="https://github.com/user-attachments/assets/19c1cd00-08b5-4fde-9bb0-f4d78352e3a4" />
+
+<img width="514" height="127" alt="image" src="https://github.com/user-attachments/assets/18a52398-d3cc-48a9-9e9f-aac825fd87b5" />
+
+<img width="677" height="469" alt="image" src="https://github.com/user-attachments/assets/65da076d-6458-43ab-8cd5-77385f22da3b" />
+
+# Part 2: Install PHP 8.2 and Apache
+
+<img width="522" height="200" alt="image" src="https://github.com/user-attachments/assets/a5200323-61fc-4512-bda2-08c461b331ad" />
+
+Added PHP repo was followed by `sudo apt update`
+
+## Task 4: Install PHP 7.4 with all extensions OwnCloud requires
+
+<img width="800" height="253" alt="image" src="https://github.com/user-attachments/assets/f4775dca-cc54-43f9-a662-a3011f5312b7" />
+
+### 3.3 Set PHP 7.4 as the default
+
+<img width="515" height="137" alt="image" src="https://github.com/user-attachments/assets/5740e3d1-08fc-4648-a574-a253c56d4bcf" />
+
+## Task 5: Adjust PHP memory, upload, and post limits for OwnCloud
+
+<img width="510" height="107" alt="image" src="https://github.com/user-attachments/assets/9a207a61-d82b-4ff3-9b8e-08e92da4abbb" />
+
+## Task 6: Install Apache and enable required modules
+
+<img width="736" height="347" alt="image" src="https://github.com/user-attachments/assets/533009d6-ebc9-433c-a276-33824d78657f" />
+
+### Part 2 verification
+
+<img width="477" height="93" alt="image" src="https://github.com/user-attachments/assets/99ab3acd-ec1c-4a95-88aa-076452645e75" />
+
+<img width="258" height="63" alt="image" src="https://github.com/user-attachments/assets/3e8f0c40-69ff-4929-bae9-6e36c3ece0d2" />
+
+<img width="619" height="60" alt="image" src="https://github.com/user-attachments/assets/96eef7c7-fb63-4538-8079-e866a0f7dbc3" />
+
+<img width="887" height="409" alt="image" src="https://github.com/user-attachments/assets/78de8d05-7862-4a5c-a64b-087387b0cd28" />
+
+# Part 3: Install OwnCloud
+
+## Task 7: Add the repository and its signing key
+
+<img width="800" height="98" alt="image" src="https://github.com/user-attachments/assets/4189a3a5-15d4-4570-ac82-f1bc55ae51e1" />
+
+### 4.2 Install OwnCloud
+<img width="427" height="122" alt="image" src="https://github.com/user-attachments/assets/4ca83578-2f6c-4889-9d40-3c11c2b69eb8" />
+
+## Task 8: Create the OwnCloud virtual host configuration
+
+<img width="646" height="291" alt="image" src="https://github.com/user-attachments/assets/4ba6a8cb-c786-4dd5-8a65-ee660b8e99cd" />
+
+### 4.4 Enable the virtual host
+
+<img width="365" height="185" alt="image" src="https://github.com/user-attachments/assets/6c8ed901-67dc-4b16-bd7f-0c7b36ab6e2e" />
+
+## Task 9: Ensure the web server owns all OwnCloud files
+
+<img width="543" height="63" alt="image" src="https://github.com/user-attachments/assets/6e2c2e11-9177-455e-b874-4100b6c971b4" />
+
+### Part 3 verification
+
+<img width="465" height="225" alt="image" src="https://github.com/user-attachments/assets/18500288-42a5-408c-ac4d-7ac4a05ab024" />
+
+<img width="381" height="71" alt="image" src="https://github.com/user-attachments/assets/8a141888-a664-4955-ad96-4359afa3128c" />
+
+<img width="932" height="826" alt="image" src="https://github.com/user-attachments/assets/d0704b7c-606e-4882-93b3-eea3b279cc14" />
