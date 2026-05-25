@@ -113,5 +113,17 @@ Removing the extra periods resolve the issue and backup.txt is created in the ri
 <img width="" height="" alt="image" src="https://github.com/user-attachments/assets/f080b1f1-5544-4bdd-a612-a3f3b0638228" /> \
 <img width="" height="" alt="image" src="https://github.com/user-attachments/assets/98695221-0165-4197-aefe-fb9bb68ff364" />
 
+### Part 3: Verification
+1. `getend passwd backup` on backup-a
+<img width="495" height="58" alt="image" src="https://github.com/user-attachments/assets/01e3c413-5578-461a-90a2-d683a2c7a7a2" />
+
+2. Each source host has a private key at /root/.ssh/id_ed25519_backup (see task 4)
+
+5. Trying `ssh -i ... backuo@backup-a echo hi` from a source node does __not__ print "hi" since the key refuses anything other than rsync.
+<img width="756" height="38" alt="image" src="https://github.com/user-attachments/assets/294f9e91-6b10-44eb-a918-bfe359898ee0" />
+
+### Part 3: Evidence
+1. Document one redacted line from /home/backup/ .ssh/authorized_keys showing `from=` and `command=`
+<img width="1727" height="94" alt="image (2)" src="https://github.com/user-attachments/assets/5a20b52b-8e39-4219-895c-9589a5661408" />
 
 
