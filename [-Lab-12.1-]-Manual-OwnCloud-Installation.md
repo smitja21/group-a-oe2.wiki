@@ -4,7 +4,7 @@
 
 Create database
 
-## Task 2: Make sure MariaDB listens for app-x, not just localhost
+## Task 2: Make sure MariaDB listens for app-a, not just localhost
 
 <img width="479" height="51" alt="image" src="https://github.com/user-attachments/assets/bdf6a7c8-949f-43a8-934f-7fdca2bd7e19" />
 
