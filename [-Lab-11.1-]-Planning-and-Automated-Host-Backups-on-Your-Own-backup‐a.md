@@ -15,6 +15,7 @@ Recovery targets
 | `db-a`     | `/etc/ufw/`                             | UFW rules                          | `[rsync-safe]`             |
 | `backup-a` | `/usr/local/bin/prometheus/`, `/var/lib/prometheus` | Prometheus data files  | `[rsync-safe]`             |
 | `backup-a` | `/etc/grafana/`, `/var/lib/grafana/`    | Grafana config and database        | `[rsync-safe]`             |
+| `app-a`    | `/var/www/owncloud`                     | OwnCloud data files                | `[rsync-safe]`             |
 | `all`      | `/etc/systemd/`                         | Custom unit overrides/startup config | `[rsync-safe]` |
 | `all`      | `/etc/ssh/`                             | Host SSH keys and daemon config   | `[rsync-safe]` |
 | `all`      | `/root/.ssh/`                           | Administrative access keys        | `[rsync-safe]` |
