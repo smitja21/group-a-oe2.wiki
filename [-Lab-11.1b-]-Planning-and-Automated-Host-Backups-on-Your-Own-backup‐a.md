@@ -183,7 +183,7 @@ rsync -avz --numeric-ids \
 systemctl start prometheus
 ```
 
-> **Note:** `/var/lib/prometheus/` holds the TSDB data. The backup captures it with rsync, but a running TSDB can be mid-write. Restored TSDB data is best-effort — Prometheus will repair its WAL on startup, but some recent samples may be lost. This is acceptable for config recovery; a separate TSDB-consistent snapshot strategy will be documented in the next lab.
+> **Note:** `/var/lib/prometheus/` holds the TSDB data. The backup captures it with rsync, but a running TSDB can be mid-write. Restored TSDB data is best-effort — Prometheus will repair its WAL on startup, but some recent samples may be lost.
 
 ---
 
