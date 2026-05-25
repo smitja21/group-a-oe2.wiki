@@ -393,6 +393,8 @@ Real restore and diff verification (files matched live — backup confirmed good
 
 ![Restore and verified files](https://github.com/user-attachments/assets/5b0e3922-510b-46fa-b8b6-52eec85b40af)
 
+<img width="631" height="392" alt="image" src="https://github.com/user-attachments/assets/7e74ec72-c343-4e49-b56c-1ab5926a9a0f" />
+
 **Outcome:** ✅ Success. Both files restored intact. `diff` against live files confirmed no unexpected differences.
 
 **Lesson learned:** `sudo` is required — the backup key at `/root/.ssh/` is not readable by normal users. All restore commands in this wiki use `sudo` accordingly.
