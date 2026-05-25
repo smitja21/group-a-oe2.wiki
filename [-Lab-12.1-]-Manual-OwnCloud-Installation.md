@@ -108,3 +108,25 @@ Added PHP repo was followed by `sudo apt update`
 <img width="381" height="71" alt="image" src="https://github.com/user-attachments/assets/8a141888-a664-4955-ad96-4359afa3128c" />
 
 <img width="932" height="826" alt="image" src="https://github.com/user-attachments/assets/d0704b7c-606e-4882-93b3-eea3b279cc14" />
+
+## Task 10: Open OwnCloud and complete the wizard
+
+<img width="554" height="589" alt="image" src="https://github.com/user-attachments/assets/1cddc684-fc02-4899-9312-60c5be755def" />
+
+<img width="587" height="914" alt="image" src="https://github.com/user-attachments/assets/19b6fa36-a114-4a73-935b-e281c4a4d327" />
+
+<img width="949" height="544" alt="image" src="https://github.com/user-attachments/assets/7bf953b8-dab1-4cc2-8cff-ded0d4cfc001" />
+
+Task 11: Check the installation using OwnCloud’s command-line tool
+
+<img width="610" height="136" alt="image" src="https://github.com/user-attachments/assets/fccccf89-77d9-4d12-9372-35dcdcab3e58" />
+
+Task 12: Verify the installation works end-to-end
+
+<img width="949" height="984" alt="image" src="https://github.com/user-attachments/assets/7d91306a-39c3-484f-a3a3-37eda6567ca7" />
+
+Uploaded johnpork.jpg
+
+<img width="564" height="188" alt="image" src="https://github.com/user-attachments/assets/eaa63e78-bc13-48e2-899e-b4d76d15ccb8" />
+
+Appears there
