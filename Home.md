@@ -10,6 +10,7 @@
 | [Nagios Web](https://group-a.op-bit.nz/nagios4) | Nagios Web ui |
 | [Grafana](http://prom-a.op-bit.nz:3000) | Grafana Web ui |
 | [Prometheus](http://prom-a.op-bit.nz:9090) | Prometheus Web ui |
+| [OwnCloud](http://owncloud-a.op-bit.nz) | User Service |
 
 
 ## Management Server
