@@ -75,3 +75,7 @@ nagios_service { 'owncloud-http':
   contact_groups      => 'slackgroup',
 }
 ```
+
+<img width="818" height="34" alt="image" src="https://github.com/user-attachments/assets/a8d82ccf-b2c1-49d5-b78c-890e9c508cc3" />
+
+It working
