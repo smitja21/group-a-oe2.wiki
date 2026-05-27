@@ -79,3 +79,7 @@ nagios_service { 'owncloud-http':
 <img width="818" height="34" alt="image" src="https://github.com/user-attachments/assets/a8d82ccf-b2c1-49d5-b78c-890e9c508cc3" />
 
 It working
+
+<img width="631" height="328" alt="image" src="https://github.com/user-attachments/assets/f2ae24ce-fc3b-4e3d-ac2a-fe33db385058" />
+
+Worked, I ran `sudo systemctl stop apache2` to test
