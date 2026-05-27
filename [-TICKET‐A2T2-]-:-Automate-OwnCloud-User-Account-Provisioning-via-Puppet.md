@@ -46,3 +46,11 @@ Moved into the templates folder for the module
 <img width="802" height="353" alt="image" src="https://github.com/user-attachments/assets/430f03f4-bdc2-4940-9dbf-11f4060ddadf" />
 
 Verified content
+
+## user creation script
+
+<img width="1166" height="599" alt="image" src="https://github.com/user-attachments/assets/3078ffc7-12a8-4413-aecc-e57a6a37069f" />
+
+copied script in
+
+
