@@ -23,9 +23,16 @@ I selected to renew and replace the certificate.
 In `/etc/apache2/sites-available/owncloud.conf` under the port 80 virtual host block, make one for 443.
 <img width="730" height="159" alt="image" src="https://github.com/user-attachments/assets/7571e139-3cd6-4237-a8db-fda9edd270b6" />
 
+Then, in the port 80 block, `Redirect permanent / https://owncloud-a.op-bit.nz/`
+> Note: Ensure this is above/outside of the <Directory /var/www/owncloud> block, otherwise this line is invalid and the redirect won't work.
+
+<img width="529" height="100" alt="image" src="https://github.com/user-attachments/assets/54ae2592-535a-401a-9c1e-ef5af3ff608d" />
+
+
 
 <img width="722" height="809" alt="image" src="https://github.com/user-attachments/assets/5b1338e4-6bb2-4cc8-87e3-2b98cf17deb5" />
 _Owncloud works on HTTPS_
 
+<img width="668" height="848" alt="Recording 2026-05-28 113837" src="https://github.com/user-attachments/assets/885fed45-f9b5-4d53-989a-d6769c1d706c" />
 
 
