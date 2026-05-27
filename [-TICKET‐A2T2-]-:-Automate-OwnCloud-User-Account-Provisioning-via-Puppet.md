@@ -60,3 +60,7 @@ copied script in
 I created both init.pp and config.pp
 
 ## Editing site.pp
+
+<img width="258" height="159" alt="image" src="https://github.com/user-attachments/assets/7b4f7ec1-01af-41ed-9742-8fa92d5dca33" />
+
+included `owncloud_users`
