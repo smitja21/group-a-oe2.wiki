@@ -12,3 +12,14 @@ modules/owncloud_users/
 └── templates/
     └── user_list.csv.erb
 ```
+
+### Setting up the module structure
+
+<img width="571" height="122" alt="image" src="https://github.com/user-attachments/assets/50f46f69-509e-437e-8734-3432c2da5716" />
+
+Creating module folder
+
+<img width="457" height="58" alt="image" src="https://github.com/user-attachments/assets/9a89a66d-8ef3-46f6-9774-439bd4475edb" />
+
+Creating template 
+
