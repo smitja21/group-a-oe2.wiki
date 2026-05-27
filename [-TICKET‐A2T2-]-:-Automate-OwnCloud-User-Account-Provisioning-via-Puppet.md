@@ -53,8 +53,10 @@ Verified content
 
 copied script in
 
-## manifests
+## Manifests
 
 <img width="573" height="56" alt="image" src="https://github.com/user-attachments/assets/171c9b4e-53ec-4b08-b079-126967e773f7" />
 
 I created both init.pp and config.pp
+
+## Editing site.pp
