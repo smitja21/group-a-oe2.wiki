@@ -64,3 +64,8 @@ I created both init.pp and config.pp
 <img width="258" height="159" alt="image" src="https://github.com/user-attachments/assets/7b4f7ec1-01af-41ed-9742-8fa92d5dca33" />
 
 included `owncloud_users`
+
+## Before
+
+<img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
+
