@@ -31,5 +31,7 @@ Creating template
 
 To generate the passwords, for each user I'm using https://passwords-generator.org
 
+<img width="273" height="429" alt="image" src="https://github.com/user-attachments/assets/b18aaaa6-ac0e-4228-a204-5d5e1fabe22d" />
 
+Contents of CSV
 
