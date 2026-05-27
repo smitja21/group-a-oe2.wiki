@@ -36,6 +36,9 @@ Added the check itself
 I got this issue
 
 <img width="297" height="91" alt="image" src="https://github.com/user-attachments/assets/6fa2a8b6-d87c-495f-9bcd-b63ced038e2e" />
+
+Needed to add the domain used in the check to the trusted list in `/var/www/owncloud/config/config.php`
+
 Had unneeded owncloud-x...
 
 replaced with `app-a.oe2.org.nz`since that's the domain I was checking it with
