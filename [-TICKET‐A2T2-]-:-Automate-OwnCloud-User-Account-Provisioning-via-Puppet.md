@@ -65,6 +65,14 @@ I created both init.pp and config.pp
 
 included `owncloud_users`
 
+## Running the script
+
+<img width="1296" height="85" alt="image" src="https://github.com/user-attachments/assets/0acdedbd-91f1-41e2-8900-b5d9fbf1a2f9" />
+
+<img width="1297" height="460" alt="image" src="https://github.com/user-attachments/assets/5f47d310-f09a-4e3e-88f3-3cee514bbd6a" />
+
+The script seemed to run but failed to create the users
+
 ## Before
 
 <img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
