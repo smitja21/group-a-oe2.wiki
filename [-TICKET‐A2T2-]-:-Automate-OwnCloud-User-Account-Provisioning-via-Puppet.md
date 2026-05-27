@@ -77,6 +77,10 @@ The script seemed to run but failed to create the users
 
 It appears it failed because I didn't pass the password while trying to create the users
 
+<img width="406" height="217" alt="image" src="https://github.com/user-attachments/assets/d2109166-6a35-4f58-99ef-e133fcaf98f2" />
+
+AI suggested passing on using an export as sudo was causing issues with how it was before.
+
 ## Before
 
 <img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
