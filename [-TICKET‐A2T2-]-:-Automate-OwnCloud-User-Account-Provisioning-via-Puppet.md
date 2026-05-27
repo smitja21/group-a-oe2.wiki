@@ -73,6 +73,10 @@ included `owncloud_users`
 
 The script seemed to run but failed to create the users
 
+<img width="546" height="670" alt="image" src="https://github.com/user-attachments/assets/e3812dc1-f333-4bbc-83be-9605a0b6c569" />
+
+It appears it failed because I didn't pass the password while trying to create the users
+
 ## Before
 
 <img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
