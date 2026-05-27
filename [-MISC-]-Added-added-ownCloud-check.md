@@ -30,3 +30,14 @@ nagios_service { 'owncloud-http':
 ````
 
 Added the check itself
+
+<img width="1140" height="30" alt="image" src="https://github.com/user-attachments/assets/a578db70-ddc4-4fca-b9f4-f3b43a281c69" />
+
+I got this issue
+
+<img width="297" height="91" alt="image" src="https://github.com/user-attachments/assets/6fa2a8b6-d87c-495f-9bcd-b63ced038e2e" />
+Had unneeded owncloud-x...
+
+replaced with `app-a.oe2.org.nz`since that's the domain I was checking it with
+
+<img width="292" height="92" alt="image" src="https://github.com/user-attachments/assets/e05a7948-4e9c-4cd0-988d-39a79cc82a58" />
