@@ -35,3 +35,8 @@ To generate the passwords, for each user I'm using https://passwords-generator.o
 
 Contents of CSV
 
+<img width="406" height="256" alt="image" src="https://github.com/user-attachments/assets/1679e90b-86bf-49d6-bbce-ed02b7786e52" />
+
+Used winscp to copy the csv onto the machine
+
+
