@@ -44,3 +44,7 @@ Had unneeded owncloud-x...
 replaced with `app-a.oe2.org.nz`since that's the domain I was checking it with
 
 <img width="292" height="92" alt="image" src="https://github.com/user-attachments/assets/e05a7948-4e9c-4cd0-988d-39a79cc82a58" />
+
+<img width="356" height="30" alt="image" src="https://github.com/user-attachments/assets/69049568-fdc0-4d2e-ba21-53d5aa191def" />
+
+Then I restarted the apache2 service
