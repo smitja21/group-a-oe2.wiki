@@ -39,4 +39,10 @@ Contents of CSV
 
 Used winscp to copy the csv onto the machine
 
+<img width="858" height="26" alt="image" src="https://github.com/user-attachments/assets/f49b82ff-cf42-4c19-af68-b0c185b06aa1" />
 
+Moved into the templates folder for the module
+
+<img width="802" height="353" alt="image" src="https://github.com/user-attachments/assets/430f03f4-bdc2-4940-9dbf-11f4060ddadf" />
+
+Verified content
