@@ -47,10 +47,14 @@ Moved into the templates folder for the module
 
 Verified content
 
-## user creation script
+## User creation script
 
 <img width="1166" height="599" alt="image" src="https://github.com/user-attachments/assets/3078ffc7-12a8-4413-aecc-e57a6a37069f" />
 
 copied script in
 
+## manifests
 
+<img width="573" height="56" alt="image" src="https://github.com/user-attachments/assets/171c9b4e-53ec-4b08-b079-126967e773f7" />
+
+I created both init.pp and config.pp
