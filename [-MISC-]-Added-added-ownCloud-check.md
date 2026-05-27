@@ -14,12 +14,18 @@ Creating a host group
 
 ```
 nagios_service { 'owncloud-http':
-  service_description => 'ownCloud Web Interface',
-  hostgroup_name      => 'my-app-servers',
-
-  check_command => 'check_http!-H app-a.oe2.org.nz -u /status.php -s installed',
-
-  ...
+    service_description => 'ownCloud Web Interface',
+    hostgroup_name      => 'my-app-servers',
+    target              => '/etc/nagios4/conf.d/ppt_services.cfg',
+    check_command => 'check_http!-H app-a.oe2.org.nz -u /status.php -s installed',
+    max_check_attempts => 3,
+    check_interval => 5,
+    retry_interval => 1,
+    check_period => '24x7',
+    notification_interval => 30,
+    notification_period => '24x7',
+    notification_options => 'w,u,c,r',
+    contact_groups => 'slackgroup',
 }
 ````
 
