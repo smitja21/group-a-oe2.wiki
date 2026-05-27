@@ -1,7 +1,7 @@
 > [!NOTE]
 > [#91: TICKET-A2T2: Automate OwnCloud User Account Provisioning via Puppet.](https://request.op-bit.nz/Ticket/Display.html?id=91)
 
-### Module Structure
+## Module Structure
 ```text
 modules/owncloud_users/
 ├── manifests/
@@ -13,7 +13,7 @@ modules/owncloud_users/
     └── user_list.csv.erb
 ```
 
-### Setting up the module structure
+## Setting up the module structure
 
 <img width="571" height="122" alt="image" src="https://github.com/user-attachments/assets/50f46f69-509e-437e-8734-3432c2da5716" />
 
@@ -22,4 +22,14 @@ Creating module folder
 <img width="457" height="58" alt="image" src="https://github.com/user-attachments/assets/9a89a66d-8ef3-46f6-9774-439bd4475edb" />
 
 Creating template 
+
+## Creating csv of users
+
+### Generating passwords
+
+<img width="878" height="425" alt="image" src="https://github.com/user-attachments/assets/8c644f14-e24a-4fae-8728-9be964ba45fe" />
+
+To generate the passwords, for each user I'm using https://passwords-generator.org
+
+
 
