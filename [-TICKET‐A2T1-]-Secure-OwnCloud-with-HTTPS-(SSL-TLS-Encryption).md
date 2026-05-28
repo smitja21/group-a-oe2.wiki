@@ -41,8 +41,9 @@ I selected to renew and replace the certificate.
 
 ### Troubleshooting
 
-<img width="941" height="214" alt="image" src="https://github.com/user-attachments/assets/5b0c9db0-292e-41f4-8417-9ff1910dec3c" /> \
+<img width="941" height="214" alt="image" src="https://github.com/user-attachments/assets/5b0c9db0-292e-41f4-8417-9ff1910dec3c" />
 
+I mentioned earlier that it is important to open 443 to prepare for certbot and this is the reason. I tried running the certbot first and encountered this issue.
 
 ***
 
@@ -53,6 +54,11 @@ I selected to renew and replace the certificate.
 ### Disable TLS 1.0 and 1.1
 
 <img width="868" height="270" alt="image" src="https://github.com/user-attachments/assets/11947a7e-710a-4715-adce-cb4304e2fa56" />
+
+### Verify Connection
+
+<img width="645" height="215" alt="image" src="https://github.com/user-attachments/assets/93604cbe-9078-40e0-bda3-ee521468d2ce" />
+
 
 ***
 
