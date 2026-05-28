@@ -74,10 +74,13 @@ I mentioned earlier that it is important to open 443 to prepare for certbot and 
 
 <img width="743" height="256" alt="image" src="https://github.com/user-attachments/assets/c8833a0c-2fe9-42ca-bed1-a7383ff81993" /> \
 
-- `sudo crontab -e`
+### Cron Job for Cert Renewal
+
+`sudo crontab -e`
+
 <img width="764" height="162" alt="image" src="https://github.com/user-attachments/assets/6c58f381-9295-47bd-a61a-5af63320a0a6" />
 
-## Browser compatability
+## Browser compatibility
 ### Google Chrome
 
 <img width="1000" height="" alt="image" src="https://github.com/user-attachments/assets/29566610-2837-47b2-9de2-281dabe0612b" />
