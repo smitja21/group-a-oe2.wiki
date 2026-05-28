@@ -81,6 +81,14 @@ It appears it failed because I didn't pass the password while trying to create t
 
 AI suggested passing on using an export as sudo was causing issues with how it was before.
 
+<img width="1437" height="904" alt="image" src="https://github.com/user-attachments/assets/03f7dfea-c70e-45f2-b4b6-f57094f204bc" />
+
+This time the user creation worked but I'm getting an error regarding the force password reset
+
+<img width="1902" height="857" alt="image" src="https://github.com/user-attachments/assets/973803a5-9dda-4bdb-ad5c-96b9ea11a8c3" />
+
+Created users
+
 ## Before
 
 <img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
