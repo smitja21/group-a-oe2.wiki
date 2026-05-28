@@ -99,3 +99,9 @@ After running `group-a@app-a:~$ sudo puppet agent -t --debug` again no errors we
 
 <img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
 
+## Validation
+
+### Logging in as ocuser20
+
+<img width="481" height="553" alt="image" src="https://github.com/user-attachments/assets/8a436391-219d-4e83-b633-ae366623f385" />
+
