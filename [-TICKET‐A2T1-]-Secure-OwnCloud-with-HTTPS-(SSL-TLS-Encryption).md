@@ -36,3 +36,12 @@ _Owncloud works on HTTPS_
 <img width="668" height="848" alt="Recording 2026-05-28 113837" src="https://github.com/user-attachments/assets/885fed45-f9b5-4d53-989a-d6769c1d706c" />
 
 
+***
+
+
+
+
+***
+
+Listing existing certificates
+<img width="743" height="256" alt="image" src="https://github.com/user-attachments/assets/c8833a0c-2fe9-42ca-bed1-a7383ff81993" />
