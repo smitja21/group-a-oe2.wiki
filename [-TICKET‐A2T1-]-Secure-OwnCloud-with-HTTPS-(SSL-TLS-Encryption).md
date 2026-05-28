@@ -1,15 +1,19 @@
-Check certbert is installed by going `sudo certbot` \
+I have decided to use Let's Encrypt for configuring SSL certificates. The manager who issued this request linked a guide for the certificates: https://doc.owncloud.com/server/next/admin_manual/installation/letsencrypt/using_letsencrypt.html
+
+- Check certbert is installed by going `sudo certbot`.
 <img width="303" height="23" alt="image" src="https://github.com/user-attachments/assets/0f3a45d3-f20e-4b2f-95e3-77abd6c0fc2e" />
+
+Certbot was not initially installed on our app server, luckily the guide includes instructions for certbot: https://certbot.eff.org/instructions (WS = Apache, OS = LINUX(SNAP) https://certbot.eff.org/instructions?ws=apache&os=snap). Follow the instructions.
 
 ```
 sudo ln -s /snap/bin/certbot /usr/local/bin/certbot
 sudo certbot --apache
-```
-<img width="863" height="301" alt="image" src="https://github.com/user-attachments/assets/44c62751-cd14-4895-afc6-6c01b4eb62b7" />
-Installing Certbot
+``` 
+<img width="863" height="301" alt="image" src="https://github.com/user-attachments/assets/44c62751-cd14-4895-afc6-6c01b4eb62b7" /> \
+Installing Certbot \
 
-Because there is no https port yet.
-<img width="941" height="214" alt="image" src="https://github.com/user-attachments/assets/5b0c9db0-292e-41f4-8417-9ff1910dec3c" />
+Because there is no https port yet. \
+<img width="941" height="214" alt="image" src="https://github.com/user-attachments/assets/5b0c9db0-292e-41f4-8417-9ff1910dec3c" /> \
 
 ***
 
@@ -38,10 +42,46 @@ _Owncloud works on HTTPS_
 
 ***
 
+### Enable HSTS header
 
+<img width="868" height="207" alt="image" src="https://github.com/user-attachments/assets/8c726d1d-b10c-4d28-830c-a18e3afd890f" />
+
+### Disable TLS 1.0 and 1.1
+
+<img width="868" height="270" alt="image" src="https://github.com/user-attachments/assets/11947a7e-710a-4715-adce-cb4304e2fa56" />
+
+***
+
+### Trusted domains
+
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/769d69a2-8245-4d30-8995-6562f94fca00" />
 
 
 ***
 
-Listing existing certificates
-<img width="743" height="256" alt="image" src="https://github.com/user-attachments/assets/c8833a0c-2fe9-42ca-bed1-a7383ff81993" />
+
+### Listing existing certificates
+
+<img width="743" height="256" alt="image" src="https://github.com/user-attachments/assets/c8833a0c-2fe9-42ca-bed1-a7383ff81993" /> \
+
+- `sudo crontab -e`
+<img width="764" height="162" alt="image" src="https://github.com/user-attachments/assets/6c58f381-9295-47bd-a61a-5af63320a0a6" />
+
+## Browser compatability
+### Google Chrome
+
+<img width="1000" height="" alt="image" src="https://github.com/user-attachments/assets/29566610-2837-47b2-9de2-281dabe0612b" />
+
+### Firefox
+
+<img width="1000" height="" alt="image" src="https://github.com/user-attachments/assets/41a0a763-3362-4b6d-bbb7-3537c19217ae" />
+
+### Microsoft Edge
+
+<img width="1000" height="" alt="image" src="https://github.com/user-attachments/assets/eb834771-9e4b-4b43-924e-ee26726fd255" />
+
+### Safari
+
+<img width="1000" height="" alt="image" src="https://github.com/user-attachments/assets/172c1477-cbed-43be-95bd-245d36764db8" />
+
+
