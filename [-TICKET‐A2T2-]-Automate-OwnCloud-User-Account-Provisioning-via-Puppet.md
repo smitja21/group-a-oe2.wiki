@@ -1,6 +1,10 @@
 > [!NOTE]
 > [#91: TICKET-A2T2: Automate OwnCloud User Account Provisioning via Puppet.](https://request.op-bit.nz/Ticket/Display.html?id=91)
 
+---
+### [Lab Files → owncloud_users](https://github.com/smitja21/group-a-oe2/tree/main/Labs/%5B%20TICKET%E2%80%90A2T2%20%5D%20Automate%20OwnCloud%20User%20Account%20Provisioning%20via%20Puppet/owncloud_users)
+---
+
 ## Module Structure
 ```text
 modules/owncloud_users/
