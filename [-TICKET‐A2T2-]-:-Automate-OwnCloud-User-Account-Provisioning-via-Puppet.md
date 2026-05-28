@@ -89,6 +89,12 @@ This time the user creation worked but I'm getting an error regarding the force 
 
 Created users
 
+<img width="853" height="66" alt="image" src="https://github.com/user-attachments/assets/ec87cb85-92a5-4a05-a2dc-0584cf186c39" />
+
+AI suggested that the current command was incorrect as it was positional argument rather than being passed flags
+
+
+
 ## Before
 
 <img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
