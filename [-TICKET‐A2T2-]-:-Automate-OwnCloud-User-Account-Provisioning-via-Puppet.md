@@ -93,7 +93,7 @@ Created users
 
 AI suggested that the current command was incorrect as it was positional argument rather than being passed flags
 
-
+After running `group-a@app-a:~$ sudo puppet agent -t --debug` again no errors were detected
 
 ## Before
 
