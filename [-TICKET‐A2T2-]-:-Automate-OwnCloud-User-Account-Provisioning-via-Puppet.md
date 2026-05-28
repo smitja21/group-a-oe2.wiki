@@ -101,7 +101,7 @@ After running `group-a@app-a:~$ sudo puppet agent -t --debug` again no errors we
 
 Appears to have worked with forcing password reset
 
-****It didn't end up working, using the `user:expire-password` function from documentation I read ended up working. This was then implemented into the script. ****
+****It didn't end up working, using the `user:expire-password` function from documentation I read did end up working. This was then implemented into the script. ***
 
 ## Before
 
