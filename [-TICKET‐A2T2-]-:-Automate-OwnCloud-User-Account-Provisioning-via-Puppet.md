@@ -95,6 +95,12 @@ AI suggested that the current command was incorrect as it was positional argumen
 
 After running `group-a@app-a:~$ sudo puppet agent -t --debug` again no errors were detected
 
+### Rerunning, after getting Claude to fix an issue with one of my variables I rean the script
+
+<img width="1202" height="692" alt="image" src="https://github.com/user-attachments/assets/7115e40b-17e8-4307-83b9-c0de1ab54942" />
+
+Appears to have worked with forcing password reset
+
 ## Before
 
 <img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
