@@ -52,6 +52,8 @@ I mentioned earlier that it is important to open 443 to prepare for certbot and 
 
 ***
 
+`/etc/apache2/sites-available/owncloud.conf`
+
 ### Enable HSTS header
 
 <img width="868" height="207" alt="image" src="https://github.com/user-attachments/assets/8c726d1d-b10c-4d28-830c-a18e3afd890f" />
