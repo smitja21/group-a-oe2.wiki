@@ -1,5 +1,10 @@
 I have decided to use Let's Encrypt for configuring SSL certificates. The manager who issued this request linked a guide for the certificates: https://doc.owncloud.com/server/next/admin_manual/installation/letsencrypt/using_letsencrypt.html
 
+Before SSL, there is a "not secure" warning on the website when loading. Before opening port 443, trying to load OwnCloud with HTTPS does not load the correct page and instead throws an error.
+
+<img width="357" height="29" alt="image" src="https://github.com/user-attachments/assets/96e5c1ad-8028-41e2-8cee-10813924d79e" />
+
+
 ### HTTPS (443)
 
 It is important to add port 443 to avoid issues later on when adding SSL certificates with certbot.
