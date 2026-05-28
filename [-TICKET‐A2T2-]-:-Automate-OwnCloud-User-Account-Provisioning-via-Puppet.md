@@ -101,6 +101,8 @@ After running `group-a@app-a:~$ sudo puppet agent -t --debug` again no errors we
 
 Appears to have worked with forcing password reset
 
+****It didn't end up working, using the `user:expire-password` function from documentation I read ended up working. This was then implemented into the script. ****
+
 ## Before
 
 <img width="1353" height="213" alt="image" src="https://github.com/user-attachments/assets/fccdf73c-0456-4d72-975e-4b42049a516b" />
@@ -110,4 +112,13 @@ Appears to have worked with forcing password reset
 ### Logging in as ocuser20
 
 <img width="481" height="553" alt="image" src="https://github.com/user-attachments/assets/8a436391-219d-4e83-b633-ae366623f385" />
+
+
+<img width="1174" height="826" alt="image" src="https://github.com/user-attachments/assets/e4c9d25e-f25e-46ea-907b-bd95a1e7c8ff" />
+
+Password change prompt is shown
+
+<img width="1668" height="873" alt="image" src="https://github.com/user-attachments/assets/1d84ab8f-7199-401e-a231-ba2fca9fe0c0" />
+
+Changing the password, allows the user to login
 
