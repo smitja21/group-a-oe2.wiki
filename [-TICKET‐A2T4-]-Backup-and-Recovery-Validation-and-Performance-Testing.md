@@ -45,5 +45,8 @@ attempt 2:
 make test folders on mgmt
 <img width="334" height="38" alt="image" src="https://github.com/user-attachments/assets/1b892a64-7f20-4077-8708-bd30ba627ae8" />
 
+cannot write to the folder
+<img width="573" height="42" alt="image" src="https://github.com/user-attachments/assets/ac576d63-d9f6-4274-a954-fb8f26458220" />
 
-
+had to change permissions to be able to write to folder
+<img width="640" height="42" alt="image" src="https://github.com/user-attachments/assets/78acb594-9141-4545-8c4a-9d1de59d74e8" />
