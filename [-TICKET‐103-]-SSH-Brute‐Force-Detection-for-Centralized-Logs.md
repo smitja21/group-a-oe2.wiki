@@ -69,6 +69,11 @@ Config validation
 
 Applying config
 
+<img width="1724" height="121" alt="image" src="https://github.com/user-attachments/assets/3595dacc-f93b-4abb-af02-7757dc599db0" />
+
+The check has appeared but displaying `UNKNOWN - Log directory not readable: /var/log/remote` I'm guessing it's a permissions issue.
+
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
