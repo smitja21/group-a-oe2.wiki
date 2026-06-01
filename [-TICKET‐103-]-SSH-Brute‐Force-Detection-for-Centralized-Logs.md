@@ -13,9 +13,13 @@ I've picked 6 failed attempts as 6 failed attempts across all hosts within 5 min
 
 ### Critical threshold: 15 failed attempts
 
-15 was primary chosen as it's part of the acceptance criteria "15 failed SSH attempts within the window (e.g. 5 mins) from one IP ,  gives CRITICAL"
+15 was primary chosen as it's part of the acceptance criteria "15 failed SSH attempts within the window (e.g. 5 mins) from one IP ,  gives CRITICAL" 15 is a good pick as it's unlikely to be caused by normal users, including forgotten passwords or occasional typing mistakes.  
 
 ### Aggregation method across hosts
+
+Failed SSH login attempts will be aggregated by the source IP address across all monitored hosts within the detection window.
+**ADD MORE HERE**
+
 
 ### Log parsing approach and assumptions
 
