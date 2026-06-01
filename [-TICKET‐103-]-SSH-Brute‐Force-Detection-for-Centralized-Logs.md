@@ -16,6 +16,7 @@ Copying the file into the nagios files directory
 
 <img width="520" height="49" alt="image" src="https://github.com/user-attachments/assets/7636d812-c639-4843-850c-5b89b9d31e1d" />
 
+Verifying it's been copied.
 
 ## Design Decisions
 
