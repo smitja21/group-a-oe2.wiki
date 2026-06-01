@@ -20,13 +20,46 @@ Verifying it's been copied.
 
 <img width="733" height="479" alt="image" src="https://github.com/user-attachments/assets/a9825181-3a1f-4820-8346-6cf39c315347" />
 
+The following things were added to the nagios config: `/opt/puppetlabs/puppet/modules/nagios/manifests/config.pp`
+
 ```
 define command{
   command_name check_ssh_bruteforce
   command_line /usr/lib/nagios/plugins/check_ssh_bruteforce.sh -w 6 -c 15 -t 5 -l /var/log/remote
 }
 ```
-Copied in command block in `/opt/puppetlabs/puppet/modules/nagios/manifests/config.pp`
+
+<img width="544" height="391" alt="image" src="https://github.com/user-attachments/assets/7e61b72e-8d31-48a3-93e1-5f77e6ece830" />
+
+```
+# --- Deploy SSH brute-force plugin ---
+file { '/usr/lib/nagios/plugins/check_ssh_bruteforce.sh':
+  ensure  => file,
+  owner   => 'root',
+  group   => 'nagios',
+  mode    => '0755',
+  source  => 'puppet:///modules/nagios/check_ssh_bruteforce.sh',
+  require => Package['nagios4'],
+}
+
+# --- SSH brute-force detection service ---
+nagios_service { 'ssh-bruteforce':
+  service_description   => 'SSH Brute-Force Detection',
+  hostgroup_name        => 'my-mgmt-servers',
+  target                => '/etc/nagios4/conf.d/ppt_services.cfg',
+  check_command         => 'check_ssh_bruteforce',
+  max_check_attempts    => 1,
+  check_interval        => 5,
+  retry_interval        => 1,
+  check_period          => '24x7',
+  notification_interval => 5,
+  notification_period   => '24x7',
+  notification_options  => 'w,u,c,r',
+  contact_groups        => 'slackgroup',
+}
+```
+
+Added the block to copy the file into the correct path and created service.
 
 ## Design Decisions
 
