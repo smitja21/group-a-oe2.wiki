@@ -1,3 +1,6 @@
+> [!NOTE]
+> [#96: TICKET-A2T1: Secure OwnCloud with HTTPS (SSL/TLS Encryption)](https://request.op-bit.nz/Ticket/Display.html?id=96)
+
 I have decided to use Let's Encrypt for configuring SSL certificates. The manager who issued this request linked a guide for the certificates: https://doc.owncloud.com/server/next/admin_manual/installation/letsencrypt/using_letsencrypt.html
 
 Before SSL, there is a "not secure" warning on the website when loading. Before opening port 443, trying to load OwnCloud with HTTPS does not load the correct page and instead throws an error.
