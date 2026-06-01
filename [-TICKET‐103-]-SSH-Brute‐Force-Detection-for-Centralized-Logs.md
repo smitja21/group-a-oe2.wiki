@@ -1,6 +1,22 @@
 > [!NOTE]
 > [#103: SSH Brute-Force Detection for Centralized Logs](https://request.op-bit.nz/Ticket/Display.html?id=103)
 
+
+## Implementing Script
+
+For the script itself, I got Claude to help generate the plugin.
+
+<img width="913" height="635" alt="image" src="https://github.com/user-attachments/assets/7a3c2ff6-1de8-42cf-a624-d1fecfdb055e" />
+
+Putting the script in the home directory
+
+<img width="883" height="100" alt="image" src="https://github.com/user-attachments/assets/a6a18c01-ed47-4365-af2c-63688e8c1db0" />
+
+Copying the file into the nagios files directory
+
+<img width="520" height="49" alt="image" src="https://github.com/user-attachments/assets/7636d812-c639-4843-850c-5b89b9d31e1d" />
+
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
