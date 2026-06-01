@@ -61,6 +61,14 @@ nagios_service { 'ssh-bruteforce':
 
 Added the block to copy the file into the correct path and created service.
 
+<img width="1280" height="471" alt="image" src="https://github.com/user-attachments/assets/dc0356e1-d90d-43c6-b88b-c160072f50c6" />
+
+Applying config
+
+<img width="1063" height="37" alt="image" src="https://github.com/user-attachments/assets/d237a11b-bc54-4996-9e90-8badf71bbadb" />
+
+Config validation
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
