@@ -18,8 +18,21 @@ I've picked 6 failed attempts as 6 failed attempts across all hosts within 5 min
 ### Aggregation method across hosts
 
 Failed SSH login attempts will be aggregated by the source IP address across all monitored hosts within the detection window.
-**ADD MORE HERE**
 
+This means any distributed attacks on multiple systems are detected as a single security incident.
 
 ### Log parsing approach and assumptions
 
+The plugin will analyse centralised SSH logs on mgmt-a located under:
+
+`/var/log/remote/<hostname>/sshd.log`
+
+The script will search for log entries containing `Failed password` and extract the timestamp, source IP address, and hostname. Failed login attempts from the same source IP will then be aggregated across all hosts within the configured time window.
+
+The plugin assumes all managed hosts forward SSH logs to `mgmt-a` and that log entries follow a consistent format. Successful logins and other SSH messages will be ignored to reduce false positives.
+
+Repeated log messages such as:
+
+`Jun  1 22:15:48 mgmt-a sshd[1922946]: message repeated 5 times: [ Failed password for group-a from 202.49.0.118 port 54527 ssh2]`
+
+will be counted as a single failed login attempt to keep the plugin lightweight and efficient.
