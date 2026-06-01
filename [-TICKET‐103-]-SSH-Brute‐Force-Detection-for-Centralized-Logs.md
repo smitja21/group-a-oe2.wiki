@@ -18,6 +18,16 @@ Copying the file into the nagios files directory
 
 Verifying it's been copied.
 
+<img width="733" height="479" alt="image" src="https://github.com/user-attachments/assets/a9825181-3a1f-4820-8346-6cf39c315347" />
+
+```
+define command{
+  command_name check_ssh_bruteforce
+  command_line /usr/lib/nagios/plugins/check_ssh_bruteforce.sh -w 6 -c 15 -t 5 -l /var/log/remote
+}
+```
+Copied in command block in `/opt/puppetlabs/puppet/modules/nagios/manifests/config.pp`
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
