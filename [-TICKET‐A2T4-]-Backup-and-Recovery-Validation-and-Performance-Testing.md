@@ -64,13 +64,11 @@ The MariaDB system on `db-a` utilizes a logical backup strategy managed via Pupp
 
 ## 2. Test Methodology
 * **Service Tested:** MariaDB Logical Database Engine on `db-a` (simulated target execution on `backup-a`).
-* **Drill Cadence:** Three (3) independent recovery drills conducted across a window of at least 24 hours to capture an accurate mean time. 
+* **Drill Cadence:** Ideally Three (3) independent recovery drills conducted across a window of at least 24 hours to capture an accurate mean time. 
 * **Operator Rotation:** Drills were shared across both team members to validate complete team recovery capabilities.
 * **Definition of Success:** A drill is marked successful if:
   1. The database schema completely populates and a post-flight `SELECT 1;` check succeeds.
-  2. A spot-check validation of historical table rows matches data from the last 7 days.
-  3. The recovery process logs clean output to `/var/log/restore/` with no structural syntax failures.
-
+  2. Database matches what's on DB-A within the last 24 hours.
 ---
 
 ## 3. Drill Records
@@ -78,10 +76,10 @@ The MariaDB system on `db-a` utilizes a logical backup strategy managed via Pupp
 ### Drill 1 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** MariaDB Recovery Drill 1
-* **Stage 2: Pre-conditions ($T_0$):** [YYYY-MM-DD HH:MM:SS] | Target DB empty. Backup age: [X hours old]
-* **Stage 3: Inject Failure ($T_{break}$):** [YYYY-MM-DD HH:MM:SS] | Replay instance dropped/purged.
-* **Stage 4: Detect ($T_{detect}$):** [YYYY-MM-DD HH:MM:SS] | Connection failures confirmed.
-* **Stage 5: Recover:** * *Operator Start ($T_{start}$):* [YYYY-MM-DD HH:MM:SS]
+* **Stage 2: Pre-conditions ($T_0$): 2026-06-02 20:00:00 | Fresh MariaDB test instance deployed. Using backup /home/backup/db-a/mysql/current/all-databases.sql (created 2026-06-02 06:15:01).
+* **Stage 3: Inject Failure ($T_{break}$): N/A – validation drill performed on disposable test database on backup.
+* **Stage 4: Detect ($T_{detect}$): N/A – planned recovery exercise.
+* **Stage 5: Recover:** * *Operator Start ($T_{start}$): 2026-06-02 20:08:00
   * *Service Restored ($T_{done}$):* [YYYY-MM-DD HH:MM:SS]
 * **Stage 6: Measure:** * *Measured RTO:* [X minutes/seconds]
   * *Measured RPO:* [X hours/minutes]
