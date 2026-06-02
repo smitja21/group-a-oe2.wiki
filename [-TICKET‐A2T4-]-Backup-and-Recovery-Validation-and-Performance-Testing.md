@@ -131,7 +131,7 @@ Logged into the server
 
 <img width="253" height="106" alt="image" src="https://github.com/user-attachments/assets/f69328c8-3ba8-4cbf-8a31-34afa3102047" />
 
-<img width="746" height="449" alt="image" src="https://github.com/user-attachments/assets/fa487289-77bb-482c-8a9f-9bbb0f5f1647" />
+<img width="746" height="449" alt="image" src="https://github.com/user-attachments/assets/768f3e1e-6709-4038-9866-3e3dfd22686c" />
 
 Verifying data to make sure tables aren't empty
 
