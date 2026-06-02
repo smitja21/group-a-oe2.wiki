@@ -142,7 +142,7 @@ Verifying data to make sure tables aren't empty
 
 1. There is only a single backup server, creating a single point of failure. If this server fails or data is lost, recovery would be significantly impacted. A mitigation is to introduce a secondary backup target (hot standby or replicated backup server) that periodically synchronises backup data and can be brought online quickly if the primary backup server fails.
 
-2. 
+2. Uncompressed backups with no retention policy create a risk of disk exhaustion on `backup-a` as data accumulates over time. This could cause backup jobs to fail once storage is full and increase unnecessary network transfer load. A mitigation is to implement a retention policy that automatically deletes backups older than a defined period (e.g., 20 days) and to enable compression (e.g., gzip/tar) during backup creation to reduce storage usage and transfer size.
 
 
 ## Recommendations: concrete next steps, with effort estimates if you can.
