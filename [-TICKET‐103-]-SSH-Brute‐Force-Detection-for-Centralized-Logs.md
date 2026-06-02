@@ -83,13 +83,15 @@ After trying different things, I got the perms issue sorted.
 
 Now my issue is that the script is timing out.
 
-Likely due to how long it takes to process each line 
+Likely due to how long it takes to process each line, currently it's processing the whole file. 
 
-`done < <(tail -n 2000 "${logfile}")`
-
-I'll change it to 
+I'll change it to have a tail where relevant.  
 
 `done < <(tail -n 500 "${logfile}")`
+
+<img width="984" height="116" alt="image" src="https://github.com/user-attachments/assets/bff99b04-fa03-4989-a3c3-d3b16b35be4d" />
+
+Manual test, it's a lot faster!
 
 ## Design Decisions
 
