@@ -210,3 +210,5 @@ will be counted as a single failed login attempt to keep the plugin lightweight 
 <img width="821" height="236" alt="image" src="https://github.com/user-attachments/assets/ba5e1f9b-5174-4b93-959b-775975cf155d" />
 
 From /etc/nagios4/conf.d/ppt_services.cfg
+
+Plugin can be found here: https://github.com/smitja21/group-a-oe2/blob/main/Labs/%5B%20TICKET%E2%80%90103%20%5D%20SSH%20Brute%E2%80%90Force%20Detection%20for%20Centralized%20Logs/nagios/files/check_ssh_bruteforce.sh
