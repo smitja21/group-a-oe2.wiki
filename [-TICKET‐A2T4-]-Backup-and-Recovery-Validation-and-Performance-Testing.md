@@ -53,3 +53,56 @@ cannot write to the folder \
 
 had to change permissions to be able to write to folder \
 <img width="640" height="42" alt="image" src="https://github.com/user-attachments/assets/78acb594-9141-4545-8c4a-9d1de59d74e8" />
+
+
+# Backup Recovery Validation Report: MariaDB (SQL)
+
+## 1. Backup and Recovery Architecture Summary
+The MariaDB system on `db-a` utilizes a logical backup strategy managed via Puppet templates (`backup-db-a.sh.erb`). Every cron-driven run executes `mysqldump` with the `--single-transaction` flag to safely capture an online, consistent snapshot of all databases. The dump is written locally to `/var/backups/mysql/all-databases.sql` and is subsequently pushed to the dedicated `backup-a` target machine using a secured, unprivileged `rsync` wrapper via SSH keys restricted exclusively to rsync execution. Recovery is achieved by replaying this logical SQL dump into a clean database engine instance.
+
+---
+
+## 2. Test Methodology
+* **Service Tested:** MariaDB Logical Database Engine on `db-a` (simulated target execution on `backup-a`).
+* **Drill Cadence:** Three (3) independent recovery drills conducted across a window of at least 24 hours to capture an accurate mean time. 
+* **Operator Rotation:** Drills were shared across both team members to validate complete team recovery capabilities.
+* **Definition of Success:** A drill is marked successful if:
+  1. The database schema completely populates and a post-flight `SELECT 1;` check succeeds.
+  2. A spot-check validation of historical table rows matches data from the last 7 days.
+  3. The recovery process logs clean output to `/var/log/restore/` with no structural syntax failures.
+
+---
+
+## 3. Drill Records
+
+### Drill 1 Record
+* **Operator:** [Insert Name]
+* **Stage 1: Scope:** MariaDB Recovery Drill 1
+* **Stage 2: Pre-conditions ($T_0$):** [YYYY-MM-DD HH:MM:SS] | Target DB empty. Backup age: [X hours old]
+* **Stage 3: Inject Failure ($T_{break}$):** [YYYY-MM-DD HH:MM:SS] | Replay instance dropped/purged.
+* **Stage 4: Detect ($T_{detect}$):** [YYYY-MM-DD HH:MM:SS] | Connection failures confirmed.
+* **Stage 5: Recover:** * *Operator Start ($T_{start}$):* [YYYY-MM-DD HH:MM:SS]
+  * *Service Restored ($T_{done}$):* [YYYY-MM-DD HH:MM:SS]
+* **Stage 6: Measure:** * *Measured RTO:* [X minutes/seconds]
+  * *Measured RPO:* [X hours/minutes]
+
+---
+
+## 4. Metrics Table
+
+| Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **MariaDB (SQL)** | [e.g., 24 Hours] | [Insert Max Observed] | [e.g., 30 Mins] | [Insert Average RTO] | [PASS/FAIL] |
+
+---
+
+## 5. Expected vs. Actual Comparison
+[Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned in Lab 11.1. Example: *"During testing, the logical recovery via SQL stream injection accurately restored all table structures and data relations. Reality matched our plan regarding database health checks. However, we noticed that raw SQL injection scaling is constrained by CPU compute speeds during table generation, resulting in an actual recovery footprint slightly longer than the initial theoretical calculations..."*]
+
+---
+
+## 6. Evidence Appendix
+
+### Restore Log File Excerpt (`/var/log/restore/`)
+```text
+[Insert paste of bash console output or log file indicating a successful SQL dump execution here]
