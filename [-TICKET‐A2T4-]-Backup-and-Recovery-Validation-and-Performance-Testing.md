@@ -87,7 +87,7 @@ The MariaDB system on `db-a` utilizes a logical backup strategy managed via Pupp
 
 ---
 
-## 4. Metrics Table
+## 4. Metrics Table **TBD**
 
 | Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -95,7 +95,7 @@ The MariaDB system on `db-a` utilizes a logical backup strategy managed via Pupp
 
 ---
 
-## 5. Expected vs. Actual Comparison
+## 5. Expected vs. Actual Comparison **TBD**
 [Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned in Lab 11.1. Example: *"During testing, the logical recovery via SQL stream injection accurately restored all table structures and data relations. Reality matched our plan regarding database health checks. However, we noticed that raw SQL injection scaling is constrained by CPU compute speeds during table generation, resulting in an actual recovery footprint slightly longer than the initial theoretical calculations..."*]
 
 ---
@@ -119,4 +119,15 @@ Enabled and started
 Logged into the server
 
 ### Restoring sql file on server
+
+<img width="791" height="140" alt="image" src="https://github.com/user-attachments/assets/c2d3ceeb-ed71-47eb-ac4f-55f81bf85fb0" />
+
+### Confirming the restore
+
+<img width="253" height="106" alt="image" src="https://github.com/user-attachments/assets/f69328c8-3ba8-4cbf-8a31-34afa3102047" />
+
+<img width="746" height="449" alt="image" src="https://github.com/user-attachments/assets/fa487289-77bb-482c-8a9f-9bbb0f5f1647" />
+
+Verifying data to make sure tables aren't empty
+
 
