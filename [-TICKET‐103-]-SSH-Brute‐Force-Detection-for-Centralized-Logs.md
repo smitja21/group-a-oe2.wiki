@@ -73,6 +73,23 @@ Applying config
 
 The check has appeared but displaying `UNKNOWN - Log directory not readable: /var/log/remote` I'm guessing it's a permissions issue.
 
+<img width="1535" height="34" alt="image" src="https://github.com/user-attachments/assets/4d52edd8-8981-4bd5-9826-69028aaa9ad5" />
+028aaa9ad5" />
+
+
+After trying different things, I got the perms issue sorted. 
+
+<img width="1157" height="36" alt="image" src="https://github.com/user-attachments/assets/86fe4b62-099d-415f-9696-d9d434054e2e" />
+
+Now my issue is that the script is timing out.
+
+Likely due to how long it takes to process each line 
+
+`done < <(tail -n 2000 "${logfile}")`
+
+I'll change it to 
+
+`done < <(tail -n 500 "${logfile}")`
 
 ## Design Decisions
 
