@@ -126,6 +126,10 @@ Alert showing in the gui
 
 Showing that proof of cooldown is working
 
+<img width="925" height="245" alt="image" src="https://github.com/user-attachments/assets/9a408996-8558-4dd0-8eb6-a8dd6cb2dae2" />
+
+Modified the test loop to simulate a warning message
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
