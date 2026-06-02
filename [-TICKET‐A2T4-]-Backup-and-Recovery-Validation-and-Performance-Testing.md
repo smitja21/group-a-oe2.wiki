@@ -64,6 +64,8 @@ MariaDB on `db-a` is backed up using a cron-driven Puppet-managed script (`backu
 Recovery is performed by importing the SQL dump into a fresh MariaDB instance using:
 ```bash
 sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql'
+```
+---
 
 ## 2. Test Methodology
 * **Service Tested:** MariaDB Logical Database Engine on `db-a` (simulated target execution on `backup-a`).
