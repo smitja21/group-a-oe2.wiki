@@ -138,6 +138,14 @@ Warning message in slack
 
 Warning in gui
 
+## Further Testing
+
+<img width="1086" height="455" alt="image" src="https://github.com/user-attachments/assets/b2634b2b-ce8c-447b-a2df-c145551aeb1c" />
+
+I had got Claude to create a script for ssh but when I did this it found a flaw in the script. `OK - No suspicious SSH activity detected (highest: 2 attempts from 10.2.0.4)` It only showed this because the script wasn't looking for `Invalid user fakeuser14`.
+
+To fix this I changed this line: `echo "${line}" | grep -qE "Failed password" || continue` to `echo "${line}" | grep -qE "Failed password|Invalid user" || continue`
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
