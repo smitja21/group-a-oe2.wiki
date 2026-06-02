@@ -58,8 +58,11 @@ had to change permissions to be able to write to folder \
 # Backup Recovery Validation Report: MariaDB (SQL)
 
 ## 1. Backup and Recovery Architecture Summary
-The MariaDB system on `db-a` utilizes a logical backup strategy managed via Puppet templates (`backup-db-a.sh.erb`). Every cron-driven run executes `mysqldump` with the `--single-transaction` flag to safely capture an online, consistent snapshot of all databases. The dump is written locally to `/var/backups/mysql/all-databases.sql` and is subsequently pushed to the dedicated `backup-a` target machine using a secured, unprivileged `rsync` wrapper via SSH keys restricted exclusively to rsync execution. Recovery is achieved by replaying this logical SQL dump into a clean database engine instance.
 
+MariaDB on `db-a` is backed up using a cron-driven Puppet-managed script (`backup-db-a.sh.erb`) that runs `mysqldump --single-transaction` to generate a consistent logical dump. The dump is stored locally at `/var/backups/mysql/all-databases.sql` and then transferred to `backup-a` using `rsync` over SSH with restricted key-based authentication. On `backup-a`, backups are stored under `/home/backup/db-a/mysql/current/` with timestamped rotation.
+
+Recovery is performed by importing the SQL dump into a fresh MariaDB instance using:
+`sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql'`
 ---
 
 ## 2. Test Methodology
