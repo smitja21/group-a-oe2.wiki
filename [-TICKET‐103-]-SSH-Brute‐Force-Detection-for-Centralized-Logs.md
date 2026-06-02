@@ -146,6 +146,10 @@ I had got Claude to create a script for ssh but when I did this it found a flaw 
 
 To fix this I changed this line: `echo "${line}" | grep -qE "Failed password" || continue` to `echo "${line}" | grep -qE "Failed password|Invalid user" || continue`
 
+<img width="948" height="503" alt="image" src="https://github.com/user-attachments/assets/2f74e734-c616-44d7-95ef-3523460a76c9" />
+
+It worked, after changing that line so an invalid login is either with the wrong password or username
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
