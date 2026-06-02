@@ -96,6 +96,13 @@ Manual test, it's a lot faster!
 
 Check now showing as Ok after fix
 
+<img width="821" height="413" alt="image" src="https://github.com/user-attachments/assets/172f0a09-3e1c-42c3-a811-649b09b6d172" />
+
+<img width="821" height="413" alt="image" src="https://github.com/user-attachments/assets/ff5e884a-cbd0-4ea7-a3c3-2aee03391880" />
+
+Testing
+
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
