@@ -200,3 +200,13 @@ Repeated log messages such as:
 `Jun  1 22:15:48 mgmt-a sshd[1922946]: message repeated 5 times: [ Failed password for group-a from 202.49.0.118 port 54527 ssh2]`
 
 will be counted as a single failed login attempt to keep the plugin lightweight and efficient.
+
+## Deliverables
+
+### Nagios config snippets (commands.cfg, services.cfg)
+
+<img width="844" height="327" alt="image" src="https://github.com/user-attachments/assets/f3c871bb-ee54-4d92-b7f8-d1c74663ffd8" />
+
+<img width="821" height="236" alt="image" src="https://github.com/user-attachments/assets/ba5e1f9b-5174-4b93-959b-775975cf155d" />
+
+From /etc/nagios4/conf.d/ppt_services.cfg
