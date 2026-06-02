@@ -68,21 +68,22 @@ The MariaDB system on `db-a` utilizes a logical backup strategy managed via Pupp
 * **Operator Rotation:** Drills were shared across both team members to validate complete team recovery capabilities.
 * **Definition of Success:** A drill is marked successful if:
   1. The database schema completely populates and a post-flight `SELECT 1;` check succeeds.
-  2. Database matches what's on DB-A within the last 24 hours.
+  2. Database matches what's on db-a within the last 24 hours.
 ---
 
 ## 3. Drill Records
 
 ### Drill 1 Record
-* **Operator:** Joshua Smith
-* **Stage 1: Scope:** MariaDB Recovery Drill 1
-* **Stage 2: Pre-conditions ($T_0$): 2026-06-02 20:00:00 | Fresh MariaDB test instance deployed. Using backup /home/backup/db-a/mysql/current/all-databases.sql (created 2026-06-02 06:15:01).
-* **Stage 3: Inject Failure ($T_{break}$): N/A – validation drill performed on disposable test database on backup.
-* **Stage 4: Detect ($T_{detect}$): N/A – planned recovery exercise.
-* **Stage 5: Recover:** * *Operator Start ($T_{start}$): 2026-06-02 20:08:00
-  * *Service Restored ($T_{done}$):* [YYYY-MM-DD HH:MM:SS]
-* **Stage 6: Measure:** * *Measured RTO:* [X minutes/seconds]
-  * *Measured RPO:* [X hours/minutes]
+* **Operator:** Joshua Smith  
+* **Stage 1: Scope:** MariaDB Recovery Drill 1  
+* **Stage 2: Pre-conditions ($T_0$):** 2026-06-02 20:00:00 | Fresh MariaDB test instance deployed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created 2026-06-02 06:15:01).  
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.  
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.  
+* **Stage 5: Recover:**  
+  * **Operator Start ($T_{start}$):** 2026-06-02 20:15:25  
+  * **Service Restored ($T_{done}$):** 2026-06-02 20:16:28  
+* **Stage 6: Measure:**  
+  * **Measured RTO:** 1 minute 3 seconds  
 
 ---
 
@@ -117,6 +118,5 @@ Enabled and started
 
 Logged into the server
 
-### Restore Log File Excerpt (`/var/log/restore/`)
-
+### Restoring sql file on server
 
