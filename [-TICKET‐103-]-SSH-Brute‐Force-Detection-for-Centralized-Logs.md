@@ -100,8 +100,23 @@ Check now showing as Ok after fix
 
 <img width="821" height="413" alt="image" src="https://github.com/user-attachments/assets/ff5e884a-cbd0-4ea7-a3c3-2aee03391880" />
 
-Testing
+## Testing
 
+<img width="948" height="482" alt="image" src="https://github.com/user-attachments/assets/81bbfe6b-b095-4dd4-b41b-567a32bff791" />
+
+`CRITICAL - 40 failed SSH logins from 10.99.99.99 across 1 host in the last 5 minutes`
+
+Manual testing!!
+
+Worked using the script:
+
+```
+NOW=$(date '+%b %e %H:%M:%S')
+for i in $(seq 1 20); do
+    echo "${NOW} app-a sshd[1234]: Failed password for root from 10.99.99.99 port 5000${i} ssh2" \
+    | sudo tee -a /var/log/remote/app-a/sshd.log
+done
+```
 
 ## Design Decisions
 
