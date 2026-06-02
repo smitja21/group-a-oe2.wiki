@@ -150,6 +150,21 @@ To fix this I changed this line: `echo "${line}" | grep -qE "Failed password" ||
 
 It worked, after changing that line so an invalid login is either with the wrong password or username
 
+### Verifying failed password again
+```
+for i in $(seq 1 20); do
+    sshpass -p "wrongpassword" ssh \
+        -o StrictHostKeyChecking=no \
+        -o ConnectTimeout=3 \
+        group-a@app-a.oe2.org.nz 2>/dev/null || true
+done
+```
+Claude suggested using sshpass to trigger the message as other methods for scripting didn't cause a failed password
+
+<img width="955" height="221" alt="image" src="https://github.com/user-attachments/assets/6d128234-c3c4-46a9-96c7-651d6493d6a6" />
+
+It did end up working!
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
