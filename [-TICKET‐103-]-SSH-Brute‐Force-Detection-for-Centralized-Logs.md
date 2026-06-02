@@ -122,7 +122,9 @@ done
 
 Alert showing in the gui
 
+<img width="925" height="51" alt="image" src="https://github.com/user-attachments/assets/b8ccd691-f7ae-48ea-9453-4569f446a40c" />
 
+Showing that proof of cooldown is working
 
 ## Design Decisions
 
