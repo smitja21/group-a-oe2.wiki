@@ -130,6 +130,14 @@ Showing that proof of cooldown is working
 
 Modified the test loop to simulate a warning message
 
+<img width="819" height="101" alt="image" src="https://github.com/user-attachments/assets/1db6ca0c-bd65-4045-b44d-93cc76c188fd" />
+
+Warning message in slack
+
+<img width="498" height="280" alt="image" src="https://github.com/user-attachments/assets/030b421c-52f2-4b18-bd7a-e59880ee9453" />
+
+Warning in gui
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
