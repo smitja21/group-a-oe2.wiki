@@ -118,6 +118,12 @@ for i in $(seq 1 20); do
 done
 ```
 
+<img width="737" height="409" alt="image" src="https://github.com/user-attachments/assets/8daab663-5baf-4b30-91f1-e16948022a1b" />
+
+Alert showing in the gui
+
+
+
 ## Design Decisions
 
 ### Time window: 5 Minutes
