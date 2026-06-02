@@ -115,6 +115,10 @@ Installing the server
 
 Enabled and started
 
+<img width="669" height="163" alt="image" src="https://github.com/user-attachments/assets/8fb08730-8463-44eb-97f3-7922f03d89b7" />
+
+Logged into the server
+
 ### Restore Log File Excerpt (`/var/log/restore/`)
 
 
