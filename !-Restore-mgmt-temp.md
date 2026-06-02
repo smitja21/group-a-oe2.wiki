@@ -1,4 +1,6 @@
-#### 1. 
+# DRILL #1
+
+## MGMT
 
 With rsync, the current/hosts/ content from content-a is copied to mgmt-
 
@@ -32,3 +34,5 @@ verify recovery \
 T_done \
 <img width="267" height="44" alt="image" src="https://github.com/user-attachments/assets/a846ec02-2a1f-458c-9734-4d38df1c51b5" />
 
+
+***
