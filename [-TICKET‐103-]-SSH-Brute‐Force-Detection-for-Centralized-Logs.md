@@ -134,7 +134,7 @@ Modified the test loop to simulate a warning message
 
 Warning message in slack
 
-<img width="498" height="280" alt="image" src="https://github.com/user-attachments/assets/030b421c-52f2-4b18-bd7a-e59880ee9453" />
+<img width="1709" height="722" alt="image" src="https://github.com/user-attachments/assets/e91cfb53-108b-489f-945b-793d588857cd" />
 
 Warning in gui
 
