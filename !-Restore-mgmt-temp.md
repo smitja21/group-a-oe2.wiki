@@ -34,5 +34,44 @@ verify recovery \
 T_done \
 <img width="267" height="44" alt="image" src="https://github.com/user-attachments/assets/a846ec02-2a1f-458c-9734-4d38df1c51b5" />
 
+# DRILL #2
+
+T0 \
+<img width="287" height="42" alt="image" src="https://github.com/user-attachments/assets/280f092e-ab6f-4274-9e49-9ed6f97ebeb0" />
+
+
+verify on backup \
+<img width="677" height="290" alt="image" src="https://github.com/user-attachments/assets/f9e05537-f09d-400e-8ec9-b5afb485827b" />
+
+verify test folder is empty
+<img width="408" height="46" alt="image" src="https://github.com/user-attachments/assets/ff02053f-7142-45a1-9c70-c2dc0ef9ce5b" />
+
+copy from backup \
+<img width="935" height="195" alt="image" src="https://github.com/user-attachments/assets/f03e78f9-b1f9-4419-8c70-0f238fed7bbb" />
+
+verify is there \
+<img width="617" height="327" alt="image" src="https://github.com/user-attachments/assets/120e666c-7c59-4824-a6f1-04af57f48831" />
+
+<img width="940" height="121" alt="image" src="https://github.com/user-attachments/assets/f96031d6-7afc-40d4-aa55-78febf62560b" />
+
+verify missing \
+<img width="303" height="53" alt="image" src="https://github.com/user-attachments/assets/52e0f8a2-cb7b-415d-a0d9-d2fc6949fa97" />
+
+
+<img width="763" height="57" alt="image" src="https://github.com/user-attachments/assets/c6c8c25e-ec89-4782-a5de-1d7c7e192d20" />
+t_detect
+
+recovery /
+<img width="772" height="61" alt="image" src="https://github.com/user-attachments/assets/f2d3ee20-3dfe-4f09-b717-8603a4e1f6fd" />
+
+verify recovery /
+<img width="430" height="157" alt="image" src="https://github.com/user-attachments/assets/4e84d156-f45d-4be1-bef8-52c2dc30c68c" /> \
+<img width="697" height="121" alt="image" src="https://github.com/user-attachments/assets/d9896192-33b9-43e5-9fa6-3e79098076ff" />
+
+t_done /
+<img width="291" height="49" alt="image" src="https://github.com/user-attachments/assets/fb110363-2b0c-4256-9385-1d345ec15b3d" />
+
 
 ***
+
+
