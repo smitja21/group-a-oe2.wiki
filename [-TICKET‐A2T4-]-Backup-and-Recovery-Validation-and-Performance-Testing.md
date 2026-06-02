@@ -62,7 +62,7 @@ had to change permissions to be able to write to folder \
 MariaDB on `db-a` is backed up using a cron-driven Puppet-managed script (`backup-db-a.sh.erb`) that runs `mysqldump --single-transaction` to generate a consistent logical dump. The dump is stored locally at `/var/backups/mysql/all-databases.sql` and then transferred to `backup-a` using `rsync` over SSH with restricted key-based authentication. On `backup-a`, backups are stored under `/home/backup/db-a/mysql/current/` with timestamped rotation.
 
 Recovery is performed by importing the SQL dump into a fresh MariaDB instance using:
-`sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql`
+```sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql```
 ---
 
 ## 2. Test Methodology
