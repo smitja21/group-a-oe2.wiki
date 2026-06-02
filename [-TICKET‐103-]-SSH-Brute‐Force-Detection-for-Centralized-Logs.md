@@ -76,7 +76,6 @@ The check has appeared but displaying `UNKNOWN - Log directory not readable: /va
 <img width="1535" height="34" alt="image" src="https://github.com/user-attachments/assets/4d52edd8-8981-4bd5-9826-69028aaa9ad5" />
 028aaa9ad5" />
 
-
 After trying different things, I got the perms issue sorted. 
 
 <img width="1157" height="36" alt="image" src="https://github.com/user-attachments/assets/86fe4b62-099d-415f-9696-d9d434054e2e" />
@@ -92,6 +91,10 @@ I'll change it to have a tail where relevant.
 <img width="984" height="116" alt="image" src="https://github.com/user-attachments/assets/bff99b04-fa03-4989-a3c3-d3b16b35be4d" />
 
 Manual test, it's a lot faster!
+
+<img width="1731" height="127" alt="image" src="https://github.com/user-attachments/assets/8774b716-9d23-43ad-8e2b-607d5f2fc887" />
+
+Check now showing as Ok after fix
 
 ## Design Decisions
 
