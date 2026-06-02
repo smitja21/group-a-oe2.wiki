@@ -140,7 +140,10 @@ Verifying data to make sure tables aren't empty
 
 ## Risks and weaknesses: at least two, with proposed mitigations
 
-TBD
+1. There is only a single backup server, creating a single point of failure. If this server fails or data is lost, recovery would be significantly impacted. A mitigation is to introduce a secondary backup target (hot standby or replicated backup server) that periodically synchronises backup data and can be brought online quickly if the primary backup server fails.
+
+2. 
+
 
 ## Recommendations: concrete next steps, with effort estimates if you can.
 
