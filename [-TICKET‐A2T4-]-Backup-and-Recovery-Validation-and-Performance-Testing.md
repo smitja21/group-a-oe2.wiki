@@ -76,7 +76,7 @@ The MariaDB system on `db-a` utilizes a logical backup strategy managed via Pupp
 ## 3. Drill Records
 
 ### Drill 1 Record
-* **Operator:** [Insert Name]
+* **Operator:** Joshua Smith
 * **Stage 1: Scope:** MariaDB Recovery Drill 1
 * **Stage 2: Pre-conditions ($T_0$):** [YYYY-MM-DD HH:MM:SS] | Target DB empty. Backup age: [X hours old]
 * **Stage 3: Inject Failure ($T_{break}$):** [YYYY-MM-DD HH:MM:SS] | Replay instance dropped/purged.
@@ -103,6 +103,18 @@ The MariaDB system on `db-a` utilizes a logical backup strategy managed via Pupp
 
 ## 6. Evidence Appendix
 
+### Installing MariaDB on Backup Server
+
+The drill for the db-a MariaDB Server was completed the on-backup server using a throwaway MariaDB Server
+
+<img width="486" height="83" alt="image" src="https://github.com/user-attachments/assets/c132f399-c7c5-4d97-9ace-9980b17d9545" />
+
+Installing the server
+
+<img width="759" height="101" alt="image" src="https://github.com/user-attachments/assets/cd939396-0473-4d91-82fd-ed14c3222e74" />
+
+Enabled and started
+
 ### Restore Log File Excerpt (`/var/log/restore/`)
-```text
-[Insert paste of bash console output or log file indicating a successful SQL dump execution here]
+
+
