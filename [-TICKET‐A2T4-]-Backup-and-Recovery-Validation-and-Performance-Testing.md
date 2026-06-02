@@ -136,3 +136,12 @@ Logged into the server
 Verifying data to make sure tables aren't empty
 
 
+# General Comments
+
+## Risks and weaknesses: at least two, with proposed mitigations
+
+TBD
+
+## Recommendations: concrete next steps, with effort estimates if you can.
+
+TBD
