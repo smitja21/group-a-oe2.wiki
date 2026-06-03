@@ -1,34 +1,34 @@
 > [!NOTE]
 > [#108: TICKET-A2T4: Backup and Recovery Validation and Performance Testing](https://request.op-bit.nz/Ticket/Display.html?id=108)
 
-# Service to Test
+---
 
-**RPO** - 
-**RTO**-
+# Backup Recovery Validation Report
 
-## Host Configuration
+## Host Configuration – Network Identity (mgmt-a)
 
-### Network Identity (MGMT-a)
-```
-<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/12b1802b-0c4f-4a60-b6bd-2970276e5934" />
-<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/0b6c77d8-bfb0-479b-be3a-25a89a270640" /> 
-```
+**RPO** -
+**RTO** -
 
-#### 1. Scope
+### 1. Scope
 _mgmt-a network identity_
 
-#### 2. Preconditions
+### 2. Preconditions
 
-**Current time** \
+**Current time**
+
 <img width="285" height="42" alt="image" src="https://github.com/user-attachments/assets/cbbf255b-4cf5-48c2-a8e4-ba28e6808aed" />
 
-**service state** \
+**Service state**
+
 <img width="557" height="288" alt="image" src="https://github.com/user-attachments/assets/9a85045a-e0b1-485e-a888-062e1ed50a62" />
 
-**latest backup** \
+**Latest backup**
+
 <img width="699" height="180" alt="image" src="https://github.com/user-attachments/assets/d057087d-95e3-4c2e-afb7-757c1f33ad98" />
 
-####3. Inject failure
+### 3. Inject Failure
+
 I have moved the /etc/hosts folder to /etc/hosts.broken
 
 <img width="937" height="136" alt="image" src="https://github.com/user-attachments/assets/4022ae7f-46dd-40d1-83ab-f4f31a1c1730" />
@@ -41,23 +41,27 @@ I have moved the /etc/hosts folder to /etc/hosts.broken
 
 I moved it back before I could recover. I will have to restart the drill.
 
-attempt 2:
+Attempt 2:
 
 <img width="410" height="230" alt="image" src="https://github.com/user-attachments/assets/bd268748-7713-4fe1-ab8d-9a66b61fd5dd" />
 
-make test folders on mgmt \
+Make test folders on mgmt
+
 <img width="334" height="38" alt="image" src="https://github.com/user-attachments/assets/1b892a64-7f20-4077-8708-bd30ba627ae8" />
 
-cannot write to the folder \
+Cannot write to the folder
+
 <img width="573" height="42" alt="image" src="https://github.com/user-attachments/assets/ac576d63-d9f6-4274-a954-fb8f26458220" />
 
-had to change permissions to be able to write to folder \
+Had to change permissions to be able to write to the folder
+
 <img width="640" height="42" alt="image" src="https://github.com/user-attachments/assets/78acb594-9141-4545-8c4a-9d1de59d74e8" />
 
+---
 
-# Backup Recovery Validation Report: MariaDB (SQL)
+## Backup Recovery Validation Report: MariaDB (SQL)
 
-## 1. Backup and Recovery Architecture Summary
+### 1. Backup and Recovery Architecture Summary
 
 MariaDB on `db-a` is backed up using a cron-driven Puppet-managed script (`backup-db-a.sh.erb`) that runs `mysqldump --single-transaction` to generate a consistent logical dump. The dump is stored locally at `/var/backups/mysql/all-databases.sql` and then transferred to `backup-a` using `rsync` over SSH with restricted key-based authentication. On `backup-a`, backups are stored under `/home/backup/db-a/mysql/current/` with timestamped rotation.
 
@@ -65,73 +69,76 @@ Recovery is performed by importing the SQL dump into a fresh MariaDB instance us
 ```bash
 sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql'
 ```
+
 ---
 
-## 2. Test Methodology
+### 2. Test Methodology
 * **Service Tested:** MariaDB Logical Database Engine on `db-a` (simulated target execution on `backup-a`).
-* **Drill Cadence:** Ideally Three (3) independent recovery drills conducted across a window of at least 24 hours to capture an accurate mean time. 
+* **Drill Cadence:** Ideally Three (3) independent recovery drills conducted across a window of at least 24 hours to capture an accurate mean time.
 * **Operator Rotation:** Drills ideally should be done across both team members to validate complete team recovery capabilities.
 * **Definition of Success:** A drill is marked successful if:
   1. The database schema completely populates and a post-flight `SELECT 1;` check succeeds.
   2. Database matches what's on db-a within the last 24 hours.
----
-
-## 3. Drill Records
-
-### Drill 1 Record
-* **Operator:** Joshua Smith  
-* **Stage 1: Scope:** MariaDB Recovery Drill 1  
-* **Stage 2: Pre-conditions ($T_0$):** 2026-06-02 20:00:00 | Fresh MariaDB test instance deployed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created 2026-06-02 06:15:01).  
-* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.  
-* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.  
-* **Stage 5: Recover:**  
-  * **Operator Start ($T_{start}$):** 2026-06-02 20:15:25  
-  * **Service Restored ($T_{done}$):** 2026-06-02 20:16:28  
-* **Stage 6: Measure:**  
-  * **Measured RTO:** 1 minute 3 seconds  
 
 ---
 
-### Drill 2 Record
-* **Operator:** Joshua Smith  
-* **Stage 1: Scope:** MariaDB Recovery Drill 2  
-* **Stage 2: Pre-conditions ($T_0$):** 2026-06-03 14:40:00 | MariaDB DB OwnCloud Database Removed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created 2026-06-03 00:15:00).  
-* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.  
-* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.  
-* **Stage 5: Recover:**  
+### 3. Drill Records
+
+#### Drill 1 Record
+* **Operator:** Joshua Smith
+* **Stage 1: Scope:** MariaDB Recovery Drill 1
+* **Stage 2: Pre-conditions ($T_0$):** 2026-06-02 20:00:00 | Fresh MariaDB test instance deployed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created 2026-06-02 06:15:01).
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
+* **Stage 5: Recover:**
+  * **Operator Start ($T_{start}$):** 2026-06-02 20:15:25
+  * **Service Restored ($T_{done}$):** 2026-06-02 20:16:28
+* **Stage 6: Measure:**
+  * **Measured RTO:** 1 minute 3 seconds
+
+---
+
+#### Drill 2 Record
+* **Operator:** Joshua Smith
+* **Stage 1: Scope:** MariaDB Recovery Drill 2
+* **Stage 2: Pre-conditions ($T_0$):** 2026-06-03 14:40:00 | MariaDB DB OwnCloud Database Removed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created 2026-06-03 00:15:00).
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
+* **Stage 5: Recover:**
   * **Operator Start ($T_{start}$):** 2026-06-03 14:43:21
   * **Service Restored ($T_{done}$):** 2026-06-03 14:43:36
-* **Stage 6: Measure:**  
-  * **Measured RTO:** 15 seconds 
+* **Stage 6: Measure:**
+  * **Measured RTO:** 15 seconds
 
 ---
 
-### Drill 3 Record
-* **Operator:** Joshua Smith  
-* **Stage 1: Scope:** MariaDB Recovery Drill 3  
-* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | [Insert pre-condition description]. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created [Insert backup timestamp]).  
-* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.  
-* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.  
-* **Stage 5: Recover:**  
-  * **Operator Start ($T_{start}$):** [Insert datetime]  
-  * **Service Restored ($T_{done}$):** [Insert datetime]  
-* **Stage 6: Measure:**  
-  * **Measured RTO:** [Insert duration]  
-
+#### Drill 3 Record
+* **Operator:** Joshua Smith
+* **Stage 1: Scope:** MariaDB Recovery Drill 3
+* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | [Insert pre-condition description]. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created [Insert backup timestamp]).
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
+* **Stage 5: Recover:**
+  * **Operator Start ($T_{start}$):** [Insert datetime]
+  * **Service Restored ($T_{done}$):** [Insert datetime]
+* **Stage 6: Measure:**
+  * **Measured RTO:** [Insert duration]
 
 > **Note:** Operator rotation across both team members was intended per the drill methodology. Due to team availability constraints during this testing window, all drills were conducted by the same operator. This will be addressed in future drill cycles.
+
 ---
 
-## 4. Expected vs. Actual Comparison **TBD**
+### 4. Expected vs. Actual Comparison **TBD**
+
 [Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned in Lab 11.1. Example: *"During testing, the logical recovery via SQL stream injection accurately restored all table structures and data relations. Reality matched our plan regarding database health checks. However, we noticed that raw SQL injection scaling is constrained by CPU compute speeds during table generation, resulting in an actual recovery footprint slightly longer than the initial theoretical calculations..."*]
 
 ---
 
-## 5. Evidence Appendix
+### 5. Evidence Appendix
 
-## Drill 1
+#### Drill 1
 
-### Installing MariaDB on Backup Server
+##### Installing MariaDB on Backup Server
 
 The drill for the db-a MariaDB Server was completed the on-backup server using a throwaway MariaDB Server
 
@@ -147,20 +154,19 @@ Enabled and started
 
 Logged into the server
 
-### Restoring sql file on server
+##### Restoring sql file on server
 
 <img width="791" height="140" alt="image" src="https://github.com/user-attachments/assets/c2d3ceeb-ed71-47eb-ac4f-55f81bf85fb0" />
 
-### Confirming the restore
+##### Confirming the restore
 
 <img width="253" height="106" alt="image" src="https://github.com/user-attachments/assets/f69328c8-3ba8-4cbf-8a31-34afa3102047" />
-
 
 <img width="746" height="449" alt="image" src="https://github.com/user-attachments/assets/768f3e1e-6709-4038-9866-3e3dfd22686c" />
 
 Verifying data to make sure tables aren't empty
 
-## Drill 2
+#### Drill 2
 
 <img width="912" height="478" alt="image" src="https://github.com/user-attachments/assets/db1251a9-debb-4eab-8c84-31d9dffd930c" />
 
@@ -187,14 +193,15 @@ OwnCloud database has been restored
 
 Showing users to prove real data
 
-## Drill 3 
+#### Drill 3
 
 **TBD**
 
+---
 
-# Backup Recovery Validation Report: OwnCloud User Data (app-a)
+## Backup Recovery Validation Report: OwnCloud User Data (app-a)
 
-## 1. Backup and Recovery Architecture Summary
+### 1. Backup and Recovery Architecture Summary
 
 OwnCloud user data on `app-a` is backed up using a cron-driven Puppet-managed rsync job (`owncloud`) that transfers the OwnCloud web root at `/var/www/owncloud/` to `backup-a` over SSH with restricted key-based authentication. Backups are stored under `/home/backup/app-a/owncloud/current/` with timestamped rotation.
 
@@ -213,7 +220,7 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ---
 
-## 2. Test Methodology
+### 2. Test Methodology
 * **Service Tested:** OwnCloud User Data on `app-a` (restored to `/var/tmp/restore-test/` on `backup-a` to avoid disrupting live data).
 * **Drill Cadence:** Three (3) independent recovery drills conducted across a window of at least 24 hours to capture an accurate mean time.
 * **Operator Rotation:** Due to team availability constraints (university network firewall blocking OwnCloud access for second team member), all drills were conducted by the same operator. This will be addressed in future drill cycles.
@@ -223,9 +230,9 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ---
 
-## 3. Drill Records
+### 3. Drill Records
 
-### Drill 1 Record
+#### Drill 1 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** OwnCloud User Data Recovery Drill 1
 * **Stage 2: Pre-conditions ($T_0$):** 2026-06-03 15:40:00 | `/var/tmp/restore-test/` confirmed empty on `backup-a`. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created 2026-06-03 00:30:01).
@@ -239,7 +246,7 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ---
 
-### Drill 2 Record
+#### Drill 2 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** OwnCloud User Data Recovery Drill 2
 * **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` cleared from previous drill. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
@@ -253,7 +260,7 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ---
 
-### Drill 3 Record
+#### Drill 3 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** OwnCloud User Data Recovery Drill 3
 * **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` cleared from previous drill. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
@@ -269,29 +276,25 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ---
 
-## 4. Expected vs. Actual Comparison **TBD**
+### 4. Expected vs. Actual Comparison **TBD**
 
 [Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned.]
 
 ---
 
-## 5. Evidence Appendix
+### 5. Evidence Appendix
 
-### Backup Verification (Pre-Drill)
-
+#### Backup Verification (Pre-Drill)
 
 <img width="990" height="82" alt="image" src="https://github.com/user-attachments/assets/cc69d934-e1a1-4849-9ccd-ff2ecc505c55" />
 
 Confirmed backup present at `/home/backup/app-a/owncloud/current/` on `backup-a`:
 
-
 <img width="553" height="52" alt="image" src="https://github.com/user-attachments/assets/6ce1e0bb-8cf7-43a0-b716-2faf1b0bfdb0" />
-
 
 Confirmed `johnpork.jpg` present in live `data/admin/files/` on `app-a` as recovery reference point:
 
-
-### Drill 1
+#### Drill 1
 
 <img width="469" height="67" alt="image" src="https://github.com/user-attachments/assets/e7d20f24-4c04-4388-89a9-910075b3a515" />
 
@@ -309,14 +312,15 @@ Completed data restore
 
 Verified that the image was copied `sudo ls -lisa /var/tmp/restore-test/data/admin/files/johnpork.jpg`
 
-### Drill 2
+#### Drill 2
 
 **TBD**
 
-### Drill 3
+#### Drill 3
 
 **TBD**
 
+---
 
 # Metrics Table
 
@@ -328,16 +332,17 @@ Verified that the image was copied `sudo ls -lisa /var/tmp/restore-test/data/adm
 
 > **Note:** Formal RPO and RTO targets were not defined in the original backup plan (Lab 11.1). As a result, Pass/Fail assessments cannot be made at this stage. The measured values above serve as a baseline for setting targets in future planning cycles. Defining explicit RPO and RTO targets per service is recommended as a follow-up action.
 
+---
+
 # General Comments
 
-## Risks and weaknesses: at least two, with proposed mitigations
+## Risks and Weaknesses
 
 1. There is only a single backup server, creating a single point of failure. If this server fails or data is lost, recovery would be significantly impacted. A mitigation is to introduce a secondary backup target (hot standby or replicated backup server) that periodically synchronises backup data and can be brought online quickly if the primary backup server fails.
 
 2. Uncompressed backups with no retention policy create a risk of disk exhaustion on `backup-a` as data accumulates over time. This could cause backup jobs to fail once storage is full and increase unnecessary network transfer load. A mitigation is to implement a retention policy that automatically deletes backups older than a defined period (e.g., 20 days) and to enable compression (e.g., gzip/tar) during backup creation to reduce storage usage and transfer size.
 
-
-## Recommendations: concrete next steps, with effort estimates if you can.
+## Recommendations
 
 1. **Implement a backup retention policy** — Add automated deletion of backups older than a defined threshold (e.g., 20 days) to prevent disk exhaustion on `backup-a`. This can be achieved with a short cron-driven script using `find ... -mtime +20 -delete`. Estimated effort: **low (1–2 hours)**.
 
