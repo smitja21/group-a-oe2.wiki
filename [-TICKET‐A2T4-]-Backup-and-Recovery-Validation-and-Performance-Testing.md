@@ -235,14 +235,14 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 ### Drill 1 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** OwnCloud User Data Recovery Drill 1
-* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` confirmed empty on `backup-a`. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
+* **Stage 2: Pre-conditions ($T_0$):** 2026-06-03 15:40:00 | `/var/tmp/restore-test/` confirmed empty on `backup-a`. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created 2026-06-03 00:30:01).
 * **Stage 3: Inject Failure ($T_{break}$):** N/A – non-destructive restore drill to `/var/tmp/restore-test/`.
 * **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
 * **Stage 5: Recover:**
-  * **Operator Start ($T_{start}$):** [Insert datetime]
-  * **Service Restored ($T_{done}$):** [Insert datetime]
+  * **Operator Start ($T_{start}$):** 2026-06-03 15:46:40
+  * **Service Restored ($T_{done}$):** 2026-06-03 15:47:15
 * **Stage 6: Measure:**
-  * **Measured RTO:** [Insert duration]
+  * **Measured RTO:** 35 seconds
 
 ---
 
@@ -308,7 +308,21 @@ Confirmed `johnpork.jpg` present in live `data/admin/files/` on `app-a` as recov
 
 ### Drill 1
 
-**TBD**
+<img width="469" height="67" alt="image" src="https://github.com/user-attachments/assets/e7d20f24-4c04-4388-89a9-910075b3a515" />
+
+Cleared previous restore from `/var/tmp/restore-test/`
+
+<img width="1200" height="63" alt="image" src="https://github.com/user-attachments/assets/656bc351-d2fe-46c7-90d5-56a44f39ac86" />
+
+Started data restore
+
+<img width="606" height="102" alt="image" src="https://github.com/user-attachments/assets/b8cd080b-6299-40c7-8d36-f5bacdaf3a60" />
+
+Completed data restore
+
+<img width="805" height="62" alt="image" src="https://github.com/user-attachments/assets/638f84d4-6cb3-464e-83e5-1c48bae3ef3e" />
+
+Verified that the image was copied `sudo ls -lisa /var/tmp/restore-test/data/admin/files/johnpork.jpg`
 
 ### Drill 2
 
