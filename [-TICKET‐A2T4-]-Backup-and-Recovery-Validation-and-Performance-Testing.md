@@ -119,10 +119,10 @@ sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql
 * **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.
 * **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
 * **Stage 5: Recover:**
-  * **Operator Start ($T_{start}$):** [Insert datetime]
-  * **Service Restored ($T_{done}$):** [Insert datetime]
+  * **Operator Start ($T_{start}$):** 2026-06-03 17:54:30
+  * **Service Restored ($T_{done}$):** 2026-06-03 17:54:38
 * **Stage 6: Measure:**
-  * **Measured RTO:** [Insert duration]
+  * **Measured RTO:** 8 seconds
 
 > **Note:** Operator rotation across both team members was intended per the drill methodology. Due to team availability constraints during this testing window, all drills were conducted by the same operator. This will be addressed in future drill cycles.
 
@@ -198,6 +198,10 @@ Showing users to prove real data
 <img width="779" height="667" alt="image" src="https://github.com/user-attachments/assets/985a86c3-19dd-4971-b3bc-89420626f024" />
 
 Dropped the ownCloud database, ready for the backup to be restored. 
+
+<img width="830" height="386" alt="image" src="https://github.com/user-attachments/assets/f4ea2a18-0fe1-418c-80e2-20362ac591b3" />
+
+Restored was much quicker than the others. I think the more you do it, the quicker it becomes.
 
 ---
 
