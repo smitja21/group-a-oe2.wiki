@@ -269,12 +269,12 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 #### Drill 3 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** OwnCloud User Data Recovery Drill 3
-* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` cleared previous drill. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
+* **Stage 2: Pre-conditions ($T_0$):** 2026-06-03 19:19:03 | `/var/tmp/restore-test/` confirmed empty on `backup-a`. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created 2026-06-03 06:30:01).
 * **Stage 3: Inject Failure ($T_{break}$):** N/A – non-destructive restore drill to `/var/tmp/restore-test/`.
 * **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
 * **Stage 5: Recover:**
-  * **Operator Start ($T_{start}$):** [Insert datetime]
-  * **Service Restored ($T_{done}$):** [Insert datetime]
+  * **Operator Start ($T_{start}$):** 2026-06-03 19:20:38
+  * **Service Restored ($T_{done}$):** 2026-06-03 19:20:38
 * **Stage 6: Measure:**
   * **Measured RTO:** [Insert duration]
 
@@ -330,7 +330,21 @@ Ran the same command to restore the backup as Drill 1, verified by checking if t
 
 #### Drill 3
 
-**TBD**
+<img width="835" height="77" alt="image" src="https://github.com/user-attachments/assets/9bc2d435-bba1-4050-b2e7-be3fc385078b" />
+
+Viewing the date of the backup, it's changed since Drill 2.
+
+<img width="1005" height="142" alt="image" src="https://github.com/user-attachments/assets/09f6c4ab-872c-4e60-82cf-9995ac418556" />
+
+Clear the temp folder, ready to run the restore. 
+
+<img width="632" height="102" alt="image" src="https://github.com/user-attachments/assets/34296d94-5f0a-45d6-acc2-2e4177f65ab8" />
+
+Date before the restore
+
+<img width="587" height="101" alt="image" src="https://github.com/user-attachments/assets/6a13b661-b197-4fae-8bb3-b819b087efd0" />
+
+Showing the time after the restore is completed
 
 ---
 
