@@ -70,7 +70,7 @@ sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql
 ## 2. Test Methodology
 * **Service Tested:** MariaDB Logical Database Engine on `db-a` (simulated target execution on `backup-a`).
 * **Drill Cadence:** Ideally Three (3) independent recovery drills conducted across a window of at least 24 hours to capture an accurate mean time. 
-* **Operator Rotation:** Drills were shared across both team members to validate complete team recovery capabilities.
+* **Operator Rotation:** Drills ideally should be done across both team members to validate complete team recovery capabilities.
 * **Definition of Success:** A drill is marked successful if:
   1. The database schema completely populates and a post-flight `SELECT 1;` check succeeds.
   2. Database matches what's on db-a within the last 24 hours.
@@ -92,6 +92,22 @@ sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql
 
 ---
 
+### Drill 2 Record
+* **Operator:** Joshua Smith  
+* **Stage 1: Scope:** MariaDB Recovery Drill 2  
+* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | Fresh MariaDB test instance deployed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created [Insert backup timestamp]).  
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.  
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.  
+* **Stage 5: Recover:**  
+  * **Operator Start ($T_{start}$):** [Insert datetime]  
+  * **Service Restored ($T_{done}$):** [Insert datetime]  
+* **Stage 6: Measure:**  
+  * **Measured RTO:** [Insert duration]
+
+
+> **Note:** Operator rotation across both team members was intended per the drill methodology. Due to team availability constraints during this testing window, all drills were conducted by the same operator. This will be addressed in future drill cycles.
+---
+
 ## 4. Metrics Table **TBD**
 
 | Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
@@ -106,6 +122,8 @@ sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql
 ---
 
 ## 6. Evidence Appendix
+
+## Drill 1
 
 ### Installing MariaDB on Backup Server
 
