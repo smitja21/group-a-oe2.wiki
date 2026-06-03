@@ -98,6 +98,33 @@ sudo cp /var/tmp/restore-test/network-identity/hosts /etc/hosts
 sudo chown 644 root:root /etc/hosts
 sudo chmod 644 /etc/hosts
 ```
+
+# DRILL #3
+
+<img width="301" height="41" alt="image" src="https://github.com/user-attachments/assets/e37ea1d0-ab33-441a-86cf-6e3b46b4257a" />
+
+<img width="686" height="285" alt="image" src="https://github.com/user-attachments/assets/7c0cb9ab-e3b7-4470-b878-0a002f378668" />
+
+<img width="789" height="173" alt="image" src="https://github.com/user-attachments/assets/b26fb9e6-c3c0-4d07-bf1c-2d3ba84a99a6" />
+
+<img width="1101" height="170" alt="image" src="https://github.com/user-attachments/assets/067a455c-ecbf-4bb4-b16f-90f24b2ee833" />
+
+<img width="618" height="283" alt="image" src="https://github.com/user-attachments/assets/f113f711-dc9f-4771-a2b7-9b22d04895da" />
+
+<img width="969" height="80" alt="image" src="https://github.com/user-attachments/assets/103342aa-5b91-48f2-a928-5ed6adfd9f9a" />
+
+<img width="1298" height="45" alt="image" src="https://github.com/user-attachments/assets/788cbe9a-f602-4491-8ebe-4786ebeac02f" />
+
+<img width="288" height="35" alt="image" src="https://github.com/user-attachments/assets/7a52ae04-72f9-4b0c-92d1-b34ecc03089c" />
+
+<img width="746" height="21" alt="image" src="https://github.com/user-attachments/assets/5c170572-cf9a-4722-8f6d-8cfc16e7b80b" />
+
+<img width="533" height="282" alt="image" src="https://github.com/user-attachments/assets/6d6dfd57-8312-4c99-bfa2-0cf70b89fe8c" />
+
+<img width="266" height="45" alt="image" src="https://github.com/user-attachments/assets/de4f2bab-d0d1-4f51-a90d-2ca02a014058" />
+
+<img width="720" height="51" alt="image" src="https://github.com/user-attachments/assets/962f0ce6-4350-4792-8f76-f9fef294d94c" />
+
 ***
 
 ## APP-a
