@@ -282,10 +282,9 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ---
 
-### 4. Expected vs. Actual Comparison **TBD**
+### 4. Expected vs. Actual Comparison
 
-[Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned.]
-
+Unfortunately, similar to the MariaDB testing, there were no plans in place beforehand, as the backups were implemented after the planning stage, and we did not retroactively go back and update the plans. The restorations were very quick; however, a real restore would likely take longer as OwnCloud would need to be taken offline, the files restored, and the service brought back online before validating it was functioning correctly. In these drills, we were only copying files to a temporary location, which requires significantly less validation than a full production restore.
 ---
 
 ### 5. Evidence Appendix
@@ -372,6 +371,9 @@ Validating it was a success
 
 2. Uncompressed backups with no retention policy create a risk of disk exhaustion on `backup-a` as data accumulates over time. This could cause backup jobs to fail once storage is full and increase unnecessary network transfer load. A mitigation is to implement a retention policy that automatically deletes backups older than a defined period (e.g., 20 days) and to enable compression (e.g., gzip/tar) during backup creation to reduce storage usage and transfer size.
 
+3. Recovery procedures for MariaDB and OwnCloud were not included in the original backup planning (Lab 11.1), as both backups were implemented after the planning stage, and the plans were never updated retroactively. This means there are no documented RPO or RTO targets for these services, making it impossible to formally assess whether recovery performance is acceptable. A mitigation is to retroactively update the backup plan to include recovery procedures, expected timings, and defined RPO and RTO targets for all services, ensuring future drills have a clear baseline for comparison.
+
+
 ## Recommendations
 
 1. **Implement a backup retention policy** — Add automated deletion of backups older than a defined threshold (e.g., 20 days) to prevent disk exhaustion on `backup-a`. This can be achieved with a short cron-driven script using `find ... -mtime +20 -delete`. Estimated effort: **low (1–2 hours)**.
@@ -383,3 +385,5 @@ Validating it was a success
 4. **Automate post-backup integrity checks** — Add a post-job verification step that confirms the backup completed and the output is non-zero in size. For MariaDB, this could check if the SQL dump is valid; for OwnCloud, confirm key files such as `johnpork.jpg` or `owncloud.log` are present. Estimated effort: **low–medium (2–4 hours)**.
 
 5. **Schedule regular drill cycles with both operators** — Current drills were limited to a single operator due to access constraints. Once firewall issues are resolved, schedule joint drill sessions to ensure both team members can independently execute recovery procedures. Estimated effort: **ongoing, low overhead**.
+
+6. **Retroactively update backup planning documentation** — Go back and add recovery procedures, RPO and RTO targets, and post-flight check steps for MariaDB and OwnCloud to the Lab 11.1 planning document. This will provide a formal baseline for future drill comparisons. Estimated effort: **low (1–2 hours)**.
