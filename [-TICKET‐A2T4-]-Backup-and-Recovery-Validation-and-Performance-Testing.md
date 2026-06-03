@@ -339,8 +339,8 @@ Ran the same command to restore the backup as Drill 1, verified by checking if t
 | Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Host Configuration – Network Identity (mgmt-a)** | N/A | [Insert Max Observed] | N/A | [Insert Average RTO] | N/A |
-| **MariaDB (SQL) – db-a** | N/A | [Insert Max Observed] | N/A | 39 seconds *(drills 1–2 avg; drill 3 TBD)* | N/A |
-| **OwnCloud User Data – app-a** | N/A | [Insert Max Observed] | N/A | 35 seconds *(drill 1 only; drills 2–3 TBD)* | N/A |
+| **MariaDB (SQL) – db-a** | N/A | ~17 hours *(backup age at worst drill)* | N/A | 28.67 seconds *(avg of 3 drills: 63s, 15s, 8s)* | N/A |
+| **OwnCloud User Data – app-a** | N/A | ~15 hours *(backup age at worst drill)* | N/A | 37.5 seconds *(drills 1–2 avg: 35s, 40s; drill 3 TBD)* | N/A |
 
 > **Note:** Formal RPO and RTO targets were not defined in the original backup plan (Lab 11.1). As a result, Pass/Fail assessments cannot be made at this stage. The measured values above serve as a baseline for setting targets in future planning cycles. Defining explicit RPO and RTO targets per service is recommended as a follow-up action.
 
