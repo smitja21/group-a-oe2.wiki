@@ -294,21 +294,17 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ### Backup Verification (Pre-Drill)
 
+
+<img width="990" height="82" alt="image" src="https://github.com/user-attachments/assets/cc69d934-e1a1-4849-9ccd-ff2ecc505c55" />
+
 Confirmed backup present at `/home/backup/app-a/owncloud/current/` on `backup-a`:
 
-```
-.htaccess         COPYING           assets/           cron.php          index.html        ocm-provider/     remote.php        status.php
-.user.ini         README.md         config/           data/             index.php         ocs/              resources/        updater/
-AUTHORS           apps/             console.php       db_structure.xml  lib/              ocs-provider/     robots.txt        version.php
-CHANGELOG.md      apps-external/    core/             etc/              occ               public.php        settings/
-```
+
+<img width="553" height="52" alt="image" src="https://github.com/user-attachments/assets/6ce1e0bb-8cf7-43a0-b716-2faf1b0bfdb0" />
+
 
 Confirmed `johnpork.jpg` present in live `data/admin/files/` on `app-a` as recovery reference point:
 
-```
-sudo ls /var/www/owncloud/data/admin/files
-Documents  'Learn more about ownCloud'  Photos  johnpork.jpg
-```
 
 ### Drill 1
 
