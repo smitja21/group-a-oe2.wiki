@@ -74,4 +74,28 @@ t_done /
 
 ***
 
+## APP-a
+
+#DRILL #1
+
+T0 preconditions \
+> note: need to cut out the T0 because i left to do work
+
+<img width="281" height="42" alt="image" src="https://github.com/user-attachments/assets/c135c1a9-288a-4ca2-87c8-8208f04e4def" /> \
+<img width="790" height="313" alt="image" src="https://github.com/user-attachments/assets/3678b971-b978-4a9f-a538-bb09e84153a9" /> \
+<img width="775" height="198" alt="image" src="https://github.com/user-attachments/assets/a6992243-b0b3-4310-877b-6cfc8b59e917" />
+
+<img width="627" height="39" alt="image" src="https://github.com/user-attachments/assets/9ef82a11-f8aa-43c5-8c4b-ec80e1dc4167" />
+
+
+prepping test location \
+<img width="651" height="41" alt="image" src="https://github.com/user-attachments/assets/0a4f8835-1f65-4f50-84ef-43048a67bc10" />
+
+<img width="947" height="367" alt="image" src="https://github.com/user-attachments/assets/63435985-58b3-4efd-8a46-a20a74ff1438" />
+
+t_break
+<img width="712" height="58" alt="image" src="https://github.com/user-attachments/assets/72f63e13-5bac-4ffe-9136-3492dd3261b1" />
+
+<img width="932" height="193" alt="image" src="https://github.com/user-attachments/assets/b8a8aa09-9f63-4fd3-8768-ed3cafce49ca" />
+
 
