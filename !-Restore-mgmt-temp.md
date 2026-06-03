@@ -78,6 +78,7 @@ verify recovery \
 t_done \
 <img width="291" height="49" alt="image" src="https://github.com/user-attachments/assets/fb110363-2b0c-4256-9385-1d345ec15b3d" />
 
+### 6. Measure (RPO, RTO)
 | T0 | T_break | T_detect | T_start | T_done | RPO (T_break - T0) | RTO (T_done - T_start) |
 | --- | --- | --- | --- | --- | --- | --- |
 | 9:24:56am | 9:29:38am | 9:29:51 | 9:30:32 | 9:33:14am | 4m:42s | 2m:42s |
@@ -110,56 +111,67 @@ sudo chown 644 root:root /etc/hosts
 sudo chmod 644 /etc/hosts
 ```
 
-# DRILL #3
+## DRILL #3
 
-<img width="301" height="41" alt="image" src="https://github.com/user-attachments/assets/e37ea1d0-ab33-441a-86cf-6e3b46b4257a" />
+### 1. Scope
+Network identity on mgmt-a (/etc/hosts)
 
-<img width="686" height="285" alt="image" src="https://github.com/user-attachments/assets/7c0cb9ab-e3b7-4470-b878-0a002f378668" />
-
-<img width="789" height="173" alt="image" src="https://github.com/user-attachments/assets/b26fb9e6-c3c0-4d07-bf1c-2d3ba84a99a6" />
-
-<img width="1101" height="170" alt="image" src="https://github.com/user-attachments/assets/067a455c-ecbf-4bb4-b16f-90f24b2ee833" />
-
+### 2. Pre-conditions (T0)
+<img width="301" height="41" alt="image" src="https://github.com/user-attachments/assets/e37ea1d0-ab33-441a-86cf-6e3b46b4257a" /> \
+<img width="686" height="285" alt="image" src="https://github.com/user-attachments/assets/7c0cb9ab-e3b7-4470-b878-0a002f378668" /> \
+<img width="789" height="173" alt="image" src="https://github.com/user-attachments/assets/b26fb9e6-c3c0-4d07-bf1c-2d3ba84a99a6" /> \
+<img width="1101" height="170" alt="image" src="https://github.com/user-attachments/assets/067a455c-ecbf-4bb4-b16f-90f24b2ee833" /> \
 <img width="618" height="283" alt="image" src="https://github.com/user-attachments/assets/f113f711-dc9f-4771-a2b7-9b22d04895da" />
 
+### 3. Inject Failure (T_break)
 <img width="969" height="80" alt="image" src="https://github.com/user-attachments/assets/103342aa-5b91-48f2-a928-5ed6adfd9f9a" />
 
-<img width="1298" height="45" alt="image" src="https://github.com/user-attachments/assets/788cbe9a-f602-4491-8ebe-4786ebeac02f" />
-
+### 4. Detect (T_detect)
+<img width="1298" height="45" alt="image" src="https://github.com/user-attachments/assets/788cbe9a-f602-4491-8ebe-4786ebeac02f" /> \
 <img width="288" height="35" alt="image" src="https://github.com/user-attachments/assets/7a52ae04-72f9-4b0c-92d1-b34ecc03089c" />
 
-<img width="746" height="21" alt="image" src="https://github.com/user-attachments/assets/5c170572-cf9a-4722-8f6d-8cfc16e7b80b" />
-
-<img width="533" height="282" alt="image" src="https://github.com/user-attachments/assets/6d6dfd57-8312-4c99-bfa2-0cf70b89fe8c" />
-
+### 5. Recovery (T_start / T_done)
+<img width="746" height="21" alt="image" src="https://github.com/user-attachments/assets/5c170572-cf9a-4722-8f6d-8cfc16e7b80b" /> \
+<img width="533" height="282" alt="image" src="https://github.com/user-attachments/assets/6d6dfd57-8312-4c99-bfa2-0cf70b89fe8c" /> \
+<img width="720" height="51" alt="image" src="https://github.com/user-attachments/assets/962f0ce6-4350-4792-8f76-f9fef294d94c" /> \
 <img width="266" height="45" alt="image" src="https://github.com/user-attachments/assets/de4f2bab-d0d1-4f51-a90d-2ca02a014058" />
 
-<img width="720" height="51" alt="image" src="https://github.com/user-attachments/assets/962f0ce6-4350-4792-8f76-f9fef294d94c" />
+### 6. Measure (RPO, RTO)
 
-***
+| T0 | T_break | T_detect | T_start | T_done | RPO (T_break - T0) | RTO (T_done - T_start) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 8:23:27pm | 8:32:52pm | 8:32:49pm | 8:33:57 | 8:35:41pm | 9m:25 | 1:44 |
 
-## APP-a
+> I would like to point out that T_detect comes before T_break. Nagios refreshes every 90s, so there is a likely chance that while I was typing `date` on the command line, Nagios refreshed just before I could hit enter.
 
-# DRILL #1
+## Conclusion
 
-T0 preconditions \
-> note: need to cut out the T0 because i left to do work
+| Drill | T0 | T_break | T_detect | T_start | T_done | RPO (T_break - T0) | RTO (T_done - T_start) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| #1 June 2 | 8:25:47pm | 8:30:12pm | 8:30:46pm | 8:31:37pm | 8:33:02pm | 4m:25s | 1m:25s |
+| #2 June 3 | 9:24:56am | 9:29:38am | 9:29:51 | 9:30:32 | 9:33:14am | 4m:42s | 2m:42s |
+| #3 June 3 | 8:23:27pm | 8:32:52pm | 8:32:49pm | 8:33:57 | 8:35:41pm | 9m:25 | 1m:44s |
 
-<img width="281" height="42" alt="image" src="https://github.com/user-attachments/assets/c135c1a9-288a-4ca2-87c8-8208f04e4def" /> \
-<img width="790" height="313" alt="image" src="https://github.com/user-attachments/assets/3678b971-b978-4a9f-a538-bb09e84153a9" /> \
-<img width="775" height="198" alt="image" src="https://github.com/user-attachments/assets/a6992243-b0b3-4310-877b-6cfc8b59e917" />
+**MTTR - 1m 57s**
 
-<img width="627" height="39" alt="image" src="https://github.com/user-attachments/assets/9ef82a11-f8aa-43c5-8c4b-ec80e1dc4167" />
+Because the drill procedures were expected and planned out, the recovery time is short. This does not mean that in an unexpected event, there will be a similar outcome. One of the things that may slow down recovery is access permission to directories. The length of time between my T0 and T_break times was when I was setting up rsync from the backup to the mgmt-a recovery test directory. In an event that host networks disappear from the management server, the more troubleshooting means longer down-time. I think a way to mitigate this is to look into the directories and which groups are able to read, write, and execute into them and ensure the right permissions are given for recovery.
 
+To add onto this, manual recovery is something that is not efficient. We cannot expect a person to be consistently monitoring Nagios and waiting for the hosts to go down. Manually copying and pasting the backup into the main directory is also not ideal and causes variation in execution time as well as the risk of human error when typing long pathways. A way to mitigate this might be to use documentation, like this wiki page! Step-by-step instructions and commands that are ready-to-go and can be copy and pasted.
 
-prepping test location \
-<img width="651" height="41" alt="image" src="https://github.com/user-attachments/assets/0a4f8835-1f65-4f50-84ef-43048a67bc10" />
+As I mentioned in the third drill, Nagios refreshes every 90 seconds. A real event of something going wrong could happen right before a refresh, or immediately after, causing the service to be down until Nagios can refresh again. 90 seconds is very minimal down-time (unless it is something important or time-sensitive), but for this test where I am actively waiting for Nagios to detect the issue, as well as applying recovery protocols, the time will add up. We have many notifications set up so that if something goes down, we can be notified when it is at a critical or warning level. As soon as Nagios refreshes and there is an issue with the hosts, we can be notified when it happens and get started as soon as possible.
 
-<img width="947" height="367" alt="image" src="https://github.com/user-attachments/assets/63435985-58b3-4efd-8a46-a20a74ff1438" />
+Attempt 2:
 
-t_break
-<img width="712" height="58" alt="image" src="https://github.com/user-attachments/assets/72f63e13-5bac-4ffe-9136-3492dd3261b1" />
+<img width="410" height="230" alt="image" src="https://github.com/user-attachments/assets/bd268748-7713-4fe1-ab8d-9a66b61fd5dd" />
 
-<img width="932" height="193" alt="image" src="https://github.com/user-attachments/assets/b8a8aa09-9f63-4fd3-8768-ed3cafce49ca" />
+Make test folders on mgmt
 
+<img width="334" height="38" alt="image" src="https://github.com/user-attachments/assets/1b892a64-7f20-4077-8708-bd30ba627ae8" />
 
+Cannot write to the folder
+
+<img width="573" height="42" alt="image" src="https://github.com/user-attachments/assets/ac576d63-d9f6-4274-a954-fb8f26458220" />
+
+Had to change permissions to be able to write to the folder
+
+<img width="640" height="42" alt="image" src="https://github.com/user-attachments/assets/78acb594-9141-4545-8c4a-9d1de59d74e8" />
