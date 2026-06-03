@@ -273,10 +273,10 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 * **Stage 3: Inject Failure ($T_{break}$):** N/A – non-destructive restore drill to `/var/tmp/restore-test/`.
 * **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
 * **Stage 5: Recover:**
-  * **Operator Start ($T_{start}$):** 2026-06-03 19:20:38
+  * **Operator Start ($T_{start}$):** 2026-06-03 19:20:12
   * **Service Restored ($T_{done}$):** 2026-06-03 19:20:38
 * **Stage 6: Measure:**
-  * **Measured RTO:** [Insert duration]
+  * **Measured RTO:** 26 seconds
 
 > **Note:** Operator rotation across both team members was intended per the drill methodology. Due to university network firewall restrictions preventing the second team member from accessing OwnCloud, all drills were conducted by the same operator. This will be addressed in future drill cycles.
 
@@ -346,6 +346,10 @@ Date before the restore
 
 Showing the time after the restore is completed
 
+<img width="830" height="65" alt="image" src="https://github.com/user-attachments/assets/1f489946-e944-412e-9d02-ce8b58bbf91e" />
+
+Validating it was a success
+
 ---
 
 # Metrics Table
@@ -354,7 +358,7 @@ Showing the time after the restore is completed
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Host Configuration – Network Identity (mgmt-a)** | N/A | [Insert Max Observed] | N/A | [Insert Average RTO] | N/A |
 | **MariaDB (SQL) – db-a** | N/A | ~17 hours *(backup age at worst drill)* | N/A | 28.67 seconds *(avg of 3 drills: 63s, 15s, 8s)* | N/A |
-| **OwnCloud User Data – app-a** | N/A | ~15 hours *(backup age at worst drill)* | N/A | 37.5 seconds *(drills 1–2 avg: 35s, 40s; drill 3 TBD)* | N/A |
+| **OwnCloud User Data – app-a** | N/A | ~13 hours *(backup age at worst drill)* | N/A | 33.67 seconds *(avg of 3 drills: 35s, 40s, 26s)* | N/A |
 
 > **Note:** Formal RPO and RTO targets were not defined in the original backup plan (Lab 11.1). As a result, Pass/Fail assessments cannot be made at this stage. The measured values above serve as a baseline for setting targets in future planning cycles. Defining explicit RPO and RTO targets per service is recommended as a follow-up action.
 
