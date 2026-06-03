@@ -249,21 +249,21 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 #### Drill 2 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** OwnCloud User Data Recovery Drill 2
-* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` cleared from previous drill. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
+* **Stage 2: Pre-conditions ($T_0$):** 2026-06-03 17:27:00 | `/var/tmp/restore-test/` confirmed empty on `backup-a`. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created 2026-06-03 00:30:01).
 * **Stage 3: Inject Failure ($T_{break}$):** N/A – non-destructive restore drill to `/var/tmp/restore-test/`.
 * **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
 * **Stage 5: Recover:**
-  * **Operator Start ($T_{start}$):** [Insert datetime]
-  * **Service Restored ($T_{done}$):** [Insert datetime]
+  * **Operator Start ($T_{start}$):** 2026-06-03 17:28:19
+  * **Service Restored ($T_{done}$):** 2026-06-03 17:28:59
 * **Stage 6: Measure:**
-  * **Measured RTO:** [Insert duration]
+  * **Measured RTO:** 40 seconds
 
 ---
 
 #### Drill 3 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** OwnCloud User Data Recovery Drill 3
-* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` cleared from previous drill. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
+* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` cleared previous drill. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
 * **Stage 3: Inject Failure ($T_{break}$):** N/A – non-destructive restore drill to `/var/tmp/restore-test/`.
 * **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
 * **Stage 5: Recover:**
@@ -314,7 +314,13 @@ Verified that the image was copied `sudo ls -lisa /var/tmp/restore-test/data/adm
 
 #### Drill 2
 
-**TBD**
+<img width="1018" height="160" alt="image" src="https://github.com/user-attachments/assets/85adfd22-00a7-4891-8653-b09bc8bd5ea4" />
+
+Cleared restore-test file
+
+<img width="857" height="121" alt="image" src="https://github.com/user-attachments/assets/3d64432e-c610-447c-b83f-b271a3c857be" />
+
+Ran the same command to restore the backup as Drill 1, verified by checking if the image exists
 
 #### Drill 3
 
