@@ -95,14 +95,28 @@ sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql
 ### Drill 2 Record
 * **Operator:** Joshua Smith  
 * **Stage 1: Scope:** MariaDB Recovery Drill 2  
-* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | Fresh MariaDB test instance deployed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created [Insert backup timestamp]).  
+* **Stage 2: Pre-conditions ($T_0$):** 2026-06-03 14:40:00 | MariaDB DB OwnCloud Database Removed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created 2026-06-03 00:15:00).  
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.  
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.  
+* **Stage 5: Recover:**  
+  * **Operator Start ($T_{start}$):** 2026-06-03 14:43:21
+  * **Service Restored ($T_{done}$):** 2026-06-03 14:43:36
+* **Stage 6: Measure:**  
+  * **Measured RTO:** 15 seconds 
+
+---
+
+### Drill 3 Record
+* **Operator:** Joshua Smith  
+* **Stage 1: Scope:** MariaDB Recovery Drill 3  
+* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | [Insert pre-condition description]. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created [Insert backup timestamp]).  
 * **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.  
 * **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.  
 * **Stage 5: Recover:**  
   * **Operator Start ($T_{start}$):** [Insert datetime]  
   * **Service Restored ($T_{done}$):** [Insert datetime]  
 * **Stage 6: Measure:**  
-  * **Measured RTO:** [Insert duration]
+  * **Measured RTO:** [Insert duration]  
 
 
 > **Note:** Operator rotation across both team members was intended per the drill methodology. Due to team availability constraints during this testing window, all drills were conducted by the same operator. This will be addressed in future drill cycles.
@@ -153,6 +167,36 @@ Logged into the server
 
 Verifying data to make sure tables aren't empty
 
+## Drill 2
+
+<img width="912" height="478" alt="image" src="https://github.com/user-attachments/assets/db1251a9-debb-4eab-8c84-31d9dffd930c" />
+
+Dropping the previous restore of Owncloud database on backup
+
+```
+sudo mysql
+DROP DATABASE owncloud;
+```
+
+<img width="809" height="57" alt="image" src="https://github.com/user-attachments/assets/90a2d9eb-502c-4ad3-9f68-9af836492f37" />
+
+Checking db backup creation date
+
+<img width="821" height="103" alt="image" src="https://github.com/user-attachments/assets/f136e226-ef7e-431e-b2ed-de239a2b9278" />
+
+Database restore
+
+<img width="604" height="293" alt="image" src="https://github.com/user-attachments/assets/d1653c7b-15d5-4170-b85a-811d1c522b4b" />
+
+OwnCloud database has been restored
+
+<img width="679" height="423" alt="image" src="https://github.com/user-attachments/assets/ae132a0a-0e6a-4cb5-8fbf-28aee4e74703" />
+
+Showing users to prove real data
+
+## Drill 3 
+
+**TBD**
 
 # General Comments
 
