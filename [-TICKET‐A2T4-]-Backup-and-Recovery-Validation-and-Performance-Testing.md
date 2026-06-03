@@ -122,20 +122,12 @@ sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql
 > **Note:** Operator rotation across both team members was intended per the drill methodology. Due to team availability constraints during this testing window, all drills were conducted by the same operator. This will be addressed in future drill cycles.
 ---
 
-## 4. Metrics Table **TBD**
-
-| Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **MariaDB (SQL)** | [e.g., 24 Hours] | [Insert Max Observed] | [e.g., 30 Mins] | [Insert Average RTO] | [PASS/FAIL] |
-
----
-
-## 5. Expected vs. Actual Comparison **TBD**
+## 4. Expected vs. Actual Comparison **TBD**
 [Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned in Lab 11.1. Example: *"During testing, the logical recovery via SQL stream injection accurately restored all table structures and data relations. Reality matched our plan regarding database health checks. However, we noticed that raw SQL injection scaling is constrained by CPU compute speeds during table generation, resulting in an actual recovery footprint slightly longer than the initial theoretical calculations..."*]
 
 ---
 
-## 6. Evidence Appendix
+## 5. Evidence Appendix
 
 ## Drill 1
 
@@ -162,6 +154,7 @@ Logged into the server
 ### Confirming the restore
 
 <img width="253" height="106" alt="image" src="https://github.com/user-attachments/assets/f69328c8-3ba8-4cbf-8a31-34afa3102047" />
+
 
 <img width="746" height="449" alt="image" src="https://github.com/user-attachments/assets/768f3e1e-6709-4038-9866-3e3dfd22686c" />
 
@@ -276,21 +269,13 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ---
 
-## 4. Metrics Table **TBD**
-
-| Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **OwnCloud User Data (app-a)** | [e.g., 24 Hours] | [Insert Max Observed] | [e.g., 30 Mins] | [Insert Average RTO] | [PASS/FAIL] |
-
----
-
-## 5. Expected vs. Actual Comparison **TBD**
+## 4. Expected vs. Actual Comparison **TBD**
 
 [Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned.]
 
 ---
 
-## 6. Evidence Appendix
+## 5. Evidence Appendix
 
 ### Backup Verification (Pre-Drill)
 
@@ -331,6 +316,17 @@ Verified that the image was copied `sudo ls -lisa /var/tmp/restore-test/data/adm
 ### Drill 3
 
 **TBD**
+
+
+# Metrics Table
+
+| Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Host Configuration – Network Identity (mgmt-a)** | N/A | [Insert Max Observed] | N/A | [Insert Average RTO] | N/A |
+| **MariaDB (SQL) – db-a** | N/A | [Insert Max Observed] | N/A | 39 seconds *(drills 1–2 avg; drill 3 TBD)* | N/A |
+| **OwnCloud User Data – app-a** | N/A | [Insert Max Observed] | N/A | 35 seconds *(drill 1 only; drills 2–3 TBD)* | N/A |
+
+> **Note:** Formal RPO and RTO targets were not defined in the original backup plan (Lab 11.1). As a result, Pass/Fail assessments cannot be made at this stage. The measured values above serve as a baseline for setting targets in future planning cycles. Defining explicit RPO and RTO targets per service is recommended as a follow-up action.
 
 # General Comments
 
