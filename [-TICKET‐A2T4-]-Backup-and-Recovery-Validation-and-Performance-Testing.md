@@ -124,7 +124,7 @@ Network identity on mgmt-a (/etc/hosts)
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | #1 June 2 | 8:25:47pm | 8:30:12pm | 8:30:46pm | 8:31:37pm | 8:33:02pm | 4m:25s | 1m:25s |
 | #2 June 3 | 9:24:56am | 9:29:38am | 9:29:51 | 9:30:32 | 9:33:14am | 4m:42s | 2m:42s |
-| #3 June 3 | 8:23:27pm | 8:32:52pm | 8:32:49pm | 8:33:57 | 8:35:41pm | 9m:25 | 1m:44s |
+| #3 June 3 | 8:23:27pm | 8:32:52pm | 8:32:49pm | 8:33:57 | 8:35:41pm | 9m:25s | 1m:44s |
 
 **MTTR - 1m 57s**
 
@@ -431,7 +431,7 @@ Validating it was a success
 
 | Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Host Configuration – Network Identity (mgmt-a)** | N/A | [Insert Max Observed] | N/A | [Insert Average RTO] | N/A |
+| **Host Configuration – Network Identity (mgmt-a)** | N/A | 9m:25s | N/A | 1m 57s | N/A |
 | **MariaDB (SQL) – db-a** | N/A | ~17 hours *(backup age at worst drill)* | N/A | 28.67 seconds *(avg of 3 drills: 63s, 15s, 8s)* | N/A |
 | **OwnCloud User Data – app-a** | N/A | ~13 hours *(backup age at worst drill)* | N/A | 33.67 seconds *(avg of 3 drills: 35s, 40s, 26s)* | N/A |
 
