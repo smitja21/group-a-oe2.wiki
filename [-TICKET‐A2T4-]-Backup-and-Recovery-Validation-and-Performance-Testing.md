@@ -198,6 +198,130 @@ Showing users to prove real data
 
 **TBD**
 
+
+# Backup Recovery Validation Report: OwnCloud User Data (app-a)
+
+## 1. Backup and Recovery Architecture Summary
+
+OwnCloud user data on `app-a` is backed up using a cron-driven Puppet-managed rsync job (`owncloud`) that transfers the OwnCloud web root at `/var/www/owncloud/` to `backup-a` over SSH with restricted key-based authentication. Backups are stored under `/home/backup/app-a/owncloud/current/` with timestamped rotation.
+
+Recovery is performed by rsyncing the backup back to a target directory using:
+```bash
+sudo rsync -avz --numeric-ids \
+    -e "ssh -i /root/.ssh/id_ed25519_backup_app-a" \
+    backup@backup-a:/home/backup/app-a/owncloud/current/ \
+    /var/tmp/restore-test/
+```
+
+Post-flight success is confirmed by verifying the admin's uploaded file is present:
+```bash
+sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
+```
+
+---
+
+## 2. Test Methodology
+* **Service Tested:** OwnCloud User Data on `app-a` (restored to `/var/tmp/restore-test/` on `backup-a` to avoid disrupting live data).
+* **Drill Cadence:** Three (3) independent recovery drills conducted across a window of at least 24 hours to capture an accurate mean time.
+* **Operator Rotation:** Due to team availability constraints (university network firewall blocking OwnCloud access for second team member), all drills were conducted by the same operator. This will be addressed in future drill cycles.
+* **Definition of Success:** A drill is marked successful if:
+  1. The OwnCloud data directory is restored intact to `/var/tmp/restore-test/`.
+  2. Post-flight check confirms `johnpork.jpg` is present at `/var/tmp/restore-test/data/admin/files/johnpork.jpg`, confirming admin user data was recovered.
+
+---
+
+## 3. Drill Records
+
+### Drill 1 Record
+* **Operator:** Joshua Smith
+* **Stage 1: Scope:** OwnCloud User Data Recovery Drill 1
+* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` confirmed empty on `backup-a`. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – non-destructive restore drill to `/var/tmp/restore-test/`.
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
+* **Stage 5: Recover:**
+  * **Operator Start ($T_{start}$):** [Insert datetime]
+  * **Service Restored ($T_{done}$):** [Insert datetime]
+* **Stage 6: Measure:**
+  * **Measured RTO:** [Insert duration]
+
+---
+
+### Drill 2 Record
+* **Operator:** Joshua Smith
+* **Stage 1: Scope:** OwnCloud User Data Recovery Drill 2
+* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` cleared from previous drill. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – non-destructive restore drill to `/var/tmp/restore-test/`.
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
+* **Stage 5: Recover:**
+  * **Operator Start ($T_{start}$):** [Insert datetime]
+  * **Service Restored ($T_{done}$):** [Insert datetime]
+* **Stage 6: Measure:**
+  * **Measured RTO:** [Insert duration]
+
+---
+
+### Drill 3 Record
+* **Operator:** Joshua Smith
+* **Stage 1: Scope:** OwnCloud User Data Recovery Drill 3
+* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | `/var/tmp/restore-test/` cleared from previous drill. Backup confirmed present at `/home/backup/app-a/owncloud/current/` (created [Insert backup timestamp]).
+* **Stage 3: Inject Failure ($T_{break}$):** N/A – non-destructive restore drill to `/var/tmp/restore-test/`.
+* **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
+* **Stage 5: Recover:**
+  * **Operator Start ($T_{start}$):** [Insert datetime]
+  * **Service Restored ($T_{done}$):** [Insert datetime]
+* **Stage 6: Measure:**
+  * **Measured RTO:** [Insert duration]
+
+> **Note:** Operator rotation across both team members was intended per the drill methodology. Due to university network firewall restrictions preventing the second team member from accessing OwnCloud, all drills were conducted by the same operator. This will be addressed in future drill cycles.
+
+---
+
+## 4. Metrics Table **TBD**
+
+| Service | Target RPO | Measured RPO (Worst) | Target RTO | Measured MTTR (Average RTO) | Pass / Fail |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **OwnCloud User Data (app-a)** | [e.g., 24 Hours] | [Insert Max Observed] | [e.g., 30 Mins] | [Insert Average RTO] | [PASS/FAIL] |
+
+---
+
+## 5. Expected vs. Actual Comparison **TBD**
+
+[Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned.]
+
+---
+
+## 6. Evidence Appendix
+
+### Backup Verification (Pre-Drill)
+
+Confirmed backup present at `/home/backup/app-a/owncloud/current/` on `backup-a`:
+
+```
+.htaccess         COPYING           assets/           cron.php          index.html        ocm-provider/     remote.php        status.php
+.user.ini         README.md         config/           data/             index.php         ocs/              resources/        updater/
+AUTHORS           apps/             console.php       db_structure.xml  lib/              ocs-provider/     robots.txt        version.php
+CHANGELOG.md      apps-external/    core/             etc/              occ               public.php        settings/
+```
+
+Confirmed `johnpork.jpg` present in live `data/admin/files/` on `app-a` as recovery reference point:
+
+```
+sudo ls /var/www/owncloud/data/admin/files
+Documents  'Learn more about ownCloud'  Photos  johnpork.jpg
+```
+
+### Drill 1
+
+**TBD**
+
+### Drill 2
+
+**TBD**
+
+### Drill 3
+
+**TBD**
+
 # General Comments
 
 ## Risks and weaknesses: at least two, with proposed mitigations
