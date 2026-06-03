@@ -343,4 +343,12 @@ Verified that the image was copied `sudo ls -lisa /var/tmp/restore-test/data/adm
 
 ## Recommendations: concrete next steps, with effort estimates if you can.
 
-TBD
+1. **Implement a backup retention policy** — Add automated deletion of backups older than a defined threshold (e.g., 20 days) to prevent disk exhaustion on `backup-a`. This can be achieved with a short cron-driven script using `find ... -mtime +20 -delete`. Estimated effort: **low (1–2 hours)**.
+
+2. **Enable backup compression** — Modify the rsync and mysqldump jobs to compress output (e.g., gzip for SQL dumps, `--compress` for rsync transfers). This reduces both storage usage and transfer time over the network. Estimated effort: **low (1–2 hours)**.
+
+3. **Introduce a secondary backup target** — Configure a second backup destination (e.g., a replicated or offsite server) to eliminate the single point of failure that `backup-a` currently represents. Snapshots could be periodically synchronised using rsync. Estimated effort: **medium (4–8 hours)** depending on infrastructure availability.
+
+4. **Automate post-backup integrity checks** — Add a post-job verification step that confirms the backup completed and the output is non-zero in size. For MariaDB, this could check if the SQL dump is valid; for OwnCloud, confirm key files such as `johnpork.jpg` or `owncloud.log` are present. Estimated effort: **low–medium (2–4 hours)**.
+
+5. **Schedule regular drill cycles with both operators** — Current drills were limited to a single operator due to access constraints. Once firewall issues are resolved, schedule joint drill sessions to ensure both team members can independently execute recovery procedures. Estimated effort: **ongoing, low overhead**.
