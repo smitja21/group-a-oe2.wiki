@@ -71,12 +71,38 @@ verify recovery /
 t_done /
 <img width="291" height="49" alt="image" src="https://github.com/user-attachments/assets/fb110363-2b0c-4256-9385-1d345ec15b3d" />
 
+**Outline**
 
+T0 - Verify
+```
+date
+cat /home/backup/mgmt-a/network-identity/current/hosts
+ls /var/tmp/restore-test/
+```
+
+```
+sudo rsync -av group-a@backup-a:/home/backup/mgmt-a/network-identity/current/hosts /var/tmp/restore-test/network-identity/
+cat /var/tmp/restore-test/network-identity/hosts
+```
+
+T_break
+```
+sudo mv /etc/hosts /etc/hosts.broken && echo "INVALID HOST CONFIG | sudo tee /etc/hosts
+date
+getent hosts #verify missing
+```
+
+recovery
+```
+sudo cp /var/tmp/restore-test/network-identity/hosts /etc/hosts
+sudo chown 644 root:root /etc/hosts
+sudo chmod 644 /etc/hosts
+```
 ***
 
 ## APP-a
 
-#DRILL #1
+# DRILL #1
 
 T0 preconditions \
 > note: need to cut out the T0 because i left to do work
