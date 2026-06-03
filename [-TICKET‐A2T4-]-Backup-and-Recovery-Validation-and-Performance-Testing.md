@@ -282,7 +282,7 @@ sudo ls /var/tmp/restore-test/data/admin/files/johnpork.jpg
 
 ---
 
-### Expected vs. Actual Comparison
+### 4. Expected vs. Actual Comparison
 
 Unfortunately, similar to the MariaDB testing, there were no plans in place beforehand, as the backups were implemented after the planning stage, and we did not retroactively go back and update the plans. The restorations were very quick; however, a real restore would likely take longer as OwnCloud would need to be taken offline, the files restored, and the service brought back online before validating it was functioning correctly. In these drills, we were only copying files to a temporary location, which requires significantly less validation than a full production restore.
 
