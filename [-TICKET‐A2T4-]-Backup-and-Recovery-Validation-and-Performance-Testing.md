@@ -128,9 +128,9 @@ sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql
 
 ---
 
-### 4. Expected vs. Actual Comparison **TBD**
+### 4. Expected vs. Actual Comparison
 
-[Write a short prose paragraph here describing how the recovery behaves in reality versus what was originally planned in Lab 11.1. Example: *"During testing, the logical recovery via SQL stream injection accurately restored all table structures and data relations. Reality matched our plan regarding database health checks. However, we noticed that raw SQL injection scaling is constrained by CPU compute speeds during table generation, resulting in an actual recovery footprint slightly longer than the initial theoretical calculations..."*]
+Unfortunately, we lacked planning for the SQL restore in Lab 11.1. This was due to the automatic backup being implemented after the planning stage, and the planning was not updated to reflect the addition of this backup. It was found through the drills that the more you perform them, the faster the recovery becomes. Since these drills are simulations tested against a disposable database, it is likely that a real restore would take longer, as verifying OwnCloud was functioning correctly on the restored database would also be required.
 
 ---
 
