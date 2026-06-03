@@ -115,7 +115,7 @@ sudo sh -c 'mysql -u root -p < /home/backup/db-a/mysql/current/all-databases.sql
 #### Drill 3 Record
 * **Operator:** Joshua Smith
 * **Stage 1: Scope:** MariaDB Recovery Drill 3
-* **Stage 2: Pre-conditions ($T_0$):** [Insert datetime] | [Insert pre-condition description]. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created [Insert backup timestamp]).
+* **Stage 2: Pre-conditions ($T_0$):** 2026-06-03 17:52:00 | MariaDB DB OwnCloud Database Removed. Using backup `/home/backup/db-a/mysql/current/all-databases.sql` (created 2026-06-03 00:15:00).
 * **Stage 3: Inject Failure ($T_{break}$):** N/A – validation drill performed on disposable test database on backup.
 * **Stage 4: Detect ($T_{detect}$):** N/A – planned recovery exercise.
 * **Stage 5: Recover:**
@@ -195,7 +195,9 @@ Showing users to prove real data
 
 #### Drill 3
 
-**TBD**
+<img width="779" height="667" alt="image" src="https://github.com/user-attachments/assets/985a86c3-19dd-4971-b3bc-89420626f024" />
+
+Dropped the ownCloud database, ready for the backup to be restored. 
 
 ---
 
