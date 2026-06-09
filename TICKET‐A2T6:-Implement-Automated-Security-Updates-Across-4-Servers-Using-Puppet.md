@@ -29,5 +29,7 @@ Renamed the job \
 <img width="789" height="550" alt="image" src="https://github.com/user-attachments/assets/dd9f6c61-600c-4ae8-934a-c502e491e734" />
 
 I have changed it to every hour for testing purposes \
-<img width="443" height="143" alt="image" src="https://github.com/user-attachments/assets/3c492e14-f3b0-4950-b305-5da177261b05" />
+<img width="443" height="143" alt="image" src="https://github.com/user-attachments/assets/3c492e14-f3b0-4950-b305-5da177261b05" /> \
+<img width="933" height="331" alt="image" src="https://github.com/user-attachments/assets/e9e450a8-6b20-45a3-9265-bd62fd505d7e" />
+
 
