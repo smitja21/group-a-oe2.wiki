@@ -1,6 +1,9 @@
 > [!NOTE]
 > [TICKET-A2T6: Implement Automated Security Updates Across 4 Servers Using Puppet](https://request.op-bit.nz/Ticket/Display.html?id=124&results=c28527b7008118feecbe195689d658ca)
 
+> `system_updates` lives within `$MODPATH`
+
+1. Make the parent directory called `system_updates` within `opt/puppetlabs/puppet/modules/`
 <img width="934" height="141" alt="image" src="https://github.com/user-attachments/assets/166fc732-30d8-4fe6-95ec-8632dd5826f7" />
 
 <img width="624" height="562" alt="image" src="https://github.com/user-attachments/assets/d40026a0-47da-4dc0-925e-9a70bcd94305" />
@@ -16,11 +19,15 @@
 
 <img width="949" height="387" alt="image" src="https://github.com/user-attachments/assets/c3f9a42c-3dd4-45b7-a28f-83790e7b8063" />
 
-because its as root /
+because its as root \
 <img width="759" height="180" alt="image" src="https://github.com/user-attachments/assets/1bc717d9-dab2-4465-b5ef-aaabb5276963" />
 
-accidentally made it in files/ so i moved it back
+accidentally made it in files/ so i moved it back \
 <img width="858" height="140" alt="image" src="https://github.com/user-attachments/assets/d30d701f-d952-4700-8f2b-01c82b7099b8" />
 
-Renamed the job
+Renamed the job \
 <img width="789" height="550" alt="image" src="https://github.com/user-attachments/assets/dd9f6c61-600c-4ae8-934a-c502e491e734" />
+
+I have changed it to every hour for testing purposes \
+<img width="443" height="143" alt="image" src="https://github.com/user-attachments/assets/3c492e14-f3b0-4950-b305-5da177261b05" />
+
