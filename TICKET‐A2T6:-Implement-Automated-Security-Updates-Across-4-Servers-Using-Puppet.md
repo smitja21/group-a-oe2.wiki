@@ -33,3 +33,8 @@ I have changed it to every hour for testing purposes \
 <img width="933" height="331" alt="image" src="https://github.com/user-attachments/assets/e9e450a8-6b20-45a3-9265-bd62fd505d7e" />
 
 
+<img width="931" height="498" alt="image" src="https://github.com/user-attachments/assets/d826c0ce-113e-4f40-b991-07d1d17c9d70" />
+
+Changed it to apt-get to avoid the warning \
+<img width="681" height="307" alt="image" src="https://github.com/user-attachments/assets/5fcf4918-708a-4a6e-9f82-5c0573cfebc4" />
+
