@@ -1,9 +1,9 @@
 > [!NOTE]
 > [TICKET-A2T6: Implement Automated Security Updates Across 4 Servers Using Puppet](https://request.op-bit.nz/Ticket/Display.html?id=124&results=c28527b7008118feecbe195689d658ca)
 
-> `system_updates` lives within `$MODPATH`
+> `system_updates` does NOT live within `$MODPATH`
 
-1. Make the parent directory called `system_updates` within `opt/puppetlabs/puppet/modules/`
+1. Make the parent directory called `system_updates` within `etc/puppet`
 <img width="934" height="141" alt="image" src="https://github.com/user-attachments/assets/166fc732-30d8-4fe6-95ec-8632dd5826f7" />
 
 <img width="624" height="562" alt="image" src="https://github.com/user-attachments/assets/d40026a0-47da-4dc0-925e-9a70bcd94305" />
@@ -37,4 +37,27 @@ I have changed it to every hour for testing purposes \
 
 Changed it to apt-get to avoid the warning \
 <img width="681" height="307" alt="image" src="https://github.com/user-attachments/assets/5fcf4918-708a-4a6e-9f82-5c0573cfebc4" />
+
+changed to 5 minutes for testing \
+<img width="526" height="185" alt="image" src="https://github.com/user-attachments/assets/c518cd9f-d71b-4154-a3dc-fccd667d8d24" />
+
+Nothing new was happening in `/var/log/system_updates`, so puppet must be reading from /etc/
+
+after running `sudo puppet agent -t` 
+<img width="937" height="362" alt="image" src="https://github.com/user-attachments/assets/1f6cdc21-ff6e-49b4-8ed5-9071540cb865" />
+
+`sudo crontab -l` showed both 5min and 48h
+<img width="939" height="193" alt="image" src="https://github.com/user-attachments/assets/598d6b7a-207a-45ac-9edb-996243f8db90" />
+
+had to sudo crontab -e and remove the cron job. reran puppet to push changes \
+<img width="936" height="191" alt="image" src="https://github.com/user-attachments/assets/7e771740-3b94-41cb-8e45-4b5af1561e58" />
+
+5min test succeeeded!
+<img width="939" height="86" alt="image" src="https://github.com/user-attachments/assets/12776359-06a7-4bd2-9072-0859c71f7d17" />
+
+day does not exist. 48 hours exceeds the hour limit (23). monthday.
+<img width="924" height="98" alt="image" src="https://github.com/user-attachments/assets/63bba31a-4b2e-4ec3-b4f1-1e858425f4d6" />
+
+final cronjob check!
+<img width="383" height="45" alt="image" src="https://github.com/user-attachments/assets/94973628-d4b6-45ed-b2a0-6cb2ac3d5a89" />
 
