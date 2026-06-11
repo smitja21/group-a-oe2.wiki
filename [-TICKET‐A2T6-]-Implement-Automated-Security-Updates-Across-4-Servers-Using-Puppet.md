@@ -3,11 +3,12 @@
 
 > `system_updates` does NOT live within `$MODPATH`
 
-1. Make the parent directory called `system_updates` within `etc/puppet`
+1. Make the parent directory called `system_updates` within `etc/puppet` \
 `<img width="934" height="141" alt="image" src="https://github.com/user-attachments/assets/166fc732-30d8-4fe6-95ec-8632dd5826f7" />` \
-
 <img width="359" height="42" alt="image" src="https://github.com/user-attachments/assets/0f403d9c-5c2f-4fa6-bdb9-6dbc9ced6565" />
 
+2. Edit `system_updates/manifests/init.pp`
+   - `var/log/system_updates` 
 <img width="624" height="562" alt="image" src="https://github.com/user-attachments/assets/d40026a0-47da-4dc0-925e-9a70bcd94305" />
 
 <img width="612" height="271" alt="image" src="https://github.com/user-attachments/assets/18636622-9436-425a-acdc-12effb156389" />
