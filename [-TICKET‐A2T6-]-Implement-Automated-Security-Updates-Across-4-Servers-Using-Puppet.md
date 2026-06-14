@@ -75,6 +75,8 @@ Day does not exist as 48 hours exceeds the hour limit (23). monthday.
 Final cronjob check!
 <img width="383" height="45" alt="image" src="https://github.com/user-attachments/assets/94973628-d4b6-45ed-b2a0-6cb2ac3d5a89" />
 
+### Using Puppet to apply changes on remaining servers.
+
 5. db-a
 
 <img width="" height="" alt="image" src="https://github.com/user-attachments/assets/ecd0a91c-ad08-4996-b5c5-afb3f48856de" />
@@ -86,7 +88,6 @@ Final cronjob check!
 <img width="785" height="192" alt="image" src="https://github.com/user-attachments/assets/b1d05557-b5aa-4bcf-9b6a-f168c4730378" />
 
 7. backup-a
-
 <img width="908" height="610" alt="image" src="https://github.com/user-attachments/assets/d17f0c1f-f945-4985-b565-e17d20e86480" />
 
 <img width="764" height="173" alt="image" src="https://github.com/user-attachments/assets/67ab9e7c-4b39-4844-ab73-9a4050f71b7e" />
