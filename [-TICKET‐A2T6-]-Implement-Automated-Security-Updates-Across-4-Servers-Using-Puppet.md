@@ -1,6 +1,17 @@
 > [!NOTE]
 > [TICKET-A2T6: Implement Automated Security Updates Across 4 Servers Using Puppet](https://request.op-bit.nz/Ticket/Display.html?id=124&results=c28527b7008118feecbe195689d658ca)
 
+```
+/etc/puppetlabs/code/environments/production/modules/
+└── system_updates/
+    ├── manifests/
+    │   └── init.pp
+    ├── files/
+    │   └── apt_update.sh
+    ├── templates/
+    └── metadata.json
+```
+
 > `system_updates` does NOT live within `$MODPATH`
 
 1. Make the parent directory called `system_updates` within `etc/puppet` \
@@ -8,9 +19,10 @@
 <img width="359" height="42" alt="image" src="https://github.com/user-attachments/assets/0f403d9c-5c2f-4fa6-bdb9-6dbc9ced6565" />
 
 2. Edit `system_updates/manifests/init.pp`
-   - `var/log/system_updates` 
+   - Later on in this page, I end up changing the `hour=*/48` line in the cron job to `day=*/2` because cron jobs don't recognise hours longer than 23 hours (because then it becomes days) 
 <img width="624" height="562" alt="image" src="https://github.com/user-attachments/assets/d40026a0-47da-4dc0-925e-9a70bcd94305" />
 
+3. Edit `system_updates/files/apt_update.sh`
 <img width="612" height="271" alt="image" src="https://github.com/user-attachments/assets/18636622-9436-425a-acdc-12effb156389" />
 
 
