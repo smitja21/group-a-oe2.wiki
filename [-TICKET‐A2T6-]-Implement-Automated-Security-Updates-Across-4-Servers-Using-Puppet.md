@@ -75,7 +75,7 @@ Day does not exist as 48 hours exceeds the hour limit (23). monthday.
 Final cronjob check!
 <img width="383" height="45" alt="image" src="https://github.com/user-attachments/assets/94973628-d4b6-45ed-b2a0-6cb2ac3d5a89" />
 
-### Using Puppet to apply changes on remaining servers.
+### Using Puppet to apply changes on remaining agents.
 
 5. db-a
 
