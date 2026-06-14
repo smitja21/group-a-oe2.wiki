@@ -29,7 +29,7 @@
 4. `sudo nano metadata.json` \
 <img width="536" height="211" alt="image" src="https://github.com/user-attachments/assets/5fcf8aa7-46ab-455e-ade8-9201ee5731aa" />
 
-## Troubleshooting / Housekeeping
+### Troubleshooting / Housekeeping
 
 When checking cron jobs, it must be with `sudo` because it runs as root. \
 <img width="759" height="180" alt="image" src="https://github.com/user-attachments/assets/1bc717d9-dab2-4465-b5ef-aaabb5276963" />
@@ -75,3 +75,18 @@ Day does not exist as 48 hours exceeds the hour limit (23). monthday.
 Final cronjob check!
 <img width="383" height="45" alt="image" src="https://github.com/user-attachments/assets/94973628-d4b6-45ed-b2a0-6cb2ac3d5a89" />
 
+5. db-a
+
+<img width="" height="" alt="image" src="https://github.com/user-attachments/assets/ecd0a91c-ad08-4996-b5c5-afb3f48856de" />
+
+6. app-a
+
+<img width="1093" height="609" alt="image" src="https://github.com/user-attachments/assets/3c799971-4c53-445d-b488-fc6bc62ba711" />
+
+<img width="785" height="192" alt="image" src="https://github.com/user-attachments/assets/b1d05557-b5aa-4bcf-9b6a-f168c4730378" />
+
+7. backup-a
+
+<img width="908" height="610" alt="image" src="https://github.com/user-attachments/assets/d17f0c1f-f945-4985-b565-e17d20e86480" />
+
+<img width="764" height="173" alt="image" src="https://github.com/user-attachments/assets/67ab9e7c-4b39-4844-ab73-9a4050f71b7e" />
